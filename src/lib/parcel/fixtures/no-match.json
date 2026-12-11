@@ -1,0 +1,198 @@
+{
+ "displayFieldName": "ParcelID",
+ "fieldAliases": {
+  "OBJECTID": "OBJECTID",
+  "ParcelID": "ParcelID",
+  "TaxYear": "TaxYear",
+  "Address": "Address",
+  "AddrNumber": "AddrNumber",
+  "AddrPreDir": "AddrPreDir",
+  "AddrStreet": "AddrStreet",
+  "AddrSuffix": "AddrSuffix",
+  "AddrPosDir": "AddrPosDir",
+  "AddrUntTyp": "AddrUntTyp",
+  "AddrUnit": "AddrUnit",
+  "Owner": "Owner",
+  "OwnerAddr1": "OwnerAddr1",
+  "OwnerAddr2": "OwnerAddr2",
+  "TaxDist": "TaxDist",
+  "LUCode": "LUCode",
+  "ClassCode": "ClassCode",
+  "ExCode": "ExCode",
+  "LivUnits": "LivUnits",
+  "LandAcres": "LandAcres",
+  "NbrHood": "Neighborhood",
+  "Subdiv": "Subdivision",
+  "SubdivNum": "Subdivision Number",
+  "SubdivLot": "Subdivision Lot",
+  "SubdivBlck": "Subdivision Block",
+  "FeatureID": "FeatureID",
+  "Shape.STArea()": "Shape.STArea()",
+  "Shape.STLength()": "Shape.STLength()"
+ },
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID"
+  },
+  {
+   "name": "ParcelID",
+   "type": "esriFieldTypeString",
+   "alias": "ParcelID",
+   "length": 20
+  },
+  {
+   "name": "TaxYear",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "TaxYear"
+  },
+  {
+   "name": "Address",
+   "type": "esriFieldTypeString",
+   "alias": "Address",
+   "length": 150
+  },
+  {
+   "name": "AddrNumber",
+   "type": "esriFieldTypeString",
+   "alias": "AddrNumber",
+   "length": 12
+  },
+  {
+   "name": "AddrPreDir",
+   "type": "esriFieldTypeString",
+   "alias": "AddrPreDir",
+   "length": 12
+  },
+  {
+   "name": "AddrStreet",
+   "type": "esriFieldTypeString",
+   "alias": "AddrStreet",
+   "length": 60
+  },
+  {
+   "name": "AddrSuffix",
+   "type": "esriFieldTypeString",
+   "alias": "AddrSuffix",
+   "length": 12
+  },
+  {
+   "name": "AddrPosDir",
+   "type": "esriFieldTypeString",
+   "alias": "AddrPosDir",
+   "length": 12
+  },
+  {
+   "name": "AddrUntTyp",
+   "type": "esriFieldTypeString",
+   "alias": "AddrUntTyp",
+   "length": 12
+  },
+  {
+   "name": "AddrUnit",
+   "type": "esriFieldTypeString",
+   "alias": "AddrUnit",
+   "length": 12
+  },
+  {
+   "name": "Owner",
+   "type": "esriFieldTypeString",
+   "alias": "Owner",
+   "length": 255
+  },
+  {
+   "name": "OwnerAddr1",
+   "type": "esriFieldTypeString",
+   "alias": "OwnerAddr1",
+   "length": 255
+  },
+  {
+   "name": "OwnerAddr2",
+   "type": "esriFieldTypeString",
+   "alias": "OwnerAddr2",
+   "length": 255
+  },
+  {
+   "name": "TaxDist",
+   "type": "esriFieldTypeString",
+   "alias": "TaxDist",
+   "length": 6
+  },
+  {
+   "name": "LUCode",
+   "type": "esriFieldTypeString",
+   "alias": "LUCode",
+   "length": 8
+  },
+  {
+   "name": "ClassCode",
+   "type": "esriFieldTypeString",
+   "alias": "ClassCode",
+   "length": 8
+  },
+  {
+   "name": "ExCode",
+   "type": "esriFieldTypeString",
+   "alias": "ExCode",
+   "length": 10
+  },
+  {
+   "name": "LivUnits",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "LivUnits"
+  },
+  {
+   "name": "LandAcres",
+   "type": "esriFieldTypeDouble",
+   "alias": "LandAcres"
+  },
+  {
+   "name": "NbrHood",
+   "type": "esriFieldTypeString",
+   "alias": "Neighborhood",
+   "length": 8
+  },
+  {
+   "name": "Subdiv",
+   "type": "esriFieldTypeString",
+   "alias": "Subdivision",
+   "length": 80
+  },
+  {
+   "name": "SubdivNum",
+   "type": "esriFieldTypeString",
+   "alias": "Subdivision Number",
+   "length": 10
+  },
+  {
+   "name": "SubdivLot",
+   "type": "esriFieldTypeString",
+   "alias": "Subdivision Lot",
+   "length": 8
+  },
+  {
+   "name": "SubdivBlck",
+   "type": "esriFieldTypeString",
+   "alias": "Subdivision Block",
+   "length": 8
+  },
+  {
+   "name": "FeatureID",
+   "type": "esriFieldTypeString",
+   "alias": "FeatureID",
+   "length": 20
+  },
+  {
+   "name": "Shape.STArea()",
+   "type": "esriFieldTypeDouble",
+   "alias": "Shape.STArea()"
+  },
+  {
+   "name": "Shape.STLength()",
+   "type": "esriFieldTypeDouble",
+   "alias": "Shape.STLength()"
+  }
+ ],
+ "features": []
+}
