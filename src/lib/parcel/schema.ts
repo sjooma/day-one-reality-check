@@ -1,11 +1,22 @@
 import { z } from "zod";
 
+/** One tax year's county values for a parcel. Assessed is 40% of appraised in Georgia. */
+export const ValueYearSchema = z.object({
+  taxYear: z.number().int(),
+  appraisedValue: z.number(),
+  assessedValue: z.number(),
+});
+
+export type ValueYear = z.infer<typeof ValueYearSchema>;
+
 /**
  * One Fulton County tax parcel, in the shape the rest of the app uses.
  * Every parcel carries where it came from and when we fetched it.
  *
- * assessedValue and appraisedValue are null because Fulton's open Tax Parcels
- * layer does not contain them (see FIELDS.md). They are filled in on Day 2.
+ * Fulton's open Tax Parcels layer has no values (see FIELDS.md), so
+ * assessedValue / appraisedValue come from the county's separate value-history
+ * table and are for valueTaxYear (the newest year it has). They are null, with an
+ * empty valueHistory, if that table could not be read.
  */
 export const ParcelSchema = z.object({
   parcelId: z.string().min(1),
@@ -20,6 +31,10 @@ export const ParcelSchema = z.object({
   landUseCode: z.string().nullable(),
   exemptionCode: z.string().nullable(),
   landAcres: z.number().nullable(),
+  valueTaxYear: z.number().int().nullable(),
+  /** Newest year last. Seller-side values only: these are NOT post-purchase values. */
+  valueHistory: z.array(ValueYearSchema),
+  valuesSourceUrl: z.string().url().nullable(),
   sourceUrl: z.string().url(),
   retrievedAt: z.string().datetime(),
 });
@@ -56,4 +71,18 @@ export const RawFeatureSchema = z.object({
 export const RawResponseSchema = z.object({
   features: z.array(RawFeatureSchema),
   exceededTransferLimit: z.boolean().optional(),
+});
+
+/** A row of the county's value-history table (only the fields we ask for). */
+export const RawHistoryResponseSchema = z.object({
+  features: z.array(
+    z.object({
+      attributes: z.object({
+        ParcelID: z.string(),
+        TaxYear: z.number(),
+        ApprValue: z.number().nullable(),
+        Assessed: z.number().nullable(),
+      }),
+    }),
+  ),
 });

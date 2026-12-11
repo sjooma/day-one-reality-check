@@ -273,15 +273,28 @@ function ParcelDetails({ parcel }: { parcel: Parcel }) {
         <dd>{parcel.propertyClass ?? "unknown"}</dd>
         <dt>Living units</dt>
         <dd>{parcel.livingUnits ?? "unknown"}</dd>
-        <dt>Assessed value</dt>
-        <dd>Not in the county&apos;s open parcel data (added in a later step)</dd>
+        <dt>Exemption code</dt>
+        <dd>{parcel.exemptionCode ?? "none"}</dd>
+        <dt>Appraised value{parcel.valueTaxYear ? ` (${parcel.valueTaxYear})` : ""}</dt>
+        <dd>{parcel.appraisedValue !== null ? formatUsd(parcel.appraisedValue) : "Not available"}</dd>
+        <dt>Assessed value{parcel.valueTaxYear ? ` (${parcel.valueTaxYear})` : ""}</dt>
+        <dd>{parcel.assessedValue !== null ? formatUsd(parcel.assessedValue) : "Not available"}</dd>
       </dl>
       <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
         Source:{" "}
         <a href={parcel.sourceUrl} className="underline" target="_blank" rel="noreferrer">
           Fulton County Tax Parcels
         </a>
-        , retrieved {new Date(parcel.retrievedAt).toLocaleDateString("en-US")}
+        {parcel.valuesSourceUrl && (
+          <>
+            {" and "}
+            <a href={parcel.valuesSourceUrl} className="underline" target="_blank" rel="noreferrer">
+              Fulton County value history
+            </a>
+          </>
+        )}
+        , retrieved {new Date(parcel.retrievedAt).toLocaleDateString("en-US")}. These are the
+        seller&apos;s current county values, not what the bill will be after you buy.
       </p>
     </div>
   );
