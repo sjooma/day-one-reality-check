@@ -95,3 +95,27 @@ export const ASSESSMENT_RATIO = 0.4;
 export function taxAtPurchasePrice(price: number, mills: number): number {
   return taxFromAssessedValue(price * ASSESSMENT_RATIO, mills);
 }
+
+export type TaxComparison = {
+  /** Tax if reassessed at the asking price with no exemption. */
+  postPurchaseTax: number;
+  /** Tax on the seller's current assessed value at the same rate, before any exemption they may get. */
+  sellerTaxBeforeExemptions: number | null;
+  /** postPurchaseTax minus sellerTaxBeforeExemptions; null if the seller's value is unknown. */
+  difference: number | null;
+};
+
+/**
+ * Compares the tax you would pay after buying with the tax on the seller's current value.
+ * The seller's real bill is lower than "before exemptions" if they have a homestead exemption,
+ * so the true jump can be larger than `difference`.
+ */
+export function compareTax(price: number, sellerAssessedValue: number | null, mills: number): TaxComparison {
+  const postPurchaseTax = taxAtPurchasePrice(price, mills);
+  const sellerTaxBeforeExemptions = sellerAssessedValue === null ? null : taxFromAssessedValue(sellerAssessedValue, mills);
+  return {
+    postPurchaseTax,
+    sellerTaxBeforeExemptions,
+    difference: sellerTaxBeforeExemptions === null ? null : Math.round((postPurchaseTax - sellerTaxBeforeExemptions) * 100) / 100,
+  };
+}

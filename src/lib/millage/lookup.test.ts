@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COUNTY_MILLS, JURISDICTIONS, SCHOOL_MILLS } from "./data";
-import { lookupMillage, parseTaxDistrict, taxAtPurchasePrice, taxFromAssessedValue } from "./lookup";
+import { compareTax, lookupMillage, parseTaxDistrict, taxAtPurchasePrice, taxFromAssessedValue } from "./lookup";
 
 describe("our sums match the totals the Tax Commissioner published for 2025", () => {
   const confirmed = JURISDICTIONS.filter((j) => j.publishedTotalMills !== null);
@@ -82,6 +82,22 @@ describe("tax math", () => {
 
   it("a Sandy Springs $300,000 purchase", () => {
     expect(taxAtPurchasePrice(300000, lookupMillage("59")!.totalMills)).toBe(3702);
+  });
+});
+
+describe("compareTax", () => {
+  it("compares post-purchase tax with the seller's tax before exemptions", () => {
+    // Seller assessed at 258,400 (40% of 646,000); buyer pays 800,000 -> assessed 320,000. Atlanta, 40.909 mills.
+    const c = compareTax(800000, 258400, 40.909);
+    expect(c.postPurchaseTax).toBe(13090.88);
+    expect(c.sellerTaxBeforeExemptions).toBe(10570.89);
+    expect(c.difference).toBe(2519.99);
+  });
+  it("handles an unknown seller value", () => {
+    expect(compareTax(300000, null, 40.909)).toEqual({ postPurchaseTax: 4909.08, sellerTaxBeforeExemptions: null, difference: null });
+  });
+  it("shows a drop when the price is below the seller's value", () => {
+    expect(compareTax(100000, 258400, 40.909).difference).toBeLessThan(0);
   });
 });
 
