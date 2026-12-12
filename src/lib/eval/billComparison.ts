@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { ASSESSMENT_RATIO, taxAtPurchasePrice, taxFromAssessedValue, type MillageResult } from "@/lib/millage/lookup";
+import { taxAtPurchasePrice, taxFromAssessedValue, type MillageResult } from "@/lib/millage/lookup";
+import { ASSESSMENT_RATIO } from "@/lib/tax/rules/georgia";
 
 /** The year of the real bills being compared. */
 export const BILL_YEAR = 2025;

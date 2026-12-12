@@ -18,3 +18,7 @@ the total with every component sourced, and returns `null` for an unknown code i
    included, and whether they apply to a single-family home is unverified. The result carries a caveat.
 5. **Year.** These are 2025 rates. Fulton Schools may rise by 1.000 and Roswell has proposed a large increase for 2026.
    The backtest against real 2025 bills (Day 5) is the real test of this table.
+
+## Added with the tax worker
+- The county bill includes city tax only for some cities (rule `FULTON-BILL-SCOPE`). For the others, the Tax Commissioner's bill omits the city levy, so it cannot be used to check that city's rate. The tax worker adds a caveat for those cities.
+- The 40% assessment ratio now lives in `src/lib/tax/rules/georgia.ts` (rule `GA-ASSESS-40`), not in this folder.

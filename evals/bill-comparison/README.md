@@ -15,7 +15,9 @@ Tests the two things the product claims: that the millage table is right, and th
 
 ## Choosing parcels
 - Use single-family homes that sold in 2024 (so the 2025 bill is the first full bill under the new owner).
-- Spread them across cities: Atlanta (several), Sandy Springs, East Point, Roswell, and one in Fairburn if you can. Fairburn and Atlanta-schools are the known doubts in `src/lib/millage/README.md`.
+- Use parcels in cities whose own tax is **on the Fulton County bill**: Atlanta, Sandy Springs, Johns Creek, Mountain Park, Chattahoochee Hills, South Fulton, and (from tax year 2025) Union City and Palmetto. See rule `FULTON-BILL-SCOPE` in `src/lib/tax/rules/georgia.ts`.
+- Parcels in other cities (East Point, Roswell, Alpharetta, Milton, College Park, Fairburn, Hapeville) get their city tax on a separate city bill. The county bill leaves it out but our prediction includes it, so those rows would look like errors. Skip them, or subtract the city's millage before comparing. This also means the county bill cannot confirm the disputed Fairburn rate.
+- Spread the Atlanta parcels around the city. The Atlanta-schools doubt in `src/lib/millage/README.md` is the biggest open question.
 - If a bill shows a homestead exemption, mark `yes`. Those rows are listed but not scored, because the product predicts a rental with no exemption.
 
 ## How to read the report
