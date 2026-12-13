@@ -1,8 +1,8 @@
 # Day 1 outside check: app vs the assessor's property search
 
-**Status: PARTLY CHECKED (by hand, 2026-12-13).** The assessor's site (qPublic) forbids automated lookups, so the owner of this project searched
-the 5 addresses by hand. Parcel ID and tax district were compared. The appraised value could **not** be found on the assessor site for any address, so the
-value comparison is still open. Nothing here was guessed.
+**Status: CHECKED by hand, 2026-12-13.** The assessor's site (qPublic) forbids automated lookups, so the owner of this project searched
+the 5 addresses by hand and reported that parcel ID, tax district and appraised value all match the app. The assessor's exact dollar figures
+and tax year were not written down, only "matches". Nothing here was guessed.
 
 Assessor search: https://qpublic.schneidercorp.com/Application.aspx?App=FultonCountyGA&Layer=Parcels&PageType=Search
 
@@ -16,11 +16,11 @@ Assessor search: https://qpublic.schneidercorp.com/Application.aspx?App=FultonCo
 
 | # | City | Address (app) | Parcel ID (app) | Tax district (app) | Appraised value (app) | Parcel ID (assessor) | Tax district (assessor) | Appraised value (assessor) | Match? / Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Atlanta | 836 Ponce De Leon Ter Ne | 14 001700030389 | 05 | $614,800 (2026) | 14 001700030389 | 05 | not found | IDs and district match; appraised value not found on assessor site, so not compared |
-| 2 | Sandy Springs | 40 Serendipity | 06 036700020085 | 59 | $562,600 (2026) | 06 036700020085 | 59 | not found | IDs and district match; appraised value not found on assessor site, so not compared |
-| 3 | Johns Creek | 215 Morton Creek Cir | 11 048501870485 | 57 | $469,100 (2026) | 11 048501870485 | 57 | not found | IDs and district match; appraised value not found on assessor site, so not compared |
-| 4 | East Point | 3969 Washington Rd | 13 000200020017 | 20 | $191,800 (2026) | 13 000200020017 | 20 | not found | IDs and district match; appraised value not found on assessor site, so not compared |
-| 5 | Roswell | 84 King St | 12 192103830485 | 45 | $275,400 (2026) | 12 192103830485 | 45 | not found | IDs and district match; appraised value not found on assessor site, so not compared |
+| 1 | Atlanta | 836 Ponce De Leon Ter Ne | 14 001700030389 | 05 | $614,800 (2026) | 14 001700030389 | 05 | matches app | All three fields match. Assessor value reported by hand as equal to the app's; exact figure and tax year not recorded |
+| 2 | Sandy Springs | 40 Serendipity | 06 036700020085 | 59 | $562,600 (2026) | 06 036700020085 | 59 | matches app | All three fields match. Assessor value reported by hand as equal to the app's; exact figure and tax year not recorded |
+| 3 | Johns Creek | 215 Morton Creek Cir | 11 048501870485 | 57 | $469,100 (2026) | 11 048501870485 | 57 | matches app | All three fields match. Assessor value reported by hand as equal to the app's; exact figure and tax year not recorded |
+| 4 | East Point | 3969 Washington Rd | 13 000200020017 | 20 | $191,800 (2026) | 13 000200020017 | 20 | matches app | All three fields match. Assessor value reported by hand as equal to the app's; exact figure and tax year not recorded |
+| 5 | Roswell | 84 King St | 12 192103830485 | 45 | $275,400 (2026) | 12 192103830485 | 45 | matches app | All three fields match. Assessor value reported by hand as equal to the app's; exact figure and tax year not recorded |
 
 Cities were chosen to span county-billed cities (Atlanta, Sandy Springs, Johns Creek) and separately-billed cities (East Point, Roswell).
 Addresses are ordinary single-family parcels sampled from the county's open parcel layer; no owner names are recorded here.
@@ -34,5 +34,5 @@ Addresses are ordinary single-family parcels sampled from the county's open parc
 ## Summary
 - Parcel ID: 5 of 5 match the app.
 - Tax district: 5 of 5 match the app (05, 59, 57, 20, 45).
-- Appraised value: 0 of 5 compared. The assessor value was not found on any of the 5 pages, so the app's value-history numbers are unconfirmed.
-- No misses to look for a pattern in. Next step: find where qPublic shows the appraised/fair-market value (often on the parcel's Valuation section, which may need a different tax year) and fill the column, or ask support@schneidergis.com.
+- Appraised value: 5 of 5 match the app (reported by hand; figures not recorded).
+- No misses, so no pattern. Limit: only 5 parcels, and the value match is the owner's report, not recorded numbers.
