@@ -7,6 +7,7 @@ Tests the two things the product claims: that the millage table is right, and th
 2. For each parcel that sold in 2024, find its **2025 tax bill** on the Fulton County Tax Commissioner's "Search for a Tax Bill" page
    (linked from fultoncountyga.gov, Tax Commissioner, Property Taxes). Add one row: the parcel ID (as the app shows it, e.g. `14 007700060649`),
    the sale price, the sale date, the total 2025 bill, and whether the bill shows any exemption.
+   **Add up only the tax lines** (county, schools, city, bonds). Leave out fees, such as the City of Atlanta's solid waste charge that appears on its bill.
 3. Run:
    ```bash
    npm run compare-bills
@@ -14,7 +15,7 @@ Tests the two things the product claims: that the millage table is right, and th
 4. Read `evals/bill-comparison/report.md`. Commit it only when it uses real bills.
 
 ## Choosing parcels
-- Use single-family homes that sold in 2024 (so the 2025 bill is the first full bill under the new owner).
+- Use single-family homes that sold in 2024 in a normal arm's-length sale (skip $0 or token amounts, foreclosures and family transfers) (so the 2025 bill is the first full bill under the new owner).
 - Use parcels in cities whose own tax is **on the Fulton County bill**: Atlanta, Sandy Springs, Johns Creek, Mountain Park, Chattahoochee Hills, South Fulton, and (from tax year 2025) Union City and Palmetto. See rule `FULTON-BILL-SCOPE` in `src/lib/tax/rules/georgia.ts`.
 - Parcels in other cities (East Point, Roswell, Alpharetta, Milton, College Park, Fairburn, Hapeville) get their city tax on a separate city bill. The county bill leaves it out but our prediction includes it, so those rows would look like errors. Skip them, or subtract the city's millage before comparing. This also means the county bill cannot confirm the disputed Fairburn rate.
 - Spread the Atlanta parcels around the city. The Atlanta-schools doubt in `src/lib/millage/README.md` is the biggest open question.
