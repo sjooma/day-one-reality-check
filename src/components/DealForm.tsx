@@ -3,8 +3,9 @@
 import { useState, type FormEvent } from "react";
 import { DEAL_DEFAULTS } from "@/lib/defaults";
 import { formatUsd } from "@/lib/format";
-import { compareTax, lookupMillage } from "@/lib/millage/lookup";
+import { lookupMillage } from "@/lib/millage/lookup";
 import type { Parcel, ParcelLookupResult } from "@/lib/parcel/schema";
+import TaxEstimate from "./TaxEstimate";
 
 const inputClass =
   "mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-zinc-900 shadow-sm focus:border-zinc-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50";
@@ -301,72 +302,6 @@ function ParcelDetails({ parcel }: { parcel: Parcel }) {
         , retrieved {new Date(parcel.retrievedAt).toLocaleDateString("en-US")}. These are the
         seller&apos;s current county values, not what the bill will be after you buy.
       </p>
-    </div>
-  );
-}
-
-function TaxEstimate({ parcel, price }: { parcel: Parcel; price: number | null }) {
-  const millage = lookupMillage(parcel.taxDistrict);
-  if (!millage) {
-    return (
-      <p className="mt-3">
-        We don&apos;t have a tax rate for district {parcel.taxDistrict ?? "(unknown)"}, so we can&apos;t estimate the
-        tax. We won&apos;t guess.
-      </p>
-    );
-  }
-  if (price === null) return null;
-  const c = compareTax(price, parcel.assessedValue, millage.totalMills);
-  return (
-    <div className="mt-3 space-y-2 border-t border-green-300 pt-3 dark:border-green-700">
-      <p className="font-medium">Property tax after you buy (estimate)</p>
-      <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5">
-        <dt>At your asking price of {formatUsd(price)}</dt>
-        <dd className="font-medium">{formatUsd(c.postPurchaseTax)} a year</dd>
-        {c.sellerTaxBeforeExemptions !== null && (
-          <>
-            <dt>On the seller&apos;s {parcel.valueTaxYear} assessed value, before any exemption</dt>
-            <dd>{formatUsd(c.sellerTaxBeforeExemptions)} a year</dd>
-            <dt>Difference</dt>
-            <dd>
-              {c.difference !== null && c.difference >= 0 ? "+" : ""}
-              {formatUsd(c.difference ?? 0)} a year
-            </dd>
-          </>
-        )}
-      </dl>
-      <p className="text-xs">
-        Assumes the county reassesses at your price (assessed value = 40%) and a rental gets no homestead
-        exemption. If the seller has an exemption{parcel.exemptionCode ? ` (code ${parcel.exemptionCode})` : ""}, their
-        real bill is lower and your jump is bigger. This is an estimate, not a bill.
-      </p>
-      <details className="text-xs">
-        <summary className="cursor-pointer">How the {millage.totalMills.toFixed(3)} mills are built</summary>
-        <ul className="mt-1 list-disc pl-5">
-          {millage.components.map((component) => (
-            <li key={component.name}>
-              {component.name}: {component.mills.toFixed(3)} (
-              <a href={component.source.url} className="underline" target="_blank" rel="noreferrer">
-                source
-              </a>
-              )
-            </li>
-          ))}
-        </ul>
-        <p className="mt-1">
-          {millage.confidence === "confirmed-by-published-total"
-            ? "Matches the Tax Commissioner's published total."
-            : millage.confidence === "disputed"
-              ? "Sources disagree on this rate; treat the estimate with extra care."
-              : "From the state report only."}{" "}
-          Rates are for tax year {millage.year}, retrieved {new Date(millage.retrievedOn + "T00:00:00").toLocaleDateString("en-US")}.
-        </p>
-        {millage.caveats.map((caveat) => (
-          <p key={caveat} className="mt-1">
-            {caveat}
-          </p>
-        ))}
-      </details>
     </div>
   );
 }
