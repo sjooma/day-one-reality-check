@@ -1,0 +1,6 @@
+{
+  "_WARNING": "SYNTHETIC. These numbers are made up to test parsing and combining code only. They are NOT Census data. Replace with a real saved response (see README.md) before treating any rent figure as real.",
+  "bedrooms3_zip30305": [["NAME","B25031_005E","B25031_005M","zip code tabulation area"],["ZCTA5 30305","3000","400","30305"]],
+  "bedrooms3_zip30318_no_margin": [["NAME","B25031_005E","B25031_005M","zip code tabulation area"],["ZCTA5 30318","2300","-555555555","30318"]],
+  "bedrooms3_zip30303_no_estimate": [["NAME","B25031_005E","B25031_005M","zip code tabulation area"],["ZCTA5 30303","-666666666","-555555555","30303"]]
+}
