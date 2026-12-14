@@ -1,176 +1,276 @@
 /**
- * Underwriting math: loan payment, DSCR, cash-on-cash, three cases and the maximum offer.
- * Plain TypeScript. Nothing here comes from a language model.
+ * Underwriting math: loan payment, costs, NOI, DSCR, cash flow, cash-on-cash, three cases and the maximum offer.
+ * Plain TypeScript. No language model is used anywhere in this folder.
  *
- * Money is dollars; rates are fractions (0.075 = 7.5%); "monthly" and "annual" are in the names.
+ * Money is in dollars. Rates and percentages are fractions (0.075 = 7.5%).
  */
-
-/** Loan terms chosen by the product owner on 2026-12-14. The memo must print these. */
-export const DEFAULT_LOAN = { downPaymentPct: 0.2, annualRate: 0.075, years: 30 } as const;
-
-/**
- * Operating assumptions. These are NOT sourced facts: they are starting guesses the memo must label as
- * assumptions. Change them here, in one place, when the owner decides different values.
- */
-export const DEFAULT_ASSUMPTIONS = {
-  vacancyPct: 0.08, // share of the year the home sits empty
-  maintenancePct: 0.08, // of collected rent, for repairs and reserves
-  managementPct: 0.08, // of collected rent, if a property manager is hired
-  annualInsurance: 1800, // placeholder until a quote is entered
-  monthlyHoa: 0,
-  closingCostPct: 0.03, // of price, paid at purchase
-  targetDscr: 1.2, // lenders typically want about 1.0-1.25 or higher
-} as const;
-
-export type Loan = { downPaymentPct: number; annualRate: number; years: number };
-export type Assumptions = {
-  vacancyPct: number;
-  maintenancePct: number;
-  managementPct: number;
-  annualInsurance: number;
-  monthlyHoa: number;
-  closingCostPct: number;
-  targetDscr: number;
-};
+import { UNDERWRITING_DEFAULTS as D } from "@/lib/defaults";
+import { formatUsd } from "@/lib/format";
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-/** Monthly principal-and-interest payment on a fully amortizing loan. */
-export function monthlyPayment(principal: number, annualRate: number, years: number): number {
-  if (principal < 0 || years <= 0 || annualRate < 0) throw new Error("Loan inputs must be positive.");
-  if (principal === 0) return 0;
+/** 1. Loan math */
+
+/** Monthly principal-and-interest payment on a fully amortizing loan (standard amortization). */
+export function monthlyPayment(loan: number, annualRate: number, years: number): number {
+  if (loan < 0 || years <= 0 || annualRate < 0) throw new Error("Loan inputs must be positive.");
+  if (loan === 0) return 0;
   const n = years * 12;
-  if (annualRate === 0) return round2(principal / n);
+  if (annualRate === 0) return round2(loan / n);
   const r = annualRate / 12;
-  return round2((principal * r) / (1 - Math.pow(1 + r, -n)));
+  return round2((loan * r) / (1 - Math.pow(1 + r, -n)));
 }
+
+/** What you pay the lender in a year: twelve monthly payments. */
+export function yearlyDebtService(loan: number, annualRate: number, years: number): number {
+  return round2(monthlyPayment(loan, annualRate, years) * 12);
+}
+
+/** 2. Costs */
+
+export type LoanTerms = { downPaymentPct: number; annualRate: number; years: number };
+
+export type CostAssumptions = {
+  vacancyPct: number;
+  repairsPct: number;
+  capexPct: number;
+  managementPct: number;
+  closingCostPct: number;
+  /** Yearly insurance, from the user's quote or our estimate. */
+  annualInsurance: number;
+  insuranceSource: "user quote" | "estimate";
+};
+
+export const DEFAULT_LOAN: LoanTerms = {
+  downPaymentPct: D.loan.downPaymentPct.value,
+  annualRate: D.loan.annualRate.value,
+  years: D.loan.years.value,
+};
+
+export function defaultCosts(insuranceQuote?: number | null): CostAssumptions {
+  const quoted = typeof insuranceQuote === "number" && insuranceQuote > 0;
+  return {
+    vacancyPct: D.vacancyPct.value,
+    repairsPct: D.repairsPct.value,
+    capexPct: D.capexPct.value,
+    managementPct: D.managementPct.value,
+    closingCostPct: D.closingCostPct.value,
+    annualInsurance: quoted ? insuranceQuote : D.insuranceEstimate.value,
+    insuranceSource: quoted ? "user quote" : "estimate",
+  };
+}
+
+export const DEFAULT_TARGETS = { dscr: D.targetDscr.value, cashOnCash: D.targetCashOnCash.value };
+export type Targets = { dscr: number; cashOnCash: number };
+
+/** 3. Metrics */
 
 export type DealInput = {
   price: number;
   monthlyRent: number;
-  /** Yearly property tax after you buy. Use the tax worker's high figure. */
+  /** Yearly property tax after you buy. Use the tax worker's HIGH figure. */
   annualTax: number;
-  loan?: Loan;
-  assumptions?: Assumptions;
+  loan: LoanTerms;
+  costs: CostAssumptions;
 };
 
-export type DealResult = {
+export type Metrics = {
   price: number;
+  monthlyRent: number;
+  annualRate: number;
+  downPayment: number;
   loanAmount: number;
-  cashInvested: number; // down payment + closing costs
-  monthlyPrincipalAndInterest: number;
-  annualDebtService: number;
+  closingCosts: number;
+  /** Down payment plus closing costs. */
+  cashInvested: number;
+  monthlyPayment: number;
+  yearlyDebtService: number;
   grossAnnualRent: number;
-  effectiveAnnualRent: number; // after vacancy
-  annualOperatingCosts: number; // tax, insurance, HOA, maintenance, management
-  netOperatingIncome: number;
-  annualCashFlow: number; // NOI minus debt service
-  /**
-   * Lender-style DSCR: gross monthly rent / (loan payment + tax + insurance + HOA), the way DSCR loans are
-   * usually underwritten. Null if there is no housing payment.
-   */
+  vacancyLoss: number;
+  collectedRent: number;
+  propertyTax: number;
+  insurance: number;
+  repairs: number;
+  capex: number;
+  management: number;
+  totalOperatingCosts: number;
+  /** Collected rent minus operating costs. */
+  noi: number;
+  /** NOI divided by yearly debt service. Null when there is no loan. */
   dscr: number | null;
-  /** Stricter investor view: NOI / debt service, after vacancy, maintenance and management. */
-  dscrAfterAllCosts: number | null;
-  /** Annual cash flow / cash invested. Null if no cash was invested. */
+  /** NOI minus yearly debt service. */
+  annualCashFlow: number;
+  /** Cash flow divided by (down payment + closing costs). Null if no cash was invested. */
   cashOnCash: number | null;
 };
 
-export function underwrite(input: DealInput): DealResult {
-  const loan = input.loan ?? DEFAULT_LOAN;
-  const a = input.assumptions ?? DEFAULT_ASSUMPTIONS;
-  const { price, monthlyRent, annualTax } = input;
+export function computeMetrics(input: DealInput): Metrics {
+  const { price, monthlyRent, annualTax, loan, costs } = input;
   if (!(price > 0)) throw new Error("Price must be above zero.");
   if (monthlyRent < 0 || annualTax < 0) throw new Error("Rent and tax cannot be negative.");
 
-  const loanAmount = round2(price * (1 - loan.downPaymentPct));
-  const pi = monthlyPayment(loanAmount, loan.annualRate, loan.years);
-  const annualDebtService = round2(pi * 12);
-  const cashInvested = round2(price * loan.downPaymentPct + price * a.closingCostPct);
+  const downPayment = round2(price * loan.downPaymentPct);
+  const loanAmount = round2(price - downPayment);
+  const closingCosts = round2(price * costs.closingCostPct);
+  const cashInvested = round2(downPayment + closingCosts);
+  const payment = monthlyPayment(loanAmount, loan.annualRate, loan.years);
+  const debtService = yearlyDebtService(loanAmount, loan.annualRate, loan.years);
 
   const grossAnnualRent = round2(monthlyRent * 12);
-  const effectiveAnnualRent = round2(grossAnnualRent * (1 - a.vacancyPct));
-  const fixedCosts = annualTax + a.annualInsurance + a.monthlyHoa * 12;
-  const annualOperatingCosts = round2(
-    fixedCosts + effectiveAnnualRent * (a.maintenancePct + a.managementPct),
-  );
-  const netOperatingIncome = round2(effectiveAnnualRent - annualOperatingCosts);
-  const annualCashFlow = round2(netOperatingIncome - annualDebtService);
+  const vacancyLoss = round2(grossAnnualRent * costs.vacancyPct);
+  const collectedRent = round2(grossAnnualRent - vacancyLoss);
+  const repairs = round2(collectedRent * costs.repairsPct);
+  const capex = round2(collectedRent * costs.capexPct);
+  const management = round2(collectedRent * costs.managementPct);
+  const totalOperatingCosts = round2(annualTax + costs.annualInsurance + repairs + capex + management);
+  const noi = round2(collectedRent - totalOperatingCosts);
+  const annualCashFlow = round2(noi - debtService);
 
-  const lenderPayment = pi + (annualTax + a.annualInsurance) / 12 + a.monthlyHoa;
   return {
     price,
+    monthlyRent,
+    annualRate: loan.annualRate,
+    downPayment,
     loanAmount,
+    closingCosts,
     cashInvested,
-    monthlyPrincipalAndInterest: pi,
-    annualDebtService,
+    monthlyPayment: payment,
+    yearlyDebtService: debtService,
     grossAnnualRent,
-    effectiveAnnualRent,
-    annualOperatingCosts,
-    netOperatingIncome,
+    vacancyLoss,
+    collectedRent,
+    propertyTax: round2(annualTax),
+    insurance: costs.annualInsurance,
+    repairs,
+    capex,
+    management,
+    totalOperatingCosts,
+    noi,
+    dscr: debtService > 0 ? round2(noi / debtService) : null,
     annualCashFlow,
-    dscr: lenderPayment > 0 ? round2(monthlyRent / lenderPayment) : null,
-    dscrAfterAllCosts: annualDebtService > 0 ? round2(netOperatingIncome / annualDebtService) : null,
     cashOnCash: cashInvested > 0 ? Math.round((annualCashFlow / cashInvested) * 10000) / 10000 : null,
   };
 }
 
-/** How each case bends the base case. Written down so the memo can print them. */
-export const CASES = {
-  base: { label: "Base", rentFactor: 1, extraVacancyPct: 0, rateAddPct: 0 },
-  conservative: { label: "Conservative", rentFactor: 0.9, extraVacancyPct: 0.04, rateAddPct: 0 },
-  downside: { label: "Downside", rentFactor: 0.8, extraVacancyPct: 0.1, rateAddPct: 0.01 },
-} as const;
-export type CaseName = keyof typeof CASES;
+/** 4. Three cases, each listing exactly what it changed */
 
-export function threeCases(input: DealInput): Record<CaseName, DealResult> {
-  const loan = input.loan ?? DEFAULT_LOAN;
-  const a = input.assumptions ?? DEFAULT_ASSUMPTIONS;
-  const run = (c: (typeof CASES)[CaseName]) =>
-    underwrite({
-      ...input,
-      monthlyRent: input.monthlyRent * c.rentFactor,
-      loan: { ...loan, annualRate: loan.annualRate + c.rateAddPct },
-      assumptions: { ...a, vacancyPct: Math.min(1, a.vacancyPct + c.extraVacancyPct) },
-    });
-  return { base: run(CASES.base), conservative: run(CASES.conservative), downside: run(CASES.downside) };
+export type CaseName = "base" | "conservative" | "downside";
+
+export type CaseSetup = {
+  name: CaseName;
+  monthlyRent: number;
+  loan: LoanTerms;
+  costs: CostAssumptions;
+  /** Plain-English list of every change from the base case. Empty for the base case. */
+  changes: string[];
+};
+
+export type RentRange = { low: number; mid: number };
+
+/**
+ * base: mid rent, default costs.
+ * conservative: low rent, interest rate +0.50 points.
+ * downside: low rent minus 10%, rate +1.00 point, vacancy doubled, insurance +25%.
+ */
+export function caseSetup(name: CaseName, rent: RentRange, loan: LoanTerms, costs: CostAssumptions): CaseSetup {
+  const c = D.cases;
+  if (name === "base") return { name, monthlyRent: rent.mid, loan, costs, changes: [] };
+
+  const changes: string[] = [];
+  const rentNote = (value: number, label: string) =>
+    value === rent.mid
+      ? `Rent: ${formatUsd(value)} (${label}); the low and mid rents are the same in this estimate, so rent does not change.`
+      : `Rent: ${formatUsd(value)} (${label}) instead of ${formatUsd(rent.mid)} (mid rent).`;
+  const pct = (n: number) => `${Math.round(n * 1000) / 10}%`;
+  const points = (n: number) => `${n.toFixed(2)} points`;
+
+  if (name === "conservative") {
+    changes.push(rentNote(rent.low, "low rent"));
+    const rate = loan.annualRate + c.conservativeRateAddPoints.value / 100;
+    changes.push(`Interest rate: ${pct(rate)} instead of ${pct(loan.annualRate)} (+${points(c.conservativeRateAddPoints.value)}).`);
+    return { name, monthlyRent: rent.low, loan: { ...loan, annualRate: rate }, costs, changes };
+  }
+
+  const downsideRent = Math.round(rent.low * (1 - c.downsideRentHaircut.value) * 100) / 100;
+  changes.push(
+    `Rent: ${formatUsd(downsideRent)} (low rent ${formatUsd(rent.low)} minus ${pct(c.downsideRentHaircut.value)}) instead of ${formatUsd(rent.mid)} (mid rent).`,
+  );
+  const rate = loan.annualRate + c.downsideRateAddPoints.value / 100;
+  changes.push(`Interest rate: ${pct(rate)} instead of ${pct(loan.annualRate)} (+${points(c.downsideRateAddPoints.value)}).`);
+  const vacancy = Math.min(1, costs.vacancyPct * c.downsideVacancyMultiplier.value);
+  changes.push(`Vacancy: ${pct(vacancy)} instead of ${pct(costs.vacancyPct)} (doubled).`);
+  const insurance = round2(costs.annualInsurance * c.downsideInsuranceMultiplier.value);
+  changes.push(`Insurance: ${formatUsd(insurance)} instead of ${formatUsd(costs.annualInsurance)} (+25%).`);
+  return {
+    name,
+    monthlyRent: downsideRent,
+    loan: { ...loan, annualRate: rate },
+    costs: { ...costs, vacancyPct: vacancy, annualInsurance: insurance },
+    changes,
+  };
 }
 
+export function runCase(setup: CaseSetup, price: number, annualTax: number): Metrics {
+  return computeMetrics({ price, monthlyRent: setup.monthlyRent, annualTax, loan: setup.loan, costs: setup.costs });
+}
+
+/** 5. Maximum offer */
+
 export type MaxOffer = {
-  /** Highest price (whole dollars) that still meets the target DSCR, or null if even a tiny price fails. */
+  /** Highest price, to the nearest $1,000 below, where the conservative case meets both targets. Null if none. */
   maxPrice: number | null;
-  targetDscr: number;
-  /** Why there is no answer, when maxPrice is null. */
+  /** At maxPrice + $1,000, which target(s) fail. This is what limits the offer. */
+  limitedBy: ("DSCR" | "cash-on-cash")[];
   reason: string | null;
 };
 
+const STEP = 1000;
+const CEILING = 20_000_000;
+
 /**
- * The most you can pay and still meet the target lender-style DSCR.
- * `taxForPrice` must return the yearly tax at a given price (it changes with the price), for example the tax
- * worker's high figure. DSCR falls as price rises, so a bisection search finds the answer.
+ * The highest price at which the CONSERVATIVE case meets both the DSCR target and the cash-on-cash target.
+ * Price changes the tax, the loan and the down payment, so this is found by binary search (not algebra), to the
+ * nearest $1,000. `taxForPrice` must return the yearly tax at that price (the tax worker's HIGH figure).
+ * The search assumes that a price that fails keeps failing at higher prices, which holds for a cash-on-cash target of 0 or more.
  */
-export function maxOffer(
-  monthlyRent: number,
-  taxForPrice: (price: number) => number,
-  loan: Loan = DEFAULT_LOAN,
-  assumptions: Assumptions = DEFAULT_ASSUMPTIONS,
-): MaxOffer {
-  const meets = (price: number) => {
-    const d = underwrite({ price, monthlyRent, annualTax: taxForPrice(price), loan, assumptions });
-    return d.dscr !== null && d.dscr >= assumptions.targetDscr;
+export function maxOffer(args: {
+  rent: RentRange;
+  taxForPrice: (price: number) => number;
+  loan: LoanTerms;
+  costs: CostAssumptions;
+  targets: Targets;
+}): MaxOffer {
+  const { rent, taxForPrice, loan, costs, targets } = args;
+  if (targets.cashOnCash < 0 || targets.dscr <= 0) throw new Error("Targets must be positive (cash-on-cash may be zero).");
+  const setup = caseSetup("conservative", rent, loan, costs);
+
+  const check = (price: number) => {
+    const m = runCase(setup, price, taxForPrice(price));
+    // Compare the unrounded ratios with the targets: a DSCR of 0.998 must not pass as "1.00".
+    const dscrOk = m.yearlyDebtService > 0 && m.noi / m.yearlyDebtService >= targets.dscr;
+    const cocOk = m.cashInvested > 0 && m.annualCashFlow / m.cashInvested >= targets.cashOnCash;
+    return { ok: dscrOk && cocOk, dscrOk, cocOk };
   };
-  const targetDscr = assumptions.targetDscr;
-  if (!meets(1000)) {
-    return { maxPrice: null, targetDscr, reason: "Even at a very low price the rent does not cover the payment at the target DSCR." };
+
+  if (!check(STEP).ok) {
+    return { maxPrice: null, limitedBy: [], reason: "In the conservative case no price meets both targets: the rent cannot cover the costs and the loan." };
   }
-  let lo = 1000;
-  let hi = 1000;
-  while (meets(hi) && hi < 1e9) hi *= 2;
-  if (meets(hi)) return { maxPrice: null, targetDscr, reason: "No upper limit found; check the inputs." };
+  // Find a failing price above, doubling, then bisect in $1,000 units.
+  let lo = 1; // units of $1,000 that pass
+  let hi = 2;
+  while (check(hi * STEP).ok) {
+    lo = hi;
+    hi *= 2;
+    if (hi * STEP > CEILING) return { maxPrice: null, limitedBy: [], reason: "No upper limit found below $20 million; check the inputs." };
+  }
   while (hi - lo > 1) {
     const mid = Math.floor((lo + hi) / 2);
-    if (meets(mid)) lo = mid;
+    if (check(mid * STEP).ok) lo = mid;
     else hi = mid;
   }
-  return { maxPrice: lo, targetDscr, reason: null };
+  const over = check(hi * STEP);
+  const limitedBy: MaxOffer["limitedBy"] = [];
+  if (!over.dscrOk) limitedBy.push("DSCR");
+  if (!over.cocOk) limitedBy.push("cash-on-cash");
+  return { maxPrice: lo * STEP, limitedBy, reason: null };
 }
