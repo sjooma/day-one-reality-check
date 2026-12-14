@@ -27,10 +27,15 @@ async function main() {
     try {
       const { parcels } = await lookupParcels(input.parcelId);
       const parcel = parcels[0] ?? null;
+      // The value on the books in the year of the sale is what the seller's value looked like at listing time.
+      const saleYear = Number(input.saleDate.slice(0, 4));
+      const atSale = parcel?.valueHistory.find((v) => v.taxYear === saleYear) ?? null;
       const facts: ParcelFacts | null = parcel && {
         address: parcel.address,
         taxDistrict: parcel.taxDistrict,
         assessedForBillYear: parcel.valueHistory.find((v) => v.taxYear === BILL_YEAR)?.assessedValue ?? null,
+        valuesAtSale: atSale && { taxYear: atSale.taxYear, assessedValue: atSale.assessedValue, appraisedValue: atSale.appraisedValue },
+        exemptionCode: parcel.exemptionCode,
       };
       results.push(compareRow(input, facts, lookupMillage(parcel?.taxDistrict)));
     } catch (e) {
@@ -42,7 +47,8 @@ async function main() {
   writeFileSync(reportPath, renderReport(results, new Date().toISOString()));
   const s = summarize(results);
   console.log(`\n${s.scored} scored of ${s.total}. Report: ${reportPath}`);
-  if (s.fromPrice) console.log(`A (from price): ${(s.fromPrice.withinTarget * 100).toFixed(0)}% within ±10%, mean abs error ${(s.fromPrice.mape * 100).toFixed(1)}%`);
+  if (s.fromPrice) console.log(`A (tax worker, high): ${(s.fromPrice.withinTarget * 100).toFixed(0)}% within ±10%, mean abs error ${(s.fromPrice.mape * 100).toFixed(1)}%, bias ${(s.fromPrice.bias * 100).toFixed(1)}%`);
+  if (s.insideRange) console.log(`Real tax inside A's range: ${(s.insideRange.share * 100).toFixed(0)}% of ${s.insideRange.n} rows`);
   if (s.fromCountyValue) console.log(`B (county value): ${(s.fromCountyValue.withinTarget * 100).toFixed(0)}% within ±10%, mean abs error ${(s.fromCountyValue.mape * 100).toFixed(1)}%`);
   console.log(diagnose(s));
 }

@@ -1,7 +1,7 @@
 # One row per parcel. Fill in from the Tax Commissioner bill search. Lines starting with # are ignored.
-# sale_price: what the buyer paid. actual_2025_bill: total of the 2025 TAX lines only (county, schools, city, bonds); leave out fees such as Atlanta solid waste.
+# sale_price: what the buyer paid. actual_2025_tax: add up the 2025 TAX lines only (county, schools, city, bonds). Leave out fees, such as the City of Atlanta solid waste charge.
 # bill_has_exemption: yes if the bill shows a homestead or other exemption (those rows are listed but not scored).
-parcel_id,sale_price,sale_date,actual_2025_bill,bill_has_exemption,notes
+parcel_id,sale_price,sale_date,actual_2025_tax,bill_has_exemption,notes
 11 032601050057,2800000,2024-12-13,31784.04,no,
 11 077003171647,535000,2024-12-13,5713.01,no,
 11 102103630118,2150000,2024-12-12,17505.67,no,
