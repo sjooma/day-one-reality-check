@@ -1,6 +1,6 @@
 {
-  "_WARNING": "SYNTHETIC. These numbers are made up to test parsing and combining code only. They are NOT Census data. Replace with a real saved response (see README.md) before treating any rent figure as real.",
-  "bedrooms3_zip30305": [["NAME","B25031_005E","B25031_005M","zip code tabulation area"],["ZCTA5 30305","3000","400","30305"]],
-  "bedrooms3_zip30318_no_margin": [["NAME","B25031_005E","B25031_005M","zip code tabulation area"],["ZCTA5 30318","2300","-555555555","30318"]],
-  "bedrooms3_zip30303_no_estimate": [["NAME","B25031_005E","B25031_005M","zip code tabulation area"],["ZCTA5 30303","-666666666","-555555555","30303"]]
+  "_WARNING": "SYNTHETIC. Made up to test how the code handles Census's special 'no data' codes. NOT Census data. The real responses are census-acs-30305-3br.json and census-acs-30318-3br.json.",
+  "no_estimate": [["NAME","B25031_005E","B25031_005M","zip code tabulation area"],["ZCTA5 30303","-666666666","-555555555","30303"]],
+  "margin_not_computed": [["NAME","B25031_005E","B25031_005M","zip code tabulation area"],["ZCTA5 30318","2300","-222222222","30318"]],
+  "controlled_margin_zero": [["NAME","B25031_005E","B25031_005M","zip code tabulation area"],["ZCTA5 30318","2300","-555555555","30318"]]
 }

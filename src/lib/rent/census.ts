@@ -8,17 +8,30 @@ const variableFor = (bedrooms: number) => `B25031_${String(2 + Math.min(Math.max
 export type CensusRent = {
   medianGrossRent: number;
   marginOfError: number | null;
+  /**
+   * True when Census says the median falls in the open-ended top interval (margin of error -333333333).
+   * Then the median is a floor ("3,500 or more"), not an exact figure.
+   */
+  topCoded: boolean;
   dataYear: string;
   /** Address of the query WITHOUT the API key. Safe to show. */
   url: string;
   retrievedAt: string;
 };
 
-/** Census uses large negative numbers for "no data" (for example -666666666). */
+/**
+ * Census uses large negative numbers instead of data. See
+ * https://www.census.gov/data/developers/data-sets/acs-1year/notes-on-acs-estimate-and-annotation-values.html
+ *  -666666666 estimate could not be computed; -333333333 margin of error: median is in the open-ended top (or bottom)
+ *  interval; -555555555 margin of error: estimate is controlled, so treat the margin as zero;
+ *  -222222222 margin of error could not be computed.
+ */
 const real = (value: unknown): number | null => {
   const n = Number(value);
   return Number.isFinite(n) && n > 0 ? n : null;
 };
+const TOP_CODED_MARGIN = -333333333;
+const CONTROLLED_MARGIN = -555555555;
 
 /**
  * ACS 5-year median gross rent by bedrooms (table B25031) for a ZIP Code Tabulation Area.
@@ -50,9 +63,11 @@ export async function fetchCensusRent(
   const row = body[1] as unknown[];
   const median = real(row[header.indexOf(`${v}E`)]);
   if (median === null) return null;
+  const rawMargin = Number(row[header.indexOf(`${v}M`)]);
   return {
     medianGrossRent: median,
-    marginOfError: real(row[header.indexOf(`${v}M`)]),
+    marginOfError: rawMargin === CONTROLLED_MARGIN ? 0 : real(rawMargin),
+    topCoded: rawMargin === TOP_CODED_MARGIN,
     dataYear: `ACS 5-year ${ACS_YEAR - 4}-${ACS_YEAR}`,
     url: safeUrl,
     retrievedAt: now.toISOString(),

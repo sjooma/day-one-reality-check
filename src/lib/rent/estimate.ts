@@ -88,7 +88,7 @@ export async function getRentEstimate(input: RentInput, deps: RentDeps): Promise
   if (hud && hud.usedBedrooms !== input.bedrooms) {
     caveats.push(`HUD publishes no rent for ${input.bedrooms} bedrooms, so its ${hud.usedBedrooms}-bedroom figure was used.`);
   }
-  if (census && census.marginOfError === null) caveats.push("Census gave no margin of error for this ZIP, so its range has no width.");
+  if (census && !census.topCoded && census.marginOfError === null) caveats.push("Census gave no margin of error for this ZIP, so its range has no width.");
   if (census && census.marginOfError !== null && census.marginOfError > census.medianGrossRent * 0.25) {
     caveats.push("Census's margin of error is large here (few renters were surveyed), so the range is wide.");
   }
@@ -96,7 +96,21 @@ export async function getRentEstimate(input: RentInput, deps: RentDeps): Promise
   let low: number, mid: number, high: number;
   let lowSources = all, highSources = all;
   let howBuilt: string;
-  if (hud && census) {
+  if (census?.topCoded) {
+    // Census only says "at least this much". Use it as a floor for the high figure, never as an exact median.
+    const floor = census.medianGrossRent;
+    const base = hud ? round(hud.rent) : round(floor);
+    low = mid = base;
+    high = round(Math.max(base, floor));
+    highSources = [censusSource!];
+    howBuilt = hud
+      ? `Low and middle are HUD's fair market rent ($${hud.rent.toLocaleString("en-US")}); high is Census's reported median of $${floor.toLocaleString("en-US")}, which is a floor because Census only says the median is that or more.`
+      : `Census only says the median rent here is $${floor.toLocaleString("en-US")} or more, so that is a floor and the range has no real width.`;
+    caveats.push(
+      `Census says typical rent in ZIP ${zip} is $${floor.toLocaleString("en-US")} or more (the top of its scale), so the high figure is a minimum, not a ceiling` +
+        (hud ? `, and HUD's figure may be too low.` : `.`),
+    );
+  } else if (hud && census) {
     const moe = census.marginOfError ?? 0;
     const cLow = Math.max(0, census.medianGrossRent - moe);
     const cHigh = census.medianGrossRent + moe;
