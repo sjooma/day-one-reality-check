@@ -192,7 +192,7 @@ export function buildMemo(args: {
   const mo = maxOffer({ rent: rentRange, taxForPrice, loan, costs, targets });
 
   const caveats = [
-    "Defaults marked 'proposed, awaiting owner decision' in the sources are starting guesses, not facts.",
+    "Repairs, capex, management, closing costs and the two targets are owner-approved starting assumptions, not measured facts.",
     "Rent comes from area statistics (HUD and Census), not from this property's actual lease.",
     ...(quoted ? [] : ["Insurance is an estimate, not a quote. Replace it with a real quote."]),
   ];
