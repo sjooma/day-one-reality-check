@@ -114,14 +114,14 @@ export function compareRow(input: BillInput, facts: ParcelFacts | null, millage:
   if (!millage) {
     return { ...base, status: "no-rate", message: `No millage for district ${facts.taxDistrict ?? "(unknown)"}.` };
   }
-  const predictedFromPrice = taxAtPurchasePrice(input.salePrice, millage.totalMills);
+  const predictedFromPrice = taxAtPurchasePrice(input.salePrice, millage.countyBillMills);
   const predictedFromCountyValue =
-    facts.assessedForBillYear === null ? null : taxFromAssessedValue(facts.assessedForBillYear, millage.totalMills);
+    facts.assessedForBillYear === null ? null : taxFromAssessedValue(facts.assessedForBillYear, millage.countyBillMills);
   return {
     ...base,
     status: input.hasExemption ? "left-out-exemption" : "compared",
     message: input.hasExemption ? "Real bill had an exemption; we predict none, so this row is not scored." : undefined,
-    mills: millage.totalMills,
+    mills: millage.countyBillMills,
     predictedFromPrice,
     predictedFromCountyValue,
     errorFromPrice: err(predictedFromPrice, input.actualBill),

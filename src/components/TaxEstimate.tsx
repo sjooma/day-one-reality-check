@@ -57,6 +57,13 @@ export default function TaxEstimate({ parcel, price }: { parcel: Parcel; price: 
         estimate, not a bill.
       </p>
 
+      {estimate.separateCityTaxHigh !== null && estimate.countyBillHigh !== null && (
+        <p className="text-xs">
+          Of the high figure, about {formatUsd(estimate.countyBillHigh)} is on your Fulton County bill and about{" "}
+          {formatUsd(estimate.separateCityTaxHigh)} is city tax you pay the city directly.
+        </p>
+      )}
+
       <details open className="text-xs">
         <summary className="cursor-pointer font-medium">Why</summary>
         <ul className="mt-1 list-disc space-y-1 pl-5">
