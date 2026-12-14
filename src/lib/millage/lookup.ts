@@ -7,7 +7,7 @@ import {
   SOURCES,
   type Confidence,
 } from "./data";
-import { ASSESSMENT_RATIO } from "@/lib/tax/rules/georgia";
+import { ASSESSMENT_RATIO, ruleList } from "@/lib/tax/rules/georgia";
 
 export type MillageComponent = { name: string; mills: number; source: { label: string; url: string } };
 
@@ -19,6 +19,12 @@ export type MillageResult = {
   components: MillageComponent[];
   /** Sum of components, rounded to 3 decimals (the precision rates are published at). */
   totalMills: number;
+  /** The city's own levy (or the Fulton Industrial special-services levy), already inside totalMills. */
+  localMills: number;
+  /** True when the Fulton County bill includes this city's tax (rule FULTON-BILL-SCOPE) or there is no city tax to bill. */
+  localTaxOnCountyBill: boolean;
+  /** Mills that appear on the Fulton County bill: totalMills, minus the city levy when the city bills separately. */
+  countyBillMills: number;
   confidence: Confidence;
   /** Things the reader should know before relying on this number. */
   caveats: string[];
@@ -72,13 +78,20 @@ export function lookupMillage(taxDistrict: string | null | undefined): MillageRe
   }
   caveats.push(`Rates are for tax year ${MILLAGE_YEAR}. Later years' rates may differ.`);
 
+  const totalMills = round3(components.reduce((sum, c) => sum + c.mills, 0));
+  const localTaxOnCountyBill = isFid || ruleList("FULTON-BILL-SCOPE").includes(jurisdiction.prefix);
+  const countyBillMills = localTaxOnCountyBill ? totalMills : round3(totalMills - jurisdiction.localMills);
+
   return {
     taxDistrict: taxDistrict.trim().toUpperCase(),
     year: MILLAGE_YEAR,
     retrievedOn: MILLAGE_RETRIEVED_ON,
     jurisdiction: jurisdiction.name,
     components,
-    totalMills: round3(components.reduce((sum, c) => sum + c.mills, 0)),
+    totalMills,
+    localMills: jurisdiction.localMills,
+    localTaxOnCountyBill,
+    countyBillMills,
     confidence: jurisdiction.confidence,
     caveats,
   };

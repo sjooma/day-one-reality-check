@@ -115,9 +115,17 @@ describe("rules and caveats", () => {
     expect(eastPoint.high).toBe(10108.35); // seller's value kept
     expect(eastPoint.ruleIds).toContain("FULTON-BILL-SCOPE");
     expect(eastPoint.caveats.join(" ")).toMatch(/City of East Point bills its own property tax/);
+    // The county bill leaves out East Point's own levy; the total still includes it.
+    const m = lookupMillage("20")!;
+    expect(m.localTaxOnCountyBill).toBe(false);
+    expect(m.countyBillMills).toBeCloseTo(m.totalMills - m.localMills, 3);
+    expect(eastPoint.countyBillHigh!).toBeLessThan(eastPoint.high!);
+    expect(eastPoint.countyBillHigh! + eastPoint.separateCityTaxHigh!).toBeCloseTo(eastPoint.high!, 2);
     for (const district of ["05W", "59", "57", "35", "65", "55", "50", "40"]) {
       const e = estimateTax(parcel({ taxDistrict: district }), 300000, lookupMillage(district));
       expect(e.ruleIds, district).not.toContain("FULTON-BILL-SCOPE");
+      expect(e.separateCityTaxHigh, district).toBeNull();
+      expect(e.countyBillHigh, district).toBe(e.high);
     }
   });
 

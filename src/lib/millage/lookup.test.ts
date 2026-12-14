@@ -88,3 +88,22 @@ describe("tax math", () => {
 function round(n: number) {
   return Math.round(n * 1000) / 1000;
 }
+
+describe("what appears on the county bill", () => {
+  it("leaves out the city levy for cities that bill separately (Alpharetta, East Point, Roswell)", () => {
+    for (const district of ["10", "20", "45"]) {
+      const m = lookupMillage(district)!;
+      expect(m.localTaxOnCountyBill, district).toBe(false);
+      expect(m.countyBillMills, district).toBeCloseTo(m.totalMills - m.localMills, 3);
+    }
+    expect(lookupMillage("10")!.countyBillMills).toBeCloseTo(26.119, 3); // 31.869 - 5.75
+  });
+
+  it("keeps the city levy for county-billed cities and the Fulton Industrial district", () => {
+    for (const district of ["05", "59", "57", "35", "65", "55", "50", "40", "70"]) {
+      const m = lookupMillage(district)!;
+      expect(m.localTaxOnCountyBill, district).toBe(true);
+      expect(m.countyBillMills, district).toBe(m.totalMills);
+    }
+  });
+});

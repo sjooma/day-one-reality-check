@@ -20,5 +20,5 @@ the total with every component sourced, and returns `null` for an unknown code i
    The backtest against real 2025 bills (Day 5) is the real test of this table.
 
 ## Added with the tax worker
-- The county bill includes city tax only for some cities (rule `FULTON-BILL-SCOPE`). For the others, the Tax Commissioner's bill omits the city levy, so it cannot be used to check that city's rate. The tax worker adds a caveat for those cities.
+- The county bill includes city tax only for some cities (rule `FULTON-BILL-SCOPE`). For the others, the Tax Commissioner's bill omits the city levy, so it cannot be used to check that city's rate. The tax worker adds a caveat for those cities and reports the county-bill-only figures (`countyBillHigh`, `countyBillLow`) separately from the all-in total.
 - The 40% assessment ratio now lives in `src/lib/tax/rules/georgia.ts` (rule `GA-ASSESS-40`), not in this folder.
