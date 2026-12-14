@@ -1,0 +1,48 @@
+{
+  "result": {
+    "input": {
+      "address": {
+        "address": "167 Peachtree St SW Atlanta GA"
+      },
+      "vintage": {
+        "isDefault": true,
+        "id": "4",
+        "vintageName": "Current_Current",
+        "vintageDescription": "Current Vintage - Current Benchmark"
+      },
+      "benchmark": {
+        "isDefault": true,
+        "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+        "id": "4",
+        "benchmarkName": "Public_AR_Current"
+      }
+    },
+    "addressMatches": [
+      {
+        "matchedAddress": "167 PEACHTREE ST SW, ATLANTA, GA, 30303",
+        "geographies": {
+          "2020 Census ZIP Code Tabulation Areas": [
+            {
+              "GEOID": "30303",
+              "CENTLAT": "+33.7528453",
+              "AREAWATER": 0,
+              "BASENAME": "30303",
+              "OID": "221704258282136",
+              "ZCTA5": "30303",
+              "LSADC": "Z5",
+              "FUNCSTAT": "S",
+              "INTPTLAT": "+33.7528453",
+              "NAME": "ZCTA5 30303",
+              "OBJECTID": 11496,
+              "CENTLON": "-084.3902259",
+              "AREALAND": 2685165,
+              "INTPTLON": "-084.3902259",
+              "MTFCC": "G6350",
+              "ZCTA5CC": "B5"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

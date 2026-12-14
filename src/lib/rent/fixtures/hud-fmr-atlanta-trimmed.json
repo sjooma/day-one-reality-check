@@ -1,0 +1,70 @@
+{
+  "data": {
+    "county_name": "",
+    "counties_msa": "(trimmed for the fixture)",
+    "town_name": "",
+    "metro_status": "1.0",
+    "metro_name": "Atlanta-Sandy Springs-Roswell, GA",
+    "area_name": "Atlanta-Sandy Springs-Roswell, GA HUD Metro FMR Area",
+    "smallarea_status": "1",
+    "year": "2027",
+    "basicdata": [
+      {
+        "zip_code": "MSA level",
+        "Efficiency": 1554,
+        "One-Bedroom": 1619,
+        "Two-Bedroom": 1762,
+        "Three-Bedroom": 2099,
+        "Four-Bedroom": 2493
+      },
+      {
+        "zip_code": "30005",
+        "Efficiency": 1900,
+        "One-Bedroom": 1980,
+        "Two-Bedroom": 2150,
+        "Three-Bedroom": 2560,
+        "Four-Bedroom": 3040
+      },
+      {
+        "zip_code": "30067",
+        "Efficiency": 1680,
+        "One-Bedroom": 1750,
+        "Two-Bedroom": 1900,
+        "Three-Bedroom": 2260,
+        "Four-Bedroom": 2690
+      },
+      {
+        "zip_code": "30097",
+        "Efficiency": 1840,
+        "One-Bedroom": 1920,
+        "Two-Bedroom": 2090,
+        "Three-Bedroom": 2490,
+        "Four-Bedroom": 2960
+      },
+      {
+        "zip_code": "30303",
+        "Efficiency": 1680,
+        "One-Bedroom": 1750,
+        "Two-Bedroom": 1910,
+        "Three-Bedroom": 2280,
+        "Four-Bedroom": 2700
+      },
+      {
+        "zip_code": "30305",
+        "Efficiency": 1980,
+        "One-Bedroom": 2060,
+        "Two-Bedroom": 2240,
+        "Three-Bedroom": 2670,
+        "Four-Bedroom": 3170
+      },
+      {
+        "zip_code": "30318",
+        "Efficiency": 1630,
+        "One-Bedroom": 1700,
+        "Two-Bedroom": 1850,
+        "Three-Bedroom": 2220,
+        "Four-Bedroom": 2640
+      }
+    ]
+  }
+}
