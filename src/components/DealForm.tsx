@@ -5,6 +5,7 @@ import { DEAL_DEFAULTS } from "@/lib/defaults";
 import { formatUsd } from "@/lib/format";
 import { lookupMillage } from "@/lib/millage/lookup";
 import type { Parcel, ParcelLookupResult } from "@/lib/parcel/schema";
+import RentEstimate from "./RentEstimate";
 import TaxEstimate from "./TaxEstimate";
 
 const inputClass =
@@ -14,6 +15,8 @@ const hintClass = "mt-1 text-xs text-zinc-500 dark:text-zinc-400";
 
 export default function DealForm() {
   const [price, setPrice] = useState("");
+  const [bedrooms, setBedrooms] = useState(String(DEAL_DEFAULTS.bedrooms));
+  const [zip, setZip] = useState("");
   const [lookup, setLookup] = useState<
     | { status: "idle" }
     | { status: "loading" }
@@ -84,6 +87,45 @@ export default function DealForm() {
         {showPricePreview && <p className={hintClass}>{formatUsd(priceNumber)}</p>}
       </div>
 
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="bedrooms" className={labelClass}>
+            Bedrooms <span className="text-red-600">*</span>
+          </label>
+          <input
+            id="bedrooms"
+            name="bedrooms"
+            type="number"
+            required
+            min={0}
+            max={10}
+            step={1}
+            value={bedrooms}
+            onChange={(event) => setBedrooms(event.target.value)}
+            className={inputClass}
+          />
+          <p className={hintClass}>The county record has no bedroom count. Used for the rent range. Default: {DEAL_DEFAULTS.bedrooms}</p>
+        </div>
+        <div>
+          <label htmlFor="zip" className={labelClass}>
+            ZIP code (optional)
+          </label>
+          <input
+            id="zip"
+            name="zip"
+            type="text"
+            inputMode="numeric"
+            pattern="\d{5}"
+            maxLength={5}
+            placeholder="30303"
+            value={zip}
+            onChange={(event) => setZip(event.target.value)}
+            className={inputClass}
+          />
+          <p className={hintClass}>If blank, we look it up from the address with the Census Geocoder.</p>
+        </div>
+      </div>
+
       <details className="rounded-md border border-zinc-200 p-4 dark:border-zinc-800">
         <summary className="cursor-pointer text-sm font-medium text-zinc-800 dark:text-zinc-200">
           Advanced (optional)
@@ -94,22 +136,6 @@ export default function DealForm() {
         </p>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="bedrooms" className={labelClass}>
-              Bedrooms
-            </label>
-            <input
-              id="bedrooms"
-              name="bedrooms"
-              type="number"
-              min={0}
-              step={1}
-              defaultValue={DEAL_DEFAULTS.bedrooms}
-              className={inputClass}
-            />
-            <p className={hintClass}>Default: {DEAL_DEFAULTS.bedrooms}</p>
-          </div>
-
           <div>
             <label htmlFor="downPayment" className={labelClass}>
               Down payment (%)
@@ -253,8 +279,9 @@ export default function DealForm() {
           <p className="font-medium">Property confirmed.</p>
           <ParcelDetails parcel={confirmed} />
           <TaxEstimate parcel={confirmed} price={showPricePreview ? priceNumber : null} />
+          <RentEstimate address={confirmed.address} zip={zip} bedrooms={bedrooms} />
           <p className="mt-3">
-            Coming soon: the rent, loan and maximum-offer numbers aren&apos;t built yet. Nothing you
+            Coming soon: the loan and maximum-offer numbers aren&apos;t shown here yet. Nothing you
             entered has been saved.
           </p>
         </section>

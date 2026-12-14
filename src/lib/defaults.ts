@@ -7,7 +7,7 @@
  */
 export const DEAL_DEFAULTS = {
   bedrooms: 3,
-  downPaymentPercent: 25,
-  interestRatePercent: 7.25,
+  downPaymentPercent: 20,
+  interestRatePercent: 7.5,
   loanTermYears: 30,
 } as const;
