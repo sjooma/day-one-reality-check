@@ -1,6 +1,8 @@
 import { z } from "zod";
-import { taxAtPurchasePrice, taxFromAssessedValue, type MillageResult } from "@/lib/millage/lookup";
+import { taxFromAssessedValue, type MillageResult } from "@/lib/millage/lookup";
+import type { Parcel } from "@/lib/parcel/schema";
 import { ASSESSMENT_RATIO } from "@/lib/tax/rules/georgia";
+import { estimateTax } from "@/lib/tax/worker";
 
 /** The year of the real bills being compared. */
 export const BILL_YEAR = 2025;
@@ -11,7 +13,8 @@ export const BillInputSchema = z.object({
   parcelId: z.string().min(1),
   salePrice: z.number().positive(),
   saleDate: z.string(),
-  actualBill: z.number().positive(),
+  /** Sum of the 2025 TAX lines on the real bill (county, schools, city, bonds). Fees are left out. */
+  actualTax: z.number().positive(),
   /** True if the real bill included a homestead or other exemption. We predict a rental (no exemption), so these are left out of the stats. */
   hasExemption: z.boolean(),
   notes: z.string(),
@@ -43,7 +46,7 @@ function splitCsvLine(line: string): string[] {
 
 const money = (s: string) => Number(s.replace(/[$,\s]/g, ""));
 
-export const CSV_HEADER = ["parcel_id", "sale_price", "sale_date", "actual_2025_bill", "bill_has_exemption", "notes"];
+export const CSV_HEADER = ["parcel_id", "sale_price", "sale_date", "actual_2025_tax", "bill_has_exemption", "notes"];
 
 export function parseBillsCsv(text: string): { rows: BillInput[]; errors: string[] } {
   const lines = text
@@ -53,6 +56,9 @@ export function parseBillsCsv(text: string): { rows: BillInput[]; errors: string
   const errors: string[] = [];
   if (lines.length === 0) return { rows: [], errors: ["The CSV has no rows."] };
   const header = splitCsvLine(lines[0]).map((h) => h.toLowerCase());
+  if (header.includes("actual_2025_bill") && !header.includes("actual_2025_tax")) {
+    return { rows: [], errors: ['Rename the column "actual_2025_bill" to "actual_2025_tax". It must hold the sum of the tax lines only, with no fees.'] };
+  }
   const missing = CSV_HEADER.filter((h) => !header.includes(h));
   if (missing.length) return { rows: [], errors: [`Missing column(s): ${missing.join(", ")}`] };
   const col = (cells: string[], name: string) => cells[header.indexOf(name)] ?? "";
@@ -65,7 +71,7 @@ export function parseBillsCsv(text: string): { rows: BillInput[]; errors: string
       parcelId: col(cells, "parcel_id"),
       salePrice: money(col(cells, "sale_price")),
       saleDate: col(cells, "sale_date"),
-      actualBill: money(col(cells, "actual_2025_bill")),
+      actualTax: money(col(cells, "actual_2025_tax")),
       hasExemption: ["yes", "y", "true"].includes(exemption),
       notes: col(cells, "notes"),
     });
@@ -82,8 +88,14 @@ export function parseBillsCsv(text: string): { rows: BillInput[]; errors: string
 export type ParcelFacts = {
   address: string;
   taxDistrict: string | null;
-  /** County assessed value for BILL_YEAR (before exemptions), if the value table has it. */
+  /** County assessed value for BILL_YEAR (before exemptions), if the value table has it. Used ONLY by control Method B. */
   assessedForBillYear: number | null;
+  /**
+   * The county's values for the year the home was SOLD, which is what the seller's value looked like when the home was
+   * listed. Method A gives these to the tax worker. They must not come from BILL_YEAR (that would leak the answer).
+   */
+  valuesAtSale: { taxYear: number; assessedValue: number; appraisedValue: number } | null;
+  exemptionCode: string | null;
 };
 
 export type RowStatus = "compared" | "left-out-exemption" | "no-parcel" | "no-rate" | "lookup-failed";
@@ -94,13 +106,20 @@ export type RowResult = {
   message?: string;
   address?: string;
   taxDistrict?: string | null;
+  /** The millage compared against the county bill: all-in, or county + school only when the city bills separately. */
   mills?: number;
-  /** Method A: what the product does. 40% of the sale price times the rate. */
-  predictedFromPrice?: number;
-  /** Method B: the county's own 2025 assessed value times the rate. Isolates the rate from reassessment. */
+  /** True when the city's own tax is not on the county bill, so only county + school millage was used. */
+  countySchoolOnly?: boolean;
+  /** Method A: what the product tells an investor to underwrite, the tax worker's HIGH figure (county-bill part only). */
+  predictedHigh?: number;
+  /** The tax worker's LOW figure (county-bill part only). Null when the county value at sale was unknown. */
+  predictedLow?: number | null;
+  /** Did the real tax fall inside the predicted low-high range? Null when there is no low figure. */
+  insideRange?: boolean | null;
+  /** Method B (control only, never an input to A): the county's own 2025 assessed value times the rate. Isolates the rate from reassessment. */
   predictedFromCountyValue?: number | null;
   /** (predicted - actual) / actual. Positive = we over-predicted. */
-  errorFromPrice?: number;
+  errorHigh?: number;
   errorFromCountyValue?: number | null;
   /** County 2025 assessed value divided by 40% of the sale price. Below 1 means the county had not caught up to the price. */
   countyValueVsPrice?: number | null;
@@ -108,30 +127,71 @@ export type RowResult = {
 
 const err = (predicted: number, actual: number) => (predicted - actual) / actual;
 
+const COUNTY_URL = "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0";
+
+/** A parcel as it looked when the home was listed: the county values for the sale year, nothing from the bill year. */
+function parcelAtSale(input: BillInput, facts: ParcelFacts): Parcel {
+  const v = facts.valuesAtSale;
+  return {
+    parcelId: input.parcelId,
+    taxYear: null,
+    address: facts.address,
+    owner: null,
+    taxDistrict: facts.taxDistrict,
+    assessedValue: v?.assessedValue ?? null,
+    appraisedValue: v?.appraisedValue ?? null,
+    livingUnits: null,
+    propertyClass: null,
+    landUseCode: null,
+    exemptionCode: facts.exemptionCode,
+    landAcres: null,
+    valueTaxYear: v?.taxYear ?? null,
+    valueHistory: [],
+    valuesSourceUrl: null,
+    sourceUrl: COUNTY_URL,
+    retrievedAt: "2026-01-01T00:00:00.000Z",
+  };
+}
+
 export function compareRow(input: BillInput, facts: ParcelFacts | null, millage: MillageResult | null): RowResult {
   if (!facts) return { input, status: "no-parcel", message: "Parcel ID not found in the county layer." };
   const base = { input, address: facts.address, taxDistrict: facts.taxDistrict };
   if (!millage) {
     return { ...base, status: "no-rate", message: `No millage for district ${facts.taxDistrict ?? "(unknown)"}.` };
   }
-  const predictedFromPrice = taxAtPurchasePrice(input.salePrice, millage.countyBillMills);
+  // Method A: the real tax worker, fed only what was known at listing time (sale price and the sale-year county value).
+  const estimate = estimateTax(parcelAtSale(input, facts), input.salePrice, millage);
+  if (estimate.countyBillHigh === null) {
+    return { ...base, status: "no-rate", message: estimate.unavailableReason ?? "The tax worker gave no estimate." };
+  }
+  const predictedHigh = estimate.countyBillHigh;
+  const predictedLow = estimate.countyBillLow;
+  // Method B: control. Uses the 2025 value and is never an input to Method A.
   const predictedFromCountyValue =
     facts.assessedForBillYear === null ? null : taxFromAssessedValue(facts.assessedForBillYear, millage.countyBillMills);
+  const countySchoolOnly = !millage.localTaxOnCountyBill;
   return {
     ...base,
     status: input.hasExemption ? "left-out-exemption" : "compared",
-    message: input.hasExemption ? "Real bill had an exemption; we predict none, so this row is not scored." : undefined,
+    message: input.hasExemption
+      ? "Real bill had an exemption; we predict none, so this row is not scored."
+      : countySchoolOnly
+        ? `${millage.jurisdiction} bills its own city tax, so only county and school millage were compared.`
+        : undefined,
     mills: millage.countyBillMills,
-    predictedFromPrice,
+    countySchoolOnly,
+    predictedHigh,
+    predictedLow,
+    insideRange: predictedLow === null ? null : input.actualTax >= Math.min(predictedLow, predictedHigh) - 0.005 && input.actualTax <= Math.max(predictedLow, predictedHigh) + 0.005,
     predictedFromCountyValue,
-    errorFromPrice: err(predictedFromPrice, input.actualBill),
-    errorFromCountyValue: predictedFromCountyValue === null ? null : err(predictedFromCountyValue, input.actualBill),
+    errorHigh: err(predictedHigh, input.actualTax),
+    errorFromCountyValue: predictedFromCountyValue === null ? null : err(predictedFromCountyValue, input.actualTax),
     countyValueVsPrice:
       facts.assessedForBillYear === null ? null : facts.assessedForBillYear / (input.salePrice * ASSESSMENT_RATIO),
   };
 }
 
-export type MethodStats = { n: number; mape: number; withinTarget: number; medianError: number };
+export type MethodStats = { n: number; mape: number; withinTarget: number; medianError: number; /** Average signed error: positive means we lean high. */ bias: number };
 
 function stats(errors: number[]): MethodStats | null {
   if (errors.length === 0) return null;
@@ -141,6 +201,7 @@ function stats(errors: number[]): MethodStats | null {
   return {
     n: errors.length,
     mape: abs.reduce((s, x) => s + x, 0) / abs.length,
+    bias: errors.reduce((s, x) => s + x, 0) / errors.length,
     withinTarget: abs.filter((x) => x <= TARGET_WITHIN).length / abs.length,
     medianError: sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2,
   };
@@ -152,7 +213,12 @@ export function summarize(results: RowResult[]) {
     total: results.length,
     scored: scored.length,
     leftOut: results.length - scored.length,
-    fromPrice: stats(scored.map((r) => r.errorFromPrice as number)),
+    fromPrice: stats(scored.map((r) => r.errorHigh as number)),
+    /** Share of scored rows whose real tax fell inside the predicted low-high range (rows without a low figure are skipped). */
+    insideRange: (() => {
+      const known = scored.filter((r) => r.insideRange !== null && r.insideRange !== undefined);
+      return known.length === 0 ? null : { n: known.length, share: known.filter((r) => r.insideRange).length / known.length };
+    })(),
     fromCountyValue: stats(scored.flatMap((r) => (r.errorFromCountyValue == null ? [] : [r.errorFromCountyValue]))),
   };
 }
@@ -178,28 +244,39 @@ export function renderReport(results: RowResult[], generatedAt: string): string 
   const s = summarize(results);
   const line = (label: string, m: MethodStats | null) =>
     m
-      ? `| ${label} | ${m.n} | ${(m.mape * 100).toFixed(1)}% | ${(m.withinTarget * 100).toFixed(0)}% | ${pct(m.medianError)} |`
-      : `| ${label} | 0 | n/a | n/a | n/a |`;
+      ? `| ${label} | ${m.n} | ${(m.mape * 100).toFixed(1)}% | ${pct(m.bias)} | ${(m.withinTarget * 100).toFixed(0)}% | ${pct(m.medianError)} |`
+      : `| ${label} | 0 | n/a | n/a | n/a | n/a |`;
   const rows = results
     .map((r) => {
       const i = r.input;
       if (r.status !== "compared" && r.status !== "left-out-exemption") {
-        return `| ${i.parcelId} | ${r.status} | | | ${usd(i.actualBill)} | | | | ${r.message ?? ""} |`;
+        return `| ${i.parcelId} | ${r.status} | | | ${usd(i.actualTax)} | | | | | | ${r.message ?? ""} |`;
       }
-      return `| ${i.parcelId} | ${r.status === "compared" ? "scored" : "not scored (exemption)"} | ${r.address} (${r.taxDistrict}) | ${r.mills?.toFixed(3)} | ${usd(i.actualBill)} | ${usd(r.predictedFromPrice ?? 0)} (${pct(r.errorFromPrice ?? 0)}) | ${r.predictedFromCountyValue == null ? "n/a" : `${usd(r.predictedFromCountyValue)} (${pct(r.errorFromCountyValue ?? 0)})`} | ${r.countyValueVsPrice == null ? "n/a" : r.countyValueVsPrice.toFixed(2)} | ${i.notes} |`;
+      const range =
+        r.predictedLow == null || r.predictedHigh === undefined
+          ? "n/a"
+          : `${usd(Math.min(r.predictedLow, r.predictedHigh))} to ${usd(Math.max(r.predictedLow, r.predictedHigh))}`;
+      const inside = r.insideRange == null ? "n/a" : r.insideRange ? "yes" : "no";
+      const basis = r.countySchoolOnly ? "county + school only" : "all-in";
+      return `| ${i.parcelId} | ${r.status === "compared" ? "scored" : "not scored (exemption)"} | ${r.address} (${r.taxDistrict}) | ${r.mills?.toFixed(3)} (${basis}) | ${usd(i.actualTax)} | ${usd(r.predictedHigh ?? 0)} (${pct(r.errorHigh ?? 0)}) | ${range} | ${inside} | ${r.predictedFromCountyValue == null ? "n/a" : `${usd(r.predictedFromCountyValue)} (${pct(r.errorFromCountyValue ?? 0)})`} | ${r.countyValueVsPrice == null ? "n/a" : r.countyValueVsPrice.toFixed(2)} | ${i.notes}${r.message ? ` ${r.message}` : ""} |`;
     })
     .join("\n");
-  return `# Tax bill comparison: predicted vs actual ${BILL_YEAR} bills
+  const inside = s.insideRange ? `${(s.insideRange.share * 100).toFixed(0)}% (${s.insideRange.n} rows)` : "n/a";
+  return `# Tax bill comparison: predicted vs actual ${BILL_YEAR} tax
 
-Generated ${generatedAt}. Target from the plan: predicted tax within ±${TARGET_WITHIN * 100}% of the actual bill for most parcels.
+Generated ${generatedAt}. Target from the plan: predicted tax within ±${TARGET_WITHIN * 100}% of the actual tax for most parcels.
 
-**Method A (what the product does):** 40% of the sale price × the district's ${BILL_YEAR} millage.
-**Method B (control):** the county's own ${BILL_YEAR} assessed value × the same millage. It removes the question of whether the county reassessed to the sale price, so it tests the millage table on its own.
+**Actual tax** is the sum of the real bill's tax lines (county, schools, city, bonds). Fees such as Atlanta's solid waste charge are left out.
 
-| Method | Parcels scored | Mean absolute error | Within ±${TARGET_WITHIN * 100}% | Median error (+ = we over-predict) |
-| --- | --- | --- | --- | --- |
-${line("A: from sale price", s.fromPrice)}
-${line("B: from county value", s.fromCountyValue)}
+**Method A (what the product does):** the tax worker (\`estimateTax\`) given only what an investor knows at listing time: the sale price and the county's value for the sale year. We compare its HIGH figure, the one the product says to underwrite. For cities that bill their own city tax, only county and school millage are compared, and those rows are labelled "county + school only".
+**Method B (control, never an input to A):** the county's own ${BILL_YEAR} assessed value × the same millage. It removes the question of whether the county reassessed to the sale price, so it tests the millage table on its own.
+
+| Method | Parcels scored | Mean absolute error | Bias (+ = we lean high) | Within ±${TARGET_WITHIN * 100}% | Median error |
+| --- | --- | --- | --- | --- | --- |
+${line("A: tax worker, high", s.fromPrice)}
+${line("B: from county value (control)", s.fromCountyValue)}
+
+Real tax inside A's low-high range: ${inside}.
 
 ${s.total} rows read; ${s.scored} scored; ${s.leftOut} not scored.
 
@@ -209,8 +286,8 @@ ${s.total} rows read; ${s.scored} scored; ${s.leftOut} not scored.
 
 "County value vs price" is the county's ${BILL_YEAR} assessed value divided by 40% of the sale price. Below 1.00 means the county had not caught up to the sale price.
 
-| Parcel | Status | Address (district) | Mills | Actual bill | A: from price (error) | B: from county value (error) | County value vs price | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Parcel | Status | Address (district) | Mills | Actual tax | A: high (error) | A: range | Inside range? | B: county value (error) | County value vs price | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ${rows}
 
 Sources: bills entered by hand from the Fulton County Tax Commissioner's tax bill search; assessed values from the county's value-history table; rates from src/lib/millage/data.ts.
