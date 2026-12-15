@@ -54,7 +54,7 @@ async function main() {
     const label = c.isPlanted ? (caught ? "CAUGHT " : "MISSED ") : failedSentences.length > 0 ? "FALSE ALARM " : "clean ok ";
     rows.push(
       `${label} ${c.id}\n` +
-        `    code checks: ${code.length > 0 ? code.map((f) => f.check).join(", ") : "none"}${c.isPlanted ? (codeCaught ? " (expected check fired)" : " (expected check did NOT fire)") : ""}\n` +
+        `    code checks: ${code.length > 0 ? code.map((f) => f.check).join(", ") : "none"}${c.isPlanted ? (c.codeCheck === null ? " (none expected: only the LLM critic can catch this one)" : codeCaught ? " (expected check fired)" : " (expected check did NOT fire)") : ""}\n` +
         (c.isPlanted
           ? `    LLM critic on the planted sentence: ${c.plantedText === null ? "n/a (the error is in the data, not a sentence)" : llmCaught ? show(plantedHits) : "did NOT fail it"}\n` +
             `    LLM critic extra flags (not counted): ${extra.length > 0 ? show(extra) : "none"}`
