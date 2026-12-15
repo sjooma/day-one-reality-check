@@ -9,9 +9,12 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "compare-bills": "tsx scripts/compare-bills.ts"
+    "compare-bills": "tsx scripts/compare-bills.ts",
+    "eval:critic": "node --env-file-if-exists=.env.local --import tsx scripts/eval-critic.ts",
+    "write-memo": "node --env-file-if-exists=.env.local --import tsx scripts/write-memo.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
