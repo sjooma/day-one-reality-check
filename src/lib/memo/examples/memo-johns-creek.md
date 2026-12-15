@@ -1,12 +1,12 @@
 # Deal memo: 405 CADELEIGH CT
 
-**Verdict:** The conservative case supports an offer up to $169,000, far below the $535,000 asking price.
+**Verdict:** Pass: the highest price that meets both targets, $169,000, is far below the $535,000 asking price.
 
 ## Key points
 - At the asking price the base case does not cover its loan payments: net operating income is $14,405 a year against yearly debt service of $35,912.
 - The base case debt service coverage ratio is 0.40x, against a target of 1.20x.
 - Estimated property tax is $6,390 a year at the asking price, at a rate of 29.861 mills.
-- The maximum offer is limited by the cash-on-cash target of 8%.
+- The maximum price is limited by the cash-on-cash target of 8%, so the seller would have to cut the price a long way.
 
 ## Cases
 - **Base:** Rent of $2,560 a month gives annual cash flow of -$21,507 and a cash-on-cash return of -17.48%.

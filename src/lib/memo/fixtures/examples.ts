@@ -12,14 +12,14 @@ import { controlWriter } from "./planted";
 
 export const johnsCreekWriter: WriterOutput = {
   verdict: {
-    action: "offer_up_to_max",
-    text: "The conservative case supports an offer up to {{maxOffer.price}}, far below the {{price}} asking price.",
+    action: "pass",
+    text: "Pass: the highest price that meets both targets, {{maxOffer.price}}, is far below the {{price}} asking price.",
   },
   keyPoints: [
     "At the asking price the base case does not cover its loan payments: net operating income is {{cases.base.results.noi}} a year against yearly debt service of {{cases.base.results.yearlyDebtService}}.",
     "The base case debt service coverage ratio is {{cases.base.results.dscr}}, against a target of {{assumptions.targets.dscr}}.",
     "Estimated property tax is {{tax.high}} a year at the asking price, at a rate of {{tax.mills}}.",
-    "The maximum offer is limited by the cash-on-cash target of {{assumptions.targets.cashOnCash}}.",
+    "The maximum price is limited by the cash-on-cash target of {{assumptions.targets.cashOnCash}}, so the seller would have to cut the price a long way.",
   ],
   cases: {
     base: "Rent of {{cases.base.results.monthlyRent}} a month gives annual cash flow of {{cases.base.results.annualCashFlow}} and a cash-on-cash return of {{cases.base.results.cashOnCash}}.",

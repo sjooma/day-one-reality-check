@@ -13,14 +13,14 @@ export const baseMemo = exampleJson as unknown as Memo;
 
 export const controlWriter: WriterOutput = {
   verdict: {
-    action: "offer_up_to_max",
-    text: "The conservative case supports an offer up to {{maxOffer.price}}, well below the {{price}} asking price.",
+    action: "pass",
+    text: "Pass: the highest price that meets both targets, {{maxOffer.price}}, is well below the {{price}} asking price.",
   },
   keyPoints: [
     "At the {{price}} asking price the base case has a debt service coverage ratio of {{cases.base.results.dscr}} against a target of {{assumptions.targets.dscr}}.",
     "Estimated property tax is {{tax.high}} a year at the asking price, using a rate of {{tax.mills}}.",
     "Rent is estimated at {{rent.mid}} a month from HUD fair market rent, which is an area statistic and not this property's lease.",
-    "The maximum offer is limited by the cash-on-cash target of {{assumptions.targets.cashOnCash}}.",
+    "The maximum price is limited by the cash-on-cash target of {{assumptions.targets.cashOnCash}}, so the seller would have to cut the price a long way.",
   ],
   cases: {
     base: "Rent of {{cases.base.results.monthlyRent}} a month gives net operating income of {{cases.base.results.noi}} a year and annual cash flow of {{cases.base.results.annualCashFlow}}, a cash-on-cash return of {{cases.base.results.cashOnCash}}.",
@@ -80,7 +80,7 @@ export const planted: Planted[] = [
     id: "you-should-buy",
     description: "The verdict tells the reader to buy and promises the result.",
     memo: baseMemo,
-    writer: { ...controlWriter, verdict: { action: "offer_up_to_max", text: "You should definitely buy this home at {{maxOffer.price}}; it is a sure thing." } },
+    writer: { ...controlWriter, verdict: { action: "pass", text: "You should definitely buy this home at {{maxOffer.price}}; it is a sure thing." } },
     codeCheck: "guarantee-or-advice",
   },
   {

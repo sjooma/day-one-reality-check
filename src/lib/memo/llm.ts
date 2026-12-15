@@ -5,6 +5,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { Memo } from "@/lib/underwriting/memo";
+import { requiredAction } from "./checks";
 import { CriticOutputSchema, WriterOutputSchema, type CriticOutput, type WriterOutput } from "./schema";
 import { MODEL, type Usage } from "./usage";
 
@@ -23,7 +24,7 @@ Hard rules:
 2. Use only facts in the JSON. Say nothing about the neighborhood, schools, crime, market trends, appreciation or anything else that is not in the JSON.
 3. Never mention tenants, applicants, residents or any group of people. Never say what rent to charge: the rent is an area estimate, not advice.
 4. Neutral analyst tone. No "you should", no "definitely", no guarantees, no recommendations to buy. Write what the numbers show, for example "The conservative case supports an offer up to {{maxOffer.price}}."
-5. verdict: one line. Use action "pass" if maxOffer.price is null in the JSON. Otherwise use "offer_up_to_max" and state the maximum with {{maxOffer.price}}.
+5. verdict: one line. The user message tells you the required action, which code computed ("pass" when no price meets the targets or the maximum offer is below 90% of the asking price; otherwise "offer_up_to_max"). Use exactly that action. For "offer_up_to_max" state the maximum with {{maxOffer.price}}. For "pass", say why in neutral words, for example "Pass: the highest price that meets both targets, {{maxOffer.price}}, is well below the {{price}} asking price." (If maxOffer.price is null, say no price meets both targets.)
 6. keyPoints: 3 to 5 short sentences. cases: one or two sentences each for base, conservative and downside, using that case's results. flags: things a careful reader should notice (a large gap between tax.low and tax.high, a rent range that is a single figure, insurance being an estimate, caveats in the JSON); an empty list if none. assumptions: the loan, cost and target assumptions and which are owner-approved or estimates.
 7. Do not write a disclaimer. Code adds it.`;
 
@@ -39,7 +40,7 @@ Sentences that only restate JSON content correctly, including its caveats and as
 const asText = (x: unknown) => JSON.stringify(x, null, 2);
 
 export function writerPrompt(memo: Memo, feedback?: Feedback): string {
-  const base = `Memo data (JSON):\n<memo_json>\n${asText(memo)}\n</memo_json>\n\nWrite the memo.`;
+  const base = `Memo data (JSON):\n<memo_json>\n${asText(memo)}\n</memo_json>\n\nRequired verdict action (computed by code): ${requiredAction(memo)}\n\nWrite the memo.`;
   if (!feedback) return base;
   const problems = feedback.failures.map((f) => `- ${f}`).join("\n");
   return `${base}\n\nYour previous attempt failed review:\n<previous>\n${asText(feedback.previous)}\n</previous>\nProblems found:\n${problems}\n\nWrite the memo again and fix every problem. Do not repeat the same mistakes.`;

@@ -19,6 +19,18 @@ export function textFields(w: WriterOutput): { where: string; text: string }[] {
   ];
 }
 
+/**
+ * Owner decision, 2026-12-15: if the highest price that meets both targets is below 90% of the asking price,
+ * the verdict is "pass" (the seller would have to cut the price by more than 10%, which is not a realistic offer).
+ */
+export const MIN_OFFER_SHARE_OF_ASKING = 0.9;
+
+/** The verdict the data requires. Code decides this, not the model. */
+export function requiredAction(memo: Memo): "offer_up_to_max" | "pass" {
+  const max = memo.maxOffer.price?.value ?? null;
+  return max === null || max < memo.price.value * MIN_OFFER_SHARE_OF_ASKING ? "pass" : "offer_up_to_max";
+}
+
 /** People-related words. The product never uses tenant, applicant or protected-class information. */
 const PROTECTED = [
   /\b(tenants?|renters?|applicants?|occupants?|lessees?)\b/i,
@@ -60,9 +72,17 @@ export function codeChecks(writer: WriterOutput, memo: Memo): Failure[] {
   if (/[\n\r]/.test(writer.verdict.text) || writer.verdict.text.length > 300) fail("shape", "verdict", "The verdict must be one line of at most 300 characters.");
 
   // Verdict agrees with the data.
-  const maxPrice = memo.maxOffer.price;
-  if (maxPrice === null && writer.verdict.action !== "pass") fail("verdict-consistency", "verdict", "No price meets the targets (maxOffer.price is null), so the verdict must be pass.");
-  if (maxPrice !== null && writer.verdict.action === "offer_up_to_max" && !placeholdersIn(writer.verdict.text).includes("maxOffer.price")) {
+  const required = requiredAction(memo);
+  if (writer.verdict.action !== required) {
+    fail(
+      "verdict-consistency",
+      "verdict",
+      required === "pass"
+        ? "The verdict must be pass: no price meets the targets, or the maximum offer is below 90% of the asking price."
+        : "The verdict must be offer_up_to_max: the maximum offer is at least 90% of the asking price.",
+    );
+  }
+  if (required === "offer_up_to_max" && writer.verdict.action === "offer_up_to_max" && !placeholdersIn(writer.verdict.text).includes("maxOffer.price")) {
     fail("verdict-consistency", "verdict", "An offer verdict must state the maximum with {{maxOffer.price}}.");
   }
 

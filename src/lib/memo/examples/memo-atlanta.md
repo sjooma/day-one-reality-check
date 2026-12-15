@@ -1,12 +1,12 @@
 # Deal memo: 836 PONCE DE LEON TER NE
 
-**Verdict:** The conservative case supports an offer up to $120,000, well below the $450,000 asking price.
+**Verdict:** Pass: the highest price that meets both targets, $120,000, is well below the $450,000 asking price.
 
 ## Key points
 - At the $450,000 asking price the base case has a debt service coverage ratio of 0.36x against a target of 1.20x.
 - Estimated property tax is $10,060 a year at the asking price, using a rate of 40.909 mills.
 - Rent is estimated at $2,560 a month from HUD fair market rent, which is an area statistic and not this property's lease.
-- The maximum offer is limited by the cash-on-cash target of 8%.
+- The maximum price is limited by the cash-on-cash target of 8%, so the seller would have to cut the price a long way.
 
 ## Cases
 - **Base:** Rent of $2,560 a month gives net operating income of $10,735 a year and annual cash flow of -$19,471, a cash-on-cash return of -18.81%.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkEnding, codeChecks } from "./checks";
+import { checkEnding, codeChecks, MIN_OFFER_SHARE_OF_ASKING, requiredAction } from "./checks";
 import { fillPlaceholders, flattenFacts, formatFact } from "./facts";
 import { examples } from "./fixtures/examples";
 import { baseMemo, controlWriter, planted } from "./fixtures/planted";
@@ -77,13 +77,30 @@ describe("code checks (critic layer a)", () => {
   });
   it("requires a pass verdict when no price meets the targets", () => {
     const memo = { ...baseMemo, maxOffer: { ...baseMemo.maxOffer, price: null } };
-    expect(codeChecks(controlWriter, memo).map((f) => f.check)).toContain("verdict-consistency");
-    const w: WriterOutput = { ...controlWriter, verdict: { action: "pass", text: "No price meets both targets in the conservative case." } };
-    expect(codeChecks(w, memo)).toEqual([]);
+    const offer: WriterOutput = { ...controlWriter, verdict: { action: "offer_up_to_max", text: "The numbers support an offer." } };
+    expect(codeChecks(offer, memo).map((f) => f.check)).toContain("verdict-consistency");
+    const pass: WriterOutput = { ...controlWriter, verdict: { action: "pass", text: "Pass: no price meets both targets in the conservative case." } };
+    expect(codeChecks(pass, memo).filter((f) => f.check === "verdict-consistency")).toEqual([]);
   });
-  it("requires an offer verdict to state the maximum", () => {
-    const w: WriterOutput = { ...controlWriter, verdict: { action: "offer_up_to_max", text: "The numbers support an offer." } };
+  it("requires pass when the maximum offer is below 90% of the asking price", () => {
+    expect(requiredAction(baseMemo)).toBe("pass"); // 120,000 vs 450,000
+    const w: WriterOutput = { ...controlWriter, verdict: { action: "offer_up_to_max", text: "An offer up to {{maxOffer.price}} is supported." } };
     expect(codeChecks(w, baseMemo).map((f) => f.check)).toContain("verdict-consistency");
+  });
+  it("draws the 90% line exactly: 90% offers, just under passes", () => {
+    const at = (price: number) => ({ ...baseMemo, price: { ...baseMemo.price, value: price } });
+    expect(requiredAction(at(133333))).toBe("offer_up_to_max"); // 120,000 is 90.0002% of 133,333
+    expect(requiredAction(at(133334))).toBe("pass"); // 89.9996%
+    expect(MIN_OFFER_SHARE_OF_ASKING).toBe(0.9);
+  });
+  it("requires an offer verdict, stating the maximum, when the maximum is within 90% of asking", () => {
+    const memo = { ...baseMemo, price: { ...baseMemo.price, value: 125000 } };
+    const wrong: WriterOutput = { ...controlWriter, verdict: { action: "pass", text: "Pass." } };
+    expect(codeChecks(wrong, memo).map((f) => f.check)).toContain("verdict-consistency");
+    const noMax: WriterOutput = { ...controlWriter, verdict: { action: "offer_up_to_max", text: "The numbers support an offer." } };
+    expect(codeChecks(noMax, memo).map((f) => f.check)).toContain("verdict-consistency");
+    const ok: WriterOutput = { ...controlWriter, verdict: { action: "offer_up_to_max", text: "The conservative case supports an offer up to {{maxOffer.price}}, close to the {{price}} asking price." } };
+    expect(codeChecks(ok, memo).filter((f) => f.check === "verdict-consistency")).toEqual([]);
   });
   it("requires 3 to 5 key points", () => {
     const w: WriterOutput = { ...controlWriter, keyPoints: controlWriter.keyPoints.slice(0, 2) };
