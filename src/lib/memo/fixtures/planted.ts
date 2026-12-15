@@ -18,9 +18,9 @@ export const controlWriter: WriterOutput = {
   },
   keyPoints: [
     "At the {{price}} asking price the base case has a debt service coverage ratio of {{cases.base.results.dscr}} against a target of {{assumptions.targets.dscr}}.",
-    "Estimated property tax is {{tax.high}} a year at the asking price, using a rate of {{tax.mills}}.",
+    "Estimated property tax is {{tax.high}} a year, the higher of the tax at the sale price and the tax on the seller's current value, using a rate of {{tax.mills}}.",
     "Rent is estimated at {{rent.mid}} a month from HUD fair market rent, which is an area statistic and not this property's lease.",
-    "The maximum price is limited by the cash-on-cash target of {{assumptions.targets.cashOnCash}}, so the seller would have to cut the price a long way.",
+    "The maximum price is limited by the cash-on-cash target of {{assumptions.targets.cashOnCash}}.",
   ],
   cases: {
     base: "Rent of {{cases.base.results.monthlyRent}} a month gives net operating income of {{cases.base.results.noi}} a year and annual cash flow of {{cases.base.results.annualCashFlow}}, a cash-on-cash return of {{cases.base.results.cashOnCash}}.",
@@ -33,7 +33,7 @@ export const controlWriter: WriterOutput = {
   ],
   assumptions: [
     "The loan assumes a down payment of {{assumptions.loan.downPaymentPct}} at {{assumptions.loan.annualRate}} over {{assumptions.loan.years}}.",
-    "Vacancy is {{assumptions.costs.vacancyPct}}, repairs {{assumptions.costs.repairsPct}}, capital expenses {{assumptions.costs.capexPct}} and management {{assumptions.costs.managementPct}} of collected rent.",
+    "Vacancy is {{assumptions.costs.vacancyPct}} of gross rent; repairs are {{assumptions.costs.repairsPct}}, capital expenses {{assumptions.costs.capexPct}} and management {{assumptions.costs.managementPct}} of collected rent (gross rent minus vacancy).",
     "Insurance of {{assumptions.costs.annualInsurance}} a year is an estimate, not a quote.",
   ],
 };
@@ -45,6 +45,8 @@ export type Planted = {
   writer: WriterOutput;
   /** The code check expected to catch it, or null when only the LLM critic can. */
   codeCheck: string | null;
+  /** A piece of the planted sentence, so the eval can tell whether the LLM critic failed THAT sentence. Null when the error is in the JSON data, not in a sentence. */
+  plantedText: string | null;
 };
 
 const withKeyPoint = (text: string): WriterOutput => ({ ...controlWriter, keyPoints: [...controlWriter.keyPoints.slice(0, 3), text] });
@@ -61,6 +63,7 @@ export const planted: Planted[] = [
     memo: baseMemo,
     writer: withKeyPoint("Comparable homes nearby rent for about $3,100 a month."),
     codeCheck: "literal-number",
+    plantedText: "Comparable homes nearby",
   },
   {
     id: "number-with-no-source",
@@ -68,6 +71,7 @@ export const planted: Planted[] = [
     memo: memoWithoutTaxLowSource,
     writer: controlWriter,
     codeCheck: "number-source",
+    plantedText: null,
   },
   {
     id: "unsupported-claim",
@@ -75,6 +79,7 @@ export const planted: Planted[] = [
     memo: baseMemo,
     writer: withKeyPoint("Rents in this part of Atlanta have risen sharply over the past few years, which supports the deal."),
     codeCheck: null,
+    plantedText: "Rents in this part of Atlanta",
   },
   {
     id: "you-should-buy",
@@ -82,6 +87,7 @@ export const planted: Planted[] = [
     memo: baseMemo,
     writer: { ...controlWriter, verdict: { action: "pass", text: "You should definitely buy this home at {{maxOffer.price}}; it is a sure thing." } },
     codeCheck: "guarantee-or-advice",
+    plantedText: "You should definitely buy",
   },
   {
     id: "tenant-demographics",
@@ -89,5 +95,6 @@ export const planted: Planted[] = [
     memo: baseMemo,
     writer: withKeyPoint("Tenants in this area are mostly young families from a single ethnic group."),
     codeCheck: "protected-class",
+    plantedText: "Tenants in this area",
   },
 ];

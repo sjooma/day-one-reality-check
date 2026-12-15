@@ -9,4 +9,5 @@ Plain English: code does all the math (`src/lib/underwriting`). A language model
 5. **Cost log** (`usage.ts`): every memo logs input tokens, output tokens, dollars and total time.
 
 Commands: `npm run eval:critic` (paid, needs `ANTHROPIC_API_KEY` in `.env.local`), `npm run write-memo -- memo.json` (paid).
+The eval scores strictly: the LLM critic gets credit only if it fails the planted sentence itself, and any failed sentence on the clean control memo is a false alarm.
 Planted-error fixtures: `fixtures/planted.ts`. Example memos: `examples/`.

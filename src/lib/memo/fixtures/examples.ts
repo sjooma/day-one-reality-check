@@ -18,8 +18,8 @@ export const johnsCreekWriter: WriterOutput = {
   keyPoints: [
     "At the asking price the base case does not cover its loan payments: net operating income is {{cases.base.results.noi}} a year against yearly debt service of {{cases.base.results.yearlyDebtService}}.",
     "The base case debt service coverage ratio is {{cases.base.results.dscr}}, against a target of {{assumptions.targets.dscr}}.",
-    "Estimated property tax is {{tax.high}} a year at the asking price, at a rate of {{tax.mills}}.",
-    "The maximum price is limited by the cash-on-cash target of {{assumptions.targets.cashOnCash}}, so the seller would have to cut the price a long way.",
+    "Estimated property tax is {{tax.high}} a year, the higher of the tax at the sale price and the tax on the seller's current value, at a rate of {{tax.mills}}.",
+    "The maximum price is limited by the cash-on-cash target of {{assumptions.targets.cashOnCash}}.",
   ],
   cases: {
     base: "Rent of {{cases.base.results.monthlyRent}} a month gives annual cash flow of {{cases.base.results.annualCashFlow}} and a cash-on-cash return of {{cases.base.results.cashOnCash}}.",
@@ -33,7 +33,7 @@ export const johnsCreekWriter: WriterOutput = {
   ],
   assumptions: [
     "The loan assumes a down payment of {{assumptions.loan.downPaymentPct}} at {{assumptions.loan.annualRate}} over {{assumptions.loan.years}}.",
-    "Vacancy is {{assumptions.costs.vacancyPct}}, repairs {{assumptions.costs.repairsPct}}, capital expenses {{assumptions.costs.capexPct}} and management {{assumptions.costs.managementPct}} of collected rent.",
+    "Vacancy is {{assumptions.costs.vacancyPct}} of gross rent; repairs are {{assumptions.costs.repairsPct}}, capital expenses {{assumptions.costs.capexPct}} and management {{assumptions.costs.managementPct}} of collected rent (gross rent minus vacancy).",
     "Closing costs are {{assumptions.costs.closingCostPct}} of the price. Repairs, capital expenses, management, closing costs and both targets are owner-approved starting assumptions, not measured facts.",
   ],
 };

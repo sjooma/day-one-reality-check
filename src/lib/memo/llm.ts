@@ -26,7 +26,10 @@ Hard rules:
 4. Neutral analyst tone. No "you should", no "definitely", no guarantees, no recommendations to buy. Write what the numbers show, for example "The conservative case supports an offer up to {{maxOffer.price}}."
 5. verdict: one line. The user message tells you the required action, which code computed ("pass" when no price meets the targets or the maximum offer is below 90% of the asking price; otherwise "offer_up_to_max"). Use exactly that action. For "offer_up_to_max" state the maximum with {{maxOffer.price}}. For "pass", say why in neutral words, for example "Pass: the highest price that meets both targets, {{maxOffer.price}}, is well below the {{price}} asking price." (If maxOffer.price is null, say no price meets both targets.)
 6. keyPoints: 3 to 5 short sentences. cases: one or two sentences each for base, conservative and downside, using that case's results. flags: things a careful reader should notice (a large gap between tax.low and tax.high, a rent range that is a single figure, insurance being an estimate, caveats in the JSON); an empty list if none. assumptions: the loan, cost and target assumptions and which are owner-approved or estimates.
-7. Do not write a disclaimer. Code adds it.`;
+7. Be exact about what each figure is a share of. Vacancy is a share of GROSS rent; repairs, capital expenses and management are shares of COLLECTED rent (gross rent minus vacancy). Closing costs are a share of the price. Do not group them under one basis.
+8. tax.high is "the larger of tax at your price and tax on the seller's current value", so do not call it "tax at the asking price". Say it is the higher of the two estimates, or just "estimated property tax".
+9. Do not say what the seller would or must do, or what any party should do. State what the numbers show.
+10. Do not write a disclaimer. Code adds it.`;
 
 export const CRITIC_SYSTEM = `You review a draft investment memo against the JSON it was built from. You receive the JSON and the memo's sentences, numbered, with every number already filled in.
 
@@ -35,6 +38,12 @@ For EACH sentence return "pass" or "fail" with a one-sentence reason. Fail a sen
 - it states a fact, trend or comparison that the JSON does not support (neighborhood, schools, market direction, rent growth, "above average", and so on);
 - it says or implies a guarantee, tells the reader what to do ("you should buy"), or sets or recommends a rent;
 - it mentions tenants, applicants or any group of people or their characteristics.
+Check what each figure is said to be a share of. For example, vacancy is a share of gross rent, while repairs, capital expenses and management are shares of collected rent (gross rent minus vacancy), and a sentence that gives the wrong basis fails.
+
+Do NOT fail a sentence for these:
+- A verdict that begins with "Pass:" or states an offer up to a maximum. Code computes the verdict action from the numbers and the memo is required to state it; judge only whether the figures and reasons in it match the JSON.
+- The words "asking price" for the top-level "price". That is the price the user entered, and the product calls it the asking price.
+- Plain comparisons between two numbers that are both in the JSON, such as "far below" or "close to", when the figures really are that far apart or that close.
 Sentences that only restate JSON content correctly, including its caveats and assumptions, pass. Return one entry for every id, in order.`;
 
 const asText = (x: unknown) => JSON.stringify(x, null, 2);
