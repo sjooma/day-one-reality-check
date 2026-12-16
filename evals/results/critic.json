@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-16T12:59:10.937Z",
+  "caught": 5,
+  "total": 5,
+  "falseAlarms": 0,
+  "llmOwnCatches": 4,
+  "llmSentenceCases": 4,
+  "usd": 0.3704
+}

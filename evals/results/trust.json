@@ -1,0 +1,1886 @@
+{
+  "checkedAt": "2026-12-16T13:00:57.421Z",
+  "ranFrom": "the owner's MacBook (macOS), ordinary home internet, no proxy",
+  "memos": [
+    {
+      "name": "atlanta",
+      "address": "836 PONCE DE LEON TER NE",
+      "passedReview": false,
+      "figures": 38
+    },
+    {
+      "name": "johns-creek",
+      "address": "405 CADELEIGH CT",
+      "passedReview": true,
+      "figures": 38
+    },
+    {
+      "name": "south-fulton",
+      "address": "900 MAGNOLIA BLOSSOM CT",
+      "passedReview": false,
+      "figures": 40
+    }
+  ],
+  "figures": [
+    {
+      "memo": "atlanta",
+      "path": "price",
+      "shown": "$450,000",
+      "urls": []
+    },
+    {
+      "memo": "atlanta",
+      "path": "maxOffer.price",
+      "shown": "$99,000",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.base.results.dscr",
+      "shown": "0.43x",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "assumptions.targets.dscr",
+      "shown": "1.20x",
+      "urls": []
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.base.results.annualCashFlow",
+      "shown": "-$17,230",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.base.results.cashOnCash",
+      "shown": "-16.65%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "assumptions.targets.cashOnCash",
+      "shown": "8%",
+      "urls": []
+    },
+    {
+      "memo": "atlanta",
+      "path": "tax.high",
+      "shown": "$10,060",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.base.results.collectedRent",
+      "shown": "$31,100",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.base.results.cashInvested",
+      "shown": "$103,500",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.base.results.monthlyRent",
+      "shown": "$2,817",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.base.results.noi",
+      "shown": "$12,976",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.base.results.yearlyDebtService",
+      "shown": "$30,206",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.conservative.results.monthlyRent",
+      "shown": "$2,339",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.conservative.results.annualRate",
+      "shown": "8%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.conservative.results.dscr",
+      "shown": "0.28x",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.conservative.results.cashOnCash",
+      "shown": "-22.12%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.downside.results.monthlyRent",
+      "shown": "$2,105",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.downside.results.annualRate",
+      "shown": "8.5%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.downside.results.dscr",
+      "shown": "0.14x",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.downside.results.annualCashFlow",
+      "shown": "-$28,429",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "tax.low",
+      "shown": "$7,364",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "assumptions.costs.annualInsurance",
+      "shown": "$1,532",
+      "urls": [
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "assumptions.loan.downPaymentPct",
+      "shown": "20%",
+      "urls": []
+    },
+    {
+      "memo": "atlanta",
+      "path": "assumptions.loan.annualRate",
+      "shown": "7.5%",
+      "urls": []
+    },
+    {
+      "memo": "atlanta",
+      "path": "assumptions.loan.years",
+      "shown": "30 years",
+      "urls": []
+    },
+    {
+      "memo": "atlanta",
+      "path": "assumptions.costs.vacancyPct",
+      "shown": "8%",
+      "urls": [
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "assumptions.costs.repairsPct",
+      "shown": "8%",
+      "urls": []
+    },
+    {
+      "memo": "atlanta",
+      "path": "assumptions.costs.capexPct",
+      "shown": "5%",
+      "urls": []
+    },
+    {
+      "memo": "atlanta",
+      "path": "assumptions.costs.managementPct",
+      "shown": "8%",
+      "urls": []
+    },
+    {
+      "memo": "atlanta",
+      "path": "assumptions.costs.closingCostPct",
+      "shown": "3%",
+      "urls": []
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.base.results.annualRate",
+      "shown": "7.5%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.conservative.results.noi",
+      "shown": "$8,807",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.downside.results.noi",
+      "shown": "$4,788",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.conservative.results.yearlyDebtService",
+      "shown": "$31,699",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.downside.results.yearlyDebtService",
+      "shown": "$33,217",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.conservative.results.annualCashFlow",
+      "shown": "-$22,891",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "atlanta",
+      "path": "cases.downside.results.cashOnCash",
+      "shown": "-27.47%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "price",
+      "shown": "$535,000",
+      "urls": []
+    },
+    {
+      "memo": "johns-creek",
+      "path": "maxOffer.price",
+      "shown": "$158,000",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.base.results.dscr",
+      "shown": "0.40x",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "assumptions.targets.dscr",
+      "shown": "1.20x",
+      "urls": []
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.base.results.cashOnCash",
+      "shown": "-17.39%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "assumptions.targets.cashOnCash",
+      "shown": "8%",
+      "urls": []
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.base.results.annualCashFlow",
+      "shown": "-$21,402",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.base.results.yearlyDebtService",
+      "shown": "$35,912",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.base.results.noi",
+      "shown": "$14,510",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "tax.high",
+      "shown": "$6,390",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.base.results.insurance",
+      "shown": "$1,532",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "rent.mid",
+      "shown": "$2,572",
+      "urls": [
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.base.results.monthlyRent",
+      "shown": "$2,572",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.base.results.annualRate",
+      "shown": "7.5%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.conservative.results.monthlyRent",
+      "shown": "$2,449",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.conservative.results.annualRate",
+      "shown": "8%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.conservative.results.dscr",
+      "shown": "0.36x",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.conservative.results.annualCashFlow",
+      "shown": "-$24,249",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.downside.results.monthlyRent",
+      "shown": "$2,204",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.downside.results.annualRate",
+      "shown": "8.5%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.downside.results.dscr",
+      "shown": "0.23x",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.downside.results.annualCashFlow",
+      "shown": "-$30,245",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "tax.low",
+      "shown": "$5,713",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "assumptions.loan.downPaymentPct",
+      "shown": "20%",
+      "urls": []
+    },
+    {
+      "memo": "johns-creek",
+      "path": "assumptions.loan.annualRate",
+      "shown": "7.5%",
+      "urls": []
+    },
+    {
+      "memo": "johns-creek",
+      "path": "assumptions.loan.years",
+      "shown": "30 years",
+      "urls": []
+    },
+    {
+      "memo": "johns-creek",
+      "path": "assumptions.costs.vacancyPct",
+      "shown": "8%",
+      "urls": [
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "assumptions.costs.repairsPct",
+      "shown": "8%",
+      "urls": []
+    },
+    {
+      "memo": "johns-creek",
+      "path": "assumptions.costs.capexPct",
+      "shown": "5%",
+      "urls": []
+    },
+    {
+      "memo": "johns-creek",
+      "path": "assumptions.costs.managementPct",
+      "shown": "8%",
+      "urls": []
+    },
+    {
+      "memo": "johns-creek",
+      "path": "assumptions.costs.closingCostPct",
+      "shown": "3%",
+      "urls": []
+    },
+    {
+      "memo": "johns-creek",
+      "path": "assumptions.costs.annualInsurance",
+      "shown": "$1,532",
+      "urls": [
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.conservative.results.noi",
+      "shown": "$13,437",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.downside.results.noi",
+      "shown": "$9,246",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.conservative.results.yearlyDebtService",
+      "shown": "$37,686",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.downside.results.yearlyDebtService",
+      "shown": "$39,491",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.conservative.results.cashOnCash",
+      "shown": "-19.71%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "johns-creek",
+      "path": "cases.downside.results.cashOnCash",
+      "shown": "-24.58%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "price",
+      "shown": "$1,150,000",
+      "urls": []
+    },
+    {
+      "memo": "south-fulton",
+      "path": "maxOffer.price",
+      "shown": "$88,000",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.base.results.dscr",
+      "shown": "0.09x",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "assumptions.targets.dscr",
+      "shown": "1.20x",
+      "urls": []
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.base.results.annualCashFlow",
+      "shown": "-$70,029",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.base.results.cashOnCash",
+      "shown": "-26.48%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "assumptions.targets.cashOnCash",
+      "shown": "8%",
+      "urls": []
+    },
+    {
+      "memo": "south-fulton",
+      "path": "tax.high",
+      "shown": "$13,736",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.base.results.collectedRent",
+      "shown": "$28,395",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "rent.mid",
+      "shown": "$2,572",
+      "urls": [
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.base.results.noi",
+      "shown": "$7,164",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.base.results.yearlyDebtService",
+      "shown": "$77,193",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.base.results.monthlyRent",
+      "shown": "$2,572",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.base.results.annualRate",
+      "shown": "7.5%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.conservative.results.monthlyRent",
+      "shown": "$2,449",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.conservative.results.annualRate",
+      "shown": "8%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.conservative.results.dscr",
+      "shown": "0.08x",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.conservative.results.cashOnCash",
+      "shown": "-28.32%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.downside.results.monthlyRent",
+      "shown": "$2,204",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.downside.results.annualRate",
+      "shown": "8.5%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.downside.results.vacancyLoss",
+      "shown": "$4,232",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.downside.results.insurance",
+      "shown": "$1,915",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.downside.results.noi",
+      "shown": "$1,901",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.downside.results.annualCashFlow",
+      "shown": "-$82,987",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "tax.low",
+      "shown": "$11,922",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "assumptions.costs.annualInsurance",
+      "shown": "$1,532",
+      "urls": [
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "assumptions.loan.downPaymentPct",
+      "shown": "20%",
+      "urls": []
+    },
+    {
+      "memo": "south-fulton",
+      "path": "assumptions.loan.annualRate",
+      "shown": "7.5%",
+      "urls": []
+    },
+    {
+      "memo": "south-fulton",
+      "path": "assumptions.loan.years",
+      "shown": "30 years",
+      "urls": []
+    },
+    {
+      "memo": "south-fulton",
+      "path": "assumptions.costs.vacancyPct",
+      "shown": "8%",
+      "urls": [
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "assumptions.costs.repairsPct",
+      "shown": "8%",
+      "urls": []
+    },
+    {
+      "memo": "south-fulton",
+      "path": "assumptions.costs.capexPct",
+      "shown": "5%",
+      "urls": []
+    },
+    {
+      "memo": "south-fulton",
+      "path": "assumptions.costs.managementPct",
+      "shown": "8%",
+      "urls": []
+    },
+    {
+      "memo": "south-fulton",
+      "path": "assumptions.costs.closingCostPct",
+      "shown": "3%",
+      "urls": []
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.conservative.results.noi",
+      "shown": "$6,091",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.conservative.results.yearlyDebtService",
+      "shown": "$81,008",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.downside.results.yearlyDebtService",
+      "shown": "$84,888",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.downside.results.dscr",
+      "shown": "0.02x",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.conservative.results.annualCashFlow",
+      "shown": "-$74,916",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    },
+    {
+      "memo": "south-fulton",
+      "path": "cases.downside.results.cashOnCash",
+      "shown": "-31.38%",
+      "urls": [
+        "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27",
+        "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
+        "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025",
+        "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=",
+        "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download",
+        "https://dor.georgia.gov/property-tax-valuation",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
+        "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
+        "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+        "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
+        "https://www.steadily.com/states/georgia"
+      ]
+    }
+  ],
+  "links": {
+    "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27": {
+      "ok": true,
+      "status": 200
+    },
+    "https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025": {
+      "ok": true,
+      "status": 200
+    },
+    "https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf": {
+      "ok": true,
+      "status": 200
+    },
+    "https://dor.georgia.gov/property-tax-valuation": {
+      "ok": true,
+      "status": 200
+    },
+    "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/": {
+      "ok": false,
+      "status": 403
+    },
+    "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/": {
+      "ok": false,
+      "status": 403
+    },
+    "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/": {
+      "ok": false,
+      "status": 403
+    },
+    "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json": {
+      "ok": true,
+      "status": 200
+    },
+    "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306": {
+      "ok": true,
+      "status": 200
+    },
+    "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv": {
+      "ok": true,
+      "status": 200
+    },
+    "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060": {
+      "ok": false,
+      "status": 401
+    },
+    "https://www.steadily.com/states/georgia": {
+      "ok": true,
+      "status": 200
+    },
+    "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27": {
+      "ok": true,
+      "status": 200
+    },
+    "https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download": {
+      "ok": true,
+      "status": 200
+    },
+    "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json": {
+      "ok": true,
+      "status": 200
+    },
+    "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2721%25576112580472%27": {
+      "ok": true,
+      "status": 200
+    },
+    "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005": {
+      "ok": true,
+      "status": 200
+    },
+    "https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=": {
+      "ok": true,
+      "status": 200
+    },
+    "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2721+576112580472%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json": {
+      "ok": true,
+      "status": 200
+    }
+  }
+}

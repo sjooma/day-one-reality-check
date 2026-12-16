@@ -40,5 +40,29 @@
     "usd": 0.2107,
     "calls": 3,
     "source": "cost line in live-johns-creek.md at commit bd9cf6a (2026-12-16)"
+  },
+  {
+    "label": "Sample: 836 PONCE DE LEON TER NE",
+    "seconds": 25.6,
+    "usd": 0.2232,
+    "calls": 3,
+    "attempts": 3,
+    "source": "npm run eval:samples, 2026-12-16"
+  },
+  {
+    "label": "Sample: 405 CADELEIGH CT",
+    "seconds": 23,
+    "usd": 0.2131,
+    "calls": 3,
+    "attempts": 2,
+    "source": "npm run eval:samples, 2026-12-16"
+  },
+  {
+    "label": "Sample: 900 MAGNOLIA BLOSSOM CT",
+    "seconds": 25.2,
+    "usd": 0.2239,
+    "calls": 3,
+    "attempts": 3,
+    "source": "npm run eval:samples, 2026-12-16"
   }
 ]
