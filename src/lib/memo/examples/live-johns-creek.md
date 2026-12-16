@@ -3,35 +3,35 @@
 **Verdict:** Pass: the highest price that meets both targets, $169,000, is well below the $535,000 asking price.
 
 ## Key points
-- The highest price at which the conservative case meets both targets is $169,000, and cash-on-cash is the limiting target.
-- At the asking price of $535,000, the base case debt service coverage ratio is 0.40x against a target of 1.20x.
-- The base case annual cash flow is -$21,507, a cash-on-cash return of -17.48% against a target of 8%.
-- Base case net operating income is $14,405 against yearly debt service of $35,912.
-- The cases use the higher property tax estimate of $6,390.
+- The conservative case supports an offer up to $169,000, limited by the cash-on-cash target, against an asking price of $535,000.
+- In the base case, the debt service coverage ratio is 0.40x against a target of 1.20x.
+- In the base case, annual cash flow is -$21,507 and cash-on-cash is -17.48%, against a cash-on-cash target of 8%.
+- Rent is an area estimate of $2,560 a month from a single source, not a lease figure.
+- Estimated property tax of $6,390 a year is used in all three cases.
 
 ## Cases
-- **Base:** At $535,000 with rent of $2,560 a month, the base case shows a debt service coverage ratio of 0.40x and annual cash flow of -$21,507.
-- **Conservative:** The conservative case uses an interest rate of 8% with the same rent, giving a debt service coverage ratio of 0.38x and cash-on-cash of -18.92%. This case supports an offer up to $169,000.
-- **Downside:** The downside case lowers rent to $2,304 a month, raises the rate to 8.5%, doubles vacancy and raises insurance to $1,915. The debt service coverage ratio is 0.25x and annual cash flow is -$29,449.
+- **Base:** At the asking price with a rate of 7.5%, the monthly payment is $2,993 and net operating income is $14,405, which gives a debt service coverage ratio of 0.40x.
+- **Conservative:** With the rate raised to 8% and rent unchanged, the debt service coverage ratio is 0.38x and annual cash flow is -$23,281. This case supports an offer up to $169,000.
+- **Downside:** With rent of $2,304 a month, a rate of 8.5%, higher vacancy and higher insurance of $1,915, the debt service coverage ratio is 0.25x and annual cash flow is -$29,449.
 
 ## Flags
-- The rent range is a single figure ($2,560) because only one source was available, so there is no real range.
-- Rent comes from area statistics (HUD and Census), not from this property's actual lease.
-- The lower tax estimate is $5,713 and the higher estimate is $6,390; the cases use the higher figure.
-- Insurance of $1,532 is an estimate, not a quote.
-- The ZIP code was looked up from the address with the Census Geocoder, and Census rent was skipped because no Census API key is set.
-- The tax rates are for the tax year given in the JSON caveats, and later years' rates may differ.
-- Georgia no longer caps a home's value at its last sale price, so the county could value the home above the purchase price; the higher figure is not presented as a ceiling.
+- Rent is a single figure from one source (HUD fair market rent), so there is no real range; low, mid and high rent are all $2,560.
+- Rent comes from area statistics, not from this property's actual lease.
+- The ZIP code was looked up from the address with the Census Geocoder, not entered by the user.
+- Census rent was skipped because no Census API key is set.
+- The lower tax estimate is $5,713 and the higher estimate is $6,390; the cases use the higher figure. The higher figure is not a ceiling, because Georgia no longer caps a home's value at its last sale price, so the county could value the home above the purchase price.
+- The tax rates are for the tax year shown in the sources list, and later years' rates may differ.
 - No homestead exemption is assumed, because a rental does not qualify.
-- The year's tax bill goes to whoever owned the home on January first, and the sale contract decides any split; the estimate is for the first full year after the county records the sale.
+- The year's tax bill goes to whoever owned the home on the January date, usually the seller, and the sale contract decides any split. The estimate is for the first full year after the county records the sale.
+- Insurance of $1,532 is an estimate, not a quote.
 
 ## Assumptions
-- Loan: down payment of 20%, interest rate of 7.5% and a term of 30 years, chosen by the owner.
-- Vacancy of 8% is a share of gross rent, a rounded value approved by the owner.
-- Repairs of 8%, capex of 5% and management of 8% are shares of collected rent (gross rent minus vacancy), and are owner-approved starting assumptions, not measured facts.
+- Loan: down payment of 20%, rate of 7.5% and a term of 30 years; these are owner-chosen defaults.
+- Vacancy of 8% is a share of gross rent and is a rounded value approved by the owner.
+- Repairs of 8%, capital expenses of 5% and management of 8% are shares of collected rent (gross rent minus vacancy); they are owner-approved starting assumptions, not measured facts.
 - Closing costs of 3% are a share of the price and are an owner-approved starting assumption.
-- Insurance of $1,532 a year is an estimate approved by the owner as a default, not a quote.
-- Targets are a debt service coverage ratio of 1.20x and cash-on-cash of 8%, both owner-approved starting assumptions.
+- Insurance of $1,532 a year is an estimate, approved by the owner as the default, and should be replaced with a quote.
+- Targets are a debt service coverage ratio of 1.20x and cash-on-cash of 8%; both are owner-approved starting assumptions.
 
 ## Sources
 - Calculated by Day-One Reality Check: no web page (calculation), retrieved 2026-12-15T21:09:28.281Z
@@ -64,8 +64,8 @@ This memo is not legal, tax or financial advice.
 
 ---
 Passed review: true. Attempts: 2.
-write #1: 27493 in, 1434 out, $0.0693, 8966 ms
-write #2: 29152 in, 1431 out, $0.0726, 7507 ms
-review #2: 27796 in, 1271 out, $0.0683, 8224 ms
+write #1: 27591 in, 1455 out, $0.0697, 8391 ms
+write #2: 29271 in, 1450 out, $0.0730, 7131 ms
+review #2: 27840 in, 1222 out, $0.0679, 8034 ms
 
-memo: 3 model calls, 84441 input tokens, 4136 output tokens, $0.2102, 24.8 s
+memo: 3 model calls, 84702 input tokens, 4127 output tokens, $0.2107, 23.6 s

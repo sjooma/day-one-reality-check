@@ -3,35 +3,34 @@
 **Verdict:** Pass: the highest price that meets both targets, $120,000, is well below the $450,000 asking price.
 
 ## Key points
-- The highest price at which the conservative case meets both targets is $120,000, and the limiting target is cash-on-cash.
+- The highest price at which the conservative case meets both targets is $120,000, and the cash-on-cash target is the limiting one.
 - At the asking price of $450,000, the base case debt service coverage ratio is 0.36x against a target of 1.20x.
-- At the asking price, the base case annual cash flow is -$19,471 and cash-on-cash is -18.81% against a target of 8%.
-- Estimated property tax of $10,060 is a large share of operating costs of $17,527, leaving net operating income of $10,735 against yearly debt service of $30,206.
+- The base case annual cash flow is -$19,471, a cash-on-cash return of -18.81% against a target of 8%.
+- Estimated property tax of $10,060 a year is a large share of the $28,262 of collected rent in the base case.
 
 ## Cases
-- **Base:** At the asking price, net operating income is $10,735 against yearly debt service of $30,206, giving a debt service coverage ratio of 0.36x and annual cash flow of -$19,471.
-- **Conservative:** With the interest rate at 8%, the debt service coverage ratio is 0.34x and cash-on-cash is -20.25%. This case supports an offer up to $120,000.
-- **Downside:** This case lowers the monthly rent to $2,304, which is the low rent estimate reduced by a tenth, and uses an interest rate of 8.5% with higher vacancy and insurance assumptions. Net operating income is $6,372, the debt service coverage ratio is 0.19x and annual cash flow is -$26,845.
+- **Base:** At the asking price with a rate of 7.5%, net operating income is $10,735 against yearly debt service of $30,206, giving a ratio of 0.36x.
+- **Conservative:** With the rate raised to 8% and rent unchanged, the ratio is 0.34x and annual cash flow is -$20,964. This case supports an offer up to $120,000.
+- **Downside:** With rent of $2,304 a month, a rate of 8.5%, higher vacancy and higher insurance, the ratio is 0.19x and annual cash flow is -$26,845.
 
 ## Flags
-- The rent range is a single figure ($2,560) because only HUD's fair market rent was available, so there is no real range; it is an area estimate, not this property's lease.
-- The lower tax estimate ($7,364) and the higher estimate ($10,060) differ widely; the cases use the higher figure.
-- The tax caveats say the county could value the home above the price paid, and that the tax could fall to the lower figure but the county is not required to cut the value. The higher figure is not presented as a ceiling.
-- The tax rates are for the tax year given in the JSON caveats, and later years' rates may differ.
-- The tax estimate includes a parks levy that the state report omits, and whether the address is in Atlanta Public Schools or Fulton County Schools has not yet been checked.
-- The year's tax bill goes to whoever owned the home on January first; the estimate is for the first full year after the county records the sale.
+- The rent range is a single figure ($2,560 a month, from HUD's fair market rent only), so there is no real range, and it is an area estimate, not this property's lease.
+- The ZIP code was looked up from the address with the Census Geocoder, not entered by the user, and Census rent was skipped because no API key is set.
+- Property tax has a lower estimate of $7,364 and a higher estimate of $10,060; the cases use the higher figure. The higher figure is not a ceiling, because Georgia no longer caps a home's value at its last sale price, so the county could value the home above the price paid.
+- The price is below the county's current value, so tax could fall to the lower estimate, but the county is not required to cut the value.
+- The tax estimate includes a parks levy that the state report omits, and some Atlanta addresses may be in Fulton County Schools instead of Atlanta Public Schools; this has not been checked.
+- The tax rates are for the tax year shown in the sources list, and later years' rates may differ.
+- No homestead exemption is assumed, because a rental does not qualify.
+- The year's tax bill goes to whoever owned the home on the first of January, usually the seller, and the sale contract decides any split; the estimate is for the first full year after the county records the sale.
 - Insurance of $1,532 is an estimate, not a quote.
-- The ZIP code was looked up from the address with the Census Geocoder, and Census rent was skipped because no API key is set.
-- Several defaults are proposed starting guesses awaiting owner decision, not facts.
 
 ## Assumptions
-- Loan: down payment of 20%, interest rate of 7.5%, term of 30 years; these are owner-approved.
-- Vacancy of 8% is a share of gross rent; it is a rounded builder value awaiting owner decision.
-- Repairs of 8%, capital expenses of 5% and management of 8% are shares of collected rent (gross rent minus vacancy); all are proposed and awaiting owner decision.
-- Closing costs of 3% are a share of the price; this is proposed and awaiting owner decision.
-- Insurance of $1,532 is an estimate.
-- Targets are a debt service coverage ratio of 1.20x and cash-on-cash of 8%; both are proposed and awaiting owner decision.
-- No homestead exemption is assumed.
+- Loan: down payment of 20%, rate of 7.5%, term of 30 years; all chosen by the owner.
+- Vacancy of 8% is a share of gross rent.
+- Repairs of 8%, capital expenses of 5% and management of 8% are shares of collected rent (gross rent minus vacancy); they are owner-approved starting assumptions, not measured facts.
+- Closing costs of 3% are a share of the price and are an owner-approved starting assumption.
+- Insurance of $1,532 a year is an estimate approved by the owner as the default.
+- Targets are a DSCR of 1.20x and cash-on-cash of 8%, both owner-approved starting assumptions.
 
 ## Sources
 - Calculated by Day-One Reality Check: no web page (calculation), retrieved 2026-12-14T12:58:33.816Z
@@ -63,11 +62,9 @@
 This memo is not legal, tax or financial advice.
 
 ---
-Passed review: true. Attempts: 3.
-write #1: 27560 in, 1495 out, $0.0701, 9464 ms
-write #2: 29315 in, 1542 out, $0.0741, 8884 ms
-review #2: 27952 in, 1250 out, $0.0684, 8550 ms
-write #3: 29340 in, 1560 out, $0.0743, 8197 ms
-review #3: 27969 in, 1239 out, $0.0683, 7467 ms
+Passed review: true. Attempts: 2.
+write #1: 27681 in, 1442 out, $0.0698, 9971 ms
+write #2: 29345 in, 1457 out, $0.0733, 7798 ms
+review #2: 27914 in, 1282 out, $0.0686, 8603 ms
 
-memo: 5 model calls, 142136 input tokens, 7086 output tokens, $0.3551, 42.6 s
+memo: 3 model calls, 84940 input tokens, 4181 output tokens, $0.2117, 26.4 s
