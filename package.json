@@ -11,7 +11,10 @@
     "test": "vitest run",
     "compare-bills": "tsx scripts/compare-bills.ts",
     "eval:critic": "node --env-file-if-exists=.env.local --import tsx scripts/eval-critic.ts",
-    "write-memo": "node --env-file-if-exists=.env.local --import tsx scripts/write-memo.ts"
+    "write-memo": "node --env-file-if-exists=.env.local --import tsx scripts/write-memo.ts",
+    "eval:samples": "node --env-file-if-exists=.env.local --import tsx scripts/eval-samples.ts",
+    "eval:links": "node --import tsx scripts/eval-links.ts",
+    "eval:report": "node --env-file-if-exists=.env.local --import tsx scripts/eval-report.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",

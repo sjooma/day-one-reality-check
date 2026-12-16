@@ -10,6 +10,7 @@
  * Scoring is strict: the LLM critic only gets credit for a planted error when it fails the planted sentence itself.
  * Any other sentence it fails on a planted memo is listed as an "extra flag" and is not counted as a catch.
  */
+import { mkdirSync, writeFileSync } from "node:fs";
 import { codeChecks } from "@/lib/memo/checks";
 import { baseMemo, controlWriter, planted } from "@/lib/memo/fixtures/planted";
 import { createAnthropicLlm } from "@/lib/memo/llm";
@@ -64,7 +65,14 @@ async function main() {
 
   console.log(rows.join("\n"));
   console.log(`\nPlanted errors caught: ${planted.length - missed} of ${planted.length}. LLM critic failed the planted sentence itself in ${llmOwnCatches} of ${planted.filter((p) => p.plantedText !== null).length} sentence-level cases. False alarms on the clean memo: ${falseAlarms}.`);
-  console.log(usageLine(summarizeUsage(calls, Math.round(performance.now() - started))));
+  const usage = summarizeUsage(calls, Math.round(performance.now() - started));
+  console.log(usageLine(usage));
+  // Saved so `npm run eval:report` can put the result in evals/REPORT.md. Written even when the run fails, so a miss is never hidden.
+  mkdirSync("evals/results", { recursive: true });
+  writeFileSync(
+    "evals/results/critic.json",
+    `${JSON.stringify({ checkedAt: new Date().toISOString(), caught: planted.length - missed, total: planted.length, falseAlarms, llmOwnCatches, llmSentenceCases: planted.filter((p) => p.plantedText !== null).length, usd: Number(usage.usd.toFixed(4)) }, null, 2)}\n`,
+  );
   process.exit(missed > 0 || falseAlarms > 0 ? 1 : 0);
 }
 

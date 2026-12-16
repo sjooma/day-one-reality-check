@@ -1,0 +1,4 @@
+# Copy this file to evals/investor-rents.csv and add one row per home: the address, the number of bedrooms, and the rent the home actually leases for each month.
+# Rents only. No tenant names, no tenant details of any kind (the report refuses any other column). Lines starting with # are ignored.
+# Put an address with a comma in "double quotes". Fulton County, GA, single-family homes.
+address,bedrooms,actual_rent
