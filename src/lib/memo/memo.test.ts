@@ -55,6 +55,38 @@ describe("code checks (critic layer a)", () => {
     const p = planted.find((x) => x.id === "unsupported-claim")!;
     expect(codeChecks(p.writer, p.memo)).toEqual([]);
   });
+  it("rejects text that talks about the JSON or its caveats, which the reader never sees", () => {
+    const f = (text: string) => codeChecks({ ...controlWriter, flags: [text] }, baseMemo).filter((x) => x.check === "internal-term");
+    expect(f("The tax rates are for the tax year given in the JSON caveats.")).toHaveLength(1);
+    expect(f("According to the caveats, rates may differ.")).toHaveLength(1);
+    expect(f("The tax caveats say the county could value it higher.")).toEqual([]);
+    expect(f("The tax rates are for the tax year shown in the sources list below, and later years' rates may differ.")).toEqual([]);
+  });
+  describe("doubled units", () => {
+    const flagged = (text: string) => codeChecks({ ...controlWriter, flags: [text] }, baseMemo).filter((f) => f.check === "doubled-unit");
+    it("catches a unit written twice after a placeholder", () => {
+      expect(flagged("The term is {{assumptions.loan.years}} years.")).toHaveLength(1);
+      expect(flagged("It is a {{assumptions.loan.years}}-year term.")).toHaveLength(1);
+      expect(flagged("The rate is {{tax.mills}} mills.")).toHaveLength(1);
+      expect(flagged("The rate is {{assumptions.loan.annualRate}} percent.")).toHaveLength(1);
+      expect(flagged("The rate is {{assumptions.loan.annualRate}}%.")).toHaveLength(1);
+      expect(flagged("The coverage is {{cases.base.results.dscr}}x.")).toHaveLength(1);
+      expect(flagged("Insurance is {{assumptions.costs.annualInsurance}} dollars.")).toHaveLength(1);
+    });
+    it("catches a currency sign written before a placeholder", () => {
+      expect(flagged("The maximum is ${{maxOffer.price}}.")).toHaveLength(1);
+    });
+    it("does not flag a placeholder written alone or followed by ordinary words", () => {
+      expect(flagged("The term is {{assumptions.loan.years}}.")).toEqual([]);
+      expect(flagged("Insurance of {{assumptions.costs.annualInsurance}} a year is an estimate.")).toEqual([]);
+      expect(flagged("A term of {{assumptions.loan.years}} at {{assumptions.loan.annualRate}} a year.")).toEqual([]);
+    });
+    it("reports where the problem is so the writer can fix it on retry", () => {
+      const f = codeChecks({ ...controlWriter, assumptions: ["The term is {{assumptions.loan.years}} years."] }, baseMemo).find((x) => x.check === "doubled-unit")!;
+      expect(f.where).toBe("assumptions[0]");
+      expect(f.detail).toContain("years");
+    });
+  });
   it("rejects a placeholder that is not in the JSON", () => {
     const w: WriterOutput = { ...controlWriter, flags: ["The premium is {{rent.premium}}."] };
     expect(codeChecks(w, baseMemo).map((f) => f.check)).toContain("placeholder-unknown");

@@ -3,7 +3,7 @@
 Plain English: code does all the math (`src/lib/underwriting`). A language model (Claude Sonnet 5.5) only writes the words around the numbers, and a second pass checks its work.
 
 1. **Writer** (`llm.ts`): reads the JSON from `/api/memo` and returns a verdict, 3-5 key points, the three cases, flags and assumptions. It may not type a digit. It writes `{{maxOffer.price}}`-style placeholders (the dotted path of a number in the JSON) and code (`facts.ts`) fills in the formatted figure.
-2. **Critic, code layer** (`checks.ts`, runs in `npm test`): placeholders exist; no typed numbers; every number has a source id with a retrieval date and (where one can exist) a URL; no tenant/applicant/protected-class words; no rent-setting advice; no guarantees or "you should"; the verdict agrees with the data; the memo ends with the disclaimer.
+2. **Critic, code layer** (`checks.ts`, runs in `npm test`): placeholders exist; no typed numbers; no unit written twice ("30 years years"); every number has a source id with a retrieval date and (where one can exist) a URL; no tenant/applicant/protected-class words; no rent-setting advice; no guarantees or "you should"; the verdict agrees with the data; the memo ends with the disclaimer.
 3. **Critic, LLM layer** (`llm.ts`, runs only in `npm run eval:critic` and in real memo runs): a pass/fail with a reason for every sentence.
 4. **Retry** (`pipeline.ts`): on a failure the reasons go back to the writer, at most 2 retries. If it still fails the memo is shown with a visible warning listing what failed.
 5. **Cost log** (`usage.ts`): every memo logs input tokens, output tokens, dollars and total time.
