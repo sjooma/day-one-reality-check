@@ -12,7 +12,7 @@
  *   evals/investor-review.md          rubric scores from the investors
  *   evals/REPORT-summary.md           the owner's own few sentences, placed at the top
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { renderFullReport, parseRentsCsv, parseReviewMd, type CriticResult, type RentCheck, type ReportInputs, type RunLog, type TrustData } from "@/lib/eval/scorecard";
 import type { Day2Baseline, RowResult } from "@/lib/eval/billComparison";
 import { getRentEstimate } from "@/lib/rent/estimate";
@@ -38,6 +38,19 @@ async function rentChecks(): Promise<ReportInputs["rents"]> {
   return { file: "read", checks, errors };
 }
 
+/** Which sample memos did not pass their own review, and why, read from the saved runs. */
+function sampleNotes(): string[] {
+  const dir = "evals/results/samples";
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .flatMap((f) => {
+      const r = JSON.parse(readFileSync(`${dir}/${f}`, "utf8")) as { address: string; passed: boolean; attempts: number; failures: { check: string; where: string }[] };
+      return r.passed ? [] : [`${r.address} (after ${r.attempts} attempts: ${[...new Set(r.failures.map((x) => `${x.check} in ${x.where}`))].join(", ")})`];
+    });
+}
+
 async function main() {
   const tax = read<{ generatedAt: string; csv: string; rows: RowResult[] }>("evals/results/tax-backtest.json");
   const baseline = read<Day2Baseline>("evals/bill-comparison/day2-baseline.json") ?? undefined;
@@ -57,6 +70,7 @@ async function main() {
     trust: read<TrustData>("evals/results/trust.json"),
     runs: read<RunLog[]>("evals/results/runs.json") ?? [],
     review,
+    sampleNotes: sampleNotes(),
   };
   writeFileSync("evals/REPORT.md", renderFullReport(inputs));
   console.log("Wrote evals/REPORT.md");

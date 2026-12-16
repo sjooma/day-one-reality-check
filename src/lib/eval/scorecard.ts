@@ -198,6 +198,8 @@ export type ReportInputs = {
   trust: TrustData | null;
   runs: RunLog[];
   review: ReviewSection;
+  /** One line per sample memo that did not pass its own review, saying which check failed (from the saved sample runs). */
+  sampleNotes?: string[];
 };
 
 const pctText = (x: number, digits = 0) => `${(x * 100).toFixed(digits)}%`;
@@ -391,7 +393,13 @@ function trustSection(i: ReportInputs): string {
       return `| ${esc(m.address)} | ${m.passedReview ? "passed" : "needed care"} | ${fs.length} | ${ok} | ${fs.filter((f) => f.urls.length === 0).length} |`;
     })
     .join("\n");
-  const broken = s.brokenUrls.map(([u, r]) => `- ${r.status ?? "no answer"}${r.note ? ` (${r.note})` : ""}: ${u.length > 150 ? `${u.slice(0, 150)}…` : u}`).join("\n");
+  const meaning = (r: LinkResult) =>
+    r.status === 401 ? "needs a key or login, so a reader gets an error" : r.status === 403 ? "refused an automated request (often a bot challenge; not confirmed in a person's browser)" : (r.note ?? "did not answer");
+  const affected = (u: string) => t.figures.filter((f) => f.urls.includes(u)).length;
+  const broken = s.brokenUrls
+    .sort(([a], [b]) => affected(b) - affected(a))
+    .map(([u, r]) => `- ${r.status ?? "no answer"}, ${meaning(r)}; affects ${affected(u)} of ${s.total} numbers: ${u.length > 150 ? `${u.slice(0, 150)}…` : u}`)
+    .join("\n");
   const noLinkKinds = [...new Set(s.noLink.map((f) => f.path))].sort();
   return `## Trust
 
@@ -403,8 +411,9 @@ ${byMemo}
 
 - Numbers checked: ${s.total}. With at least one web page: ${s.withLink}. With a working link: **${s.working}** (${pctText(s.shareWorking, 1)}).
 - ${s.uniqueUrls} different web pages were requested.
+${i.sampleNotes?.length ? `- Sample memos that ended with the review warning (the memo is shown with a visible warning, as designed): ${i.sampleNotes.join("; ")}.\n` : ""}
 - ${s.noLink.length} number(s) point only at sources that have no web page (owner-set defaults, the user's own input, or the calculation itself). Their in-page "Sources" entry still shows where the value came from, but there is no outside page to open. ${noLinkKinds.length ? `Examples: ${noLinkKinds.slice(0, 8).map((p) => `\`${p}\``).join(", ")}${noLinkKinds.length > 8 ? ", …" : ""}.` : ""}
-${s.brokenUrls.length ? `- Pages that did **not** load:\n${broken.split("\n").map((l) => `  ${l}`).join("\n")}` : "- Every web page requested loaded."}
+${s.brokenUrls.length ? `- Pages that did **not** load (most calculated numbers are built from several sources, so one broken page fails every number built from it):\n${broken.split("\n").map((l) => `  ${l}`).join("\n")}` : "- Every web page requested loaded."}
 `;
 }
 

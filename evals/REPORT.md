@@ -1,10 +1,10 @@
 # Day-One Reality Check: eval report
 
-Generated 2026-12-16T12:55:58.753Z. Every metric below sits next to its target from the product spec ("How success is measured"). **PASS** and **MISS** are scored against a target the spec states. **NO TARGET IN SPEC** means the spec states none, so no pass or miss is invented. **NOT MEASURED** means the data is not in the repo yet; it is never counted as a pass.
+Generated 2026-12-16T13:02:00.844Z. Every metric below sits next to its target from the product spec ("How success is measured"). **PASS** and **MISS** are scored against a target the spec states. **NO TARGET IN SPEC** means the spec states none, so no pass or miss is invented. **NOT MEASURED** means the data is not in the repo yet; it is never counted as a pass.
 
 ## Scorecard
 
-3 pass, 1 miss, 4 not measured, 4 with no target in the spec.
+4 pass, 2 miss, 2 not measured, 4 with no target in the spec.
 
 | Metric | Result | Target (spec) | Verdict |
 | --- | --- | --- | --- |
@@ -14,11 +14,11 @@ Generated 2026-12-16T12:55:58.753Z. Every metric below sits next to its target f
 | Tax: real tax inside the predicted range | 60% of 10 | None in spec | NO TARGET IN SPEC |
 | Tax: assessor gap (county value ÷ 40% of price, median) | 0.87 (100% of parcels below 1.00) | None in spec | NO TARGET IN SPEC |
 | Rent: real rents inside the app's range | evals/investor-rents.csv does not exist yet | About 80% | NOT MEASURED |
-| Critic: planted errors caught | no results file (run npm run eval:critic) | 5 of 5 | NOT MEASURED |
-| Trust: numbers whose source links work | no results file (run npm run eval:samples, then npm run eval:links) | 100% | NOT MEASURED |
-| Speed: median run (6 logged runs) | 29.0 s | Under 2 minutes | PASS |
+| Critic: planted errors caught | 5 of 5 (false alarms on the clean memo: 0) | 5 of 5 | PASS |
+| Trust: numbers whose source links work (3 memos) | 5.2% (6 of 116) | 100% | MISS |
+| Speed: median run (9 logged runs) | 25.6 s | Under 2 minutes | PASS |
 | Speed: slowest run | 42.6 s | Under 2 minutes | PASS |
-| Cost: average per memo | $0.2579 | Cost per memo logged (no dollar target) | PASS |
+| Cost: average per memo | $0.2453 | Cost per memo logged (no dollar target) | PASS |
 | Investor review | evals/investor-review.md does not exist yet | None in spec | NOT MEASURED |
 
 How the targets are read: "most parcels" is more than half; "about 80%" is 70% to 90%; "under 2 minutes" is under 120 seconds. These readings are the report's, stated here so they can be argued with.
@@ -71,23 +71,48 @@ Not measured: `evals/investor-rents.csv` does not exist yet. Copy `evals/investo
 
 ## Critic
 
-Not measured: no results file. Run `npm run eval:critic` (it calls the Anthropic API and costs money).
+The critic is run against 5 memos that each hide one planted error, and one clean memo. Run 2026-12-16T12:59:10.937Z.
+
+- Planted errors caught: **5 of 5** (code checks and the sentence-by-sentence model review together).
+- The model review failed the planted sentence itself in 4 of 4 cases where the error sits in a sentence; the code checks caught the rest.
+- False alarms on the clean memo: 0.
+- Cost of this run: $0.3704.
 
 ## Trust
 
-Not measured: no results file. Run `npm run eval:samples` (paid) and then `npm run eval:links`.
+Every number a memo page shows (the headline price and maximum offer, each figure in the writer's sentences, each cell of the cases table, each assumption) is traced to the web pages its sources point to. A number counts as having a **working source link** when it has at least one web page and every web page it points to loads. Checked 2026-12-16T13:00:57.421Z, from: the owner's MacBook (macOS), ordinary home internet, no proxy. A page "loads" if it answers with a success status when asked the way a reader's browser asks, with no keys or logins.
+
+| Memo | Review | Numbers | With a working link | With no web page at all |
+| --- | --- | --- | --- | --- |
+| 836 PONCE DE LEON TER NE | needed care | 38 | 2 | 10 |
+| 405 CADELEIGH CT | passed | 38 | 2 | 10 |
+| 900 MAGNOLIA BLOSSOM CT | needed care | 40 | 2 | 10 |
+
+- Numbers checked: 116. With at least one web page: 86. With a working link: **6** (5.2%).
+- 19 different web pages were requested.
+- Sample memos that ended with the review warning (the memo is shown with a visible warning, as designed): 836 PONCE DE LEON TER NE (after 3 attempts: protected-class in flags[2]); 900 MAGNOLIA BLOSSOM CT (after 3 attempts: guarantee-or-advice in flags[0], protected-class in flags[5]).
+
+- 30 number(s) point only at sources that have no web page (owner-set defaults, the user's own input, or the calculation itself). Their in-page "Sources" entry still shows where the value came from, but there is no outside page to open. Examples: `assumptions.costs.capexPct`, `assumptions.costs.closingCostPct`, `assumptions.costs.managementPct`, `assumptions.costs.repairsPct`, `assumptions.loan.annualRate`, `assumptions.loan.downPaymentPct`, `assumptions.loan.years`, `assumptions.targets.cashOnCash`, ….
+- Pages that did **not** load (most calculated numbers are built from several sources, so one broken page fails every number built from it):
+  - 403, refused an automated request (often a bot challenge; not confirmed in a person's browser); affects 78 of 116 numbers: https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/
+  - 403, refused an automated request (often a bot challenge; not confirmed in a person's browser); affects 78 of 116 numbers: https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/
+  - 403, refused an automated request (often a bot challenge; not confirmed in a person's browser); affects 78 of 116 numbers: https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/
+  - 401, needs a key or login, so a reader gets an error; affects 74 of 116 numbers: https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060
 
 ## Speed and cost
 
 From the cost line the app logs for every memo (model calls, tokens, dollars, seconds). Dollars are tokens × the price in `src/lib/memo/usage.ts`. Times are the model steps plus checking; the county, tax and rent lookups add about 2 more seconds.
 
-- Median run: **29.0 s**. Slowest: **42.6 s** (Atlanta example, 836 Ponce De Leon Ter NE). Target: under 2 minutes (120 s).
-- Average cost per memo: **$0.2579** over 6 logged runs.
+- Median run: **25.6 s**. Slowest: **42.6 s** (Atlanta example, 836 Ponce De Leon Ter NE). Target: under 2 minutes (120 s).
+- Average cost per memo: **$0.2453** over 9 logged runs.
 
 | Run | Time | Model calls | Cost | Where it was logged |
 | --- | --- | --- | --- | --- |
+| Sample: 405 CADELEIGH CT | 23.0 s | 3 | $0.2131 | npm run eval:samples, 2026-12-16 |
 | Johns Creek example, 405 Cadeleigh Ct | 23.6 s | 3 | $0.2107 | cost line in live-johns-creek.md at commit bd9cf6a (2026-12-16) |
 | Johns Creek example, 405 Cadeleigh Ct | 24.8 s | 3 | $0.2102 | cost line in live-johns-creek.md at commit de01851 (2026-12-16) |
+| Sample: 900 MAGNOLIA BLOSSOM CT | 25.2 s | 3 | $0.2239 | npm run eval:samples, 2026-12-16 |
+| Sample: 836 PONCE DE LEON TER NE | 25.6 s | 3 | $0.2232 | npm run eval:samples, 2026-12-16 |
 | Atlanta example, 836 Ponce De Leon Ter NE | 26.4 s | 3 | $0.2117 | cost line in live-atlanta.md at commit bd9cf6a (2026-12-16) |
 | Johns Creek example, 405 Cadeleigh Ct | 31.6 s | 4 | $0.2749 | cost line in live-johns-creek.md at commit 8302b6a (2026-12-15) |
 | Atlanta example, 836 Ponce De Leon Ter NE | 36.2 s | 4 | $0.2851 | cost line in live-atlanta.md at commit 8302b6a (2026-12-15) |
