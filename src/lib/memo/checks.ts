@@ -127,6 +127,9 @@ export function codeChecks(writer: WriterOutput, memo: Memo): Failure[] {
     if (digits) fail("literal-number", where, `The text contains the number "${digits[0]}". Numbers must come from {{placeholders}}.`);
     // The placeholder already prints its own unit.
     for (const d of repeatedUnits(text)) fail("doubled-unit", where, `${d}, but the placeholder already prints its own unit ($, %, years, mills). Write the placeholder alone.`);
+    // The reader never sees the JSON, so the memo must not talk about it.
+    const j = bare.match(/\bjson\b|\bthe caveats\b|\bthe data says\b/i)?.[0];
+    if (j) fail("internal-term", where, `Mentions "${j}". The reader never sees the JSON; state the point directly, or refer to the sources list.`);
     // Content rules.
     const p = hit(PROTECTED, bare);
     if (p) fail("protected-class", where, `Mentions "${p}". Tenant, applicant and protected-class content is not allowed.`);

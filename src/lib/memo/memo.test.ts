@@ -55,6 +55,13 @@ describe("code checks (critic layer a)", () => {
     const p = planted.find((x) => x.id === "unsupported-claim")!;
     expect(codeChecks(p.writer, p.memo)).toEqual([]);
   });
+  it("rejects text that talks about the JSON or its caveats, which the reader never sees", () => {
+    const f = (text: string) => codeChecks({ ...controlWriter, flags: [text] }, baseMemo).filter((x) => x.check === "internal-term");
+    expect(f("The tax rates are for the tax year given in the JSON caveats.")).toHaveLength(1);
+    expect(f("According to the caveats, rates may differ.")).toHaveLength(1);
+    expect(f("The tax caveats say the county could value it higher.")).toEqual([]);
+    expect(f("The tax rates are for the tax year shown in the sources list below, and later years' rates may differ.")).toEqual([]);
+  });
   describe("doubled units", () => {
     const flagged = (text: string) => codeChecks({ ...controlWriter, flags: [text] }, baseMemo).filter((f) => f.check === "doubled-unit");
     it("catches a unit written twice after a placeholder", () => {
