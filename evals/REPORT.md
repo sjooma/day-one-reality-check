@@ -1,6 +1,25 @@
 # Day-One Reality Check: eval report
 
-Generated 2026-12-16T13:02:00.844Z. Every metric below sits next to its target from the product spec ("How success is measured"). **PASS** and **MISS** are scored against a target the spec states. **NO TARGET IN SPEC** means the spec states none, so no pass or miss is invented. **NOT MEASURED** means the data is not in the repo yet; it is never counted as a pass.
+Generated 2026-12-16T13:05:20.117Z. Every metric below sits next to its target from the product spec ("How success is measured"). **PASS** and **MISS** are scored against a target the spec states. **NO TARGET IN SPEC** means the spec states none, so no pass or miss is invented. **NOT MEASURED** means the data is not in the repo yet; it is never counted as a pass.
+
+## Summary: what passed, what missed, what to fix next
+
+Written by the builder from the results below; the owner can edit this file (`evals/REPORT-summary.md`) and re-run `npm run eval:report`.
+
+**What passed.** The critic caught all 5 planted errors with no false alarm on the clean memo. A memo takes about 26 seconds at the median and 43 seconds at the slowest logged run, well under the 2-minute target, at an average cost of about 25 cents.
+
+**What missed.**
+- **Tax accuracy:** only half of the 10 parcels land within ±10% of the real bill (target: most), and the app leans high by about 25% on average. One parcel (5625 Hillgate Crossing: real bill $2,813, predicted about $7,300) drives much of the error and has not been re-checked against its bill.
+- **Source links:** only 6 of 116 numbers have a source link that works (target: 100%). One HUD link needs a key, so a reader gets an error, and it fails most numbers. Three law-page links refuse automated requests.
+
+**Not measured yet.** The backtest has 10 parcels, not 30; rent calibration and the investor review have no data in the repo. None of these counts as a pass.
+
+**What I would fix next, in order.**
+1. **Point the HUD source at a public page.** The memo links to HUD's key-protected API address. Link the public Small Area Fair Market Rent page (or the data file) instead, and keep the API address only as the place the data was fetched. This alone would lift the link score the most. Then confirm the three law-page links open in a normal browser, or cite another official copy of the Georgia code.
+2. **Stop the writer from using the word "tenant".** Two of three sample memos ended with the review warning because the protected-class check fires on that word. Fix it in the writer's instructions (say "the lease" or "renters' rent"), not by loosening the check.
+3. **Add the other 20 bills and re-check Hillgate Crossing.** Until the backtest reaches 30 parcels the tax numbers are a first look. Then work the rate doubts (Atlanta Public Schools boundaries, Fairburn, special districts), starting with the largest misses, and decide whether the product should keep underwriting the high end when it leans this far high.
+4. **Collect the rent and investor data.** Five real rents and three investors' scores would turn two "not measured" rows into real results.
+5. **Connect the Upstash database and time a run on Vercel.** The daily cap is only reliable with it, and the speed numbers so far come from a development machine, not production.
 
 ## Scorecard
 
@@ -124,6 +143,8 @@ Not measured: `evals/investor-review.md` does not exist yet. Copy `evals/investo
 
 ## Limitations
 
+### Of this evaluation
+
 - **The tax backtest is not yet the 30-parcel baseline.** It has 10 scored parcels. With so few, one parcel moves the share within ±10% by 10 points, so treat every tax percentage as a first look.
 - **The tax backtest uses hand-entered bills.** Each actual bill was read from the Tax Commissioner's bill search and the tax lines added up by hand; a typing slip would show up as a model error. Fees such as Atlanta's solid waste charge are left out by rule.
 - **The parcels were chosen, not sampled.** They are 2024 investor-style sales, mostly in Atlanta, Sandy Springs and Johns Creek, with no homestead exemption. The result says nothing about owner-occupied homes, other cities or other years. Parcels in cities that bill their own city tax (for example Alpharetta) are compared on county and school millage only.
@@ -135,6 +156,18 @@ Not measured: `evals/investor-review.md` does not exist yet. Copy `evals/investo
 - **Speed and cost come from runs on a development computer and in a sandbox, not from production.** Real traffic on Vercel may be slower or faster. Dollar costs use the price in `src/lib/memo/usage.ts` as of its listed date.
 - **The investor review is a few people reading a few memos.** Even when filled in, three scores are an impression, not a measurement, and the investors were not blinded to the product's existence.
 - **No rule, rate or default was changed to improve any score in this report.** Where a number looks bad, it is shown as it is.
+- **More on what the agent cannot do, and what to fix next, is in `docs/LIMITATIONS-AND-NEXT-STEPS.md`.**
+
+### Of the agent itself
+
+- **Fulton County only, single-family rentals only.** Other counties, multifamily, condos, flood risk and code violations are out of scope. A parcel the county layer cannot find, or a tax district with no rate in the table, stops the run with an error.
+- **The tax figure is a range built on an assumption.** It assumes the county will reassess toward the sale price, which Georgia law allows but does not require in year one. The backtest shows the high figure leaning high (see the tax section), and the open rate doubts above can move the answer.
+- **The rent range is an area figure, not the house.** It comes from HUD and Census statistics for the ZIP code. It cannot see condition, a renovated kitchen, a bad street or the actual lease, and it is a range of two sources, not a market comp.
+- **Insurance, vacancy, repairs, capital expenses, management and the targets are starting assumptions.** The owner approved them as defaults; they are not measured for the property. The memo prints who set each one, and the user can only replace insurance with a quote.
+- **The memo writer can still use wording the checks dislike.** The model never types a number, and a code check plus a model review read every sentence, but sentences can still fail. After three attempts the memo is shown with a visible warning, as designed. It is not advice, and the memo says so.
+- **It depends on outside services.** The county, HUD, Census and the model provider can be slow, down or out of credit; the app shows what happened and what to try, but it cannot write a memo without them. The prepaid model credit and the daily memo cap (default 10) limit how many memos it can write.
+- **The daily cap is only reliable with an Upstash database connected.** Without it the count lives in each server's memory and is approximate.
+- **It never uses tenant, applicant or protected-class data and does not set rents.** That is a rule, so it will not answer questions about who might rent the home or what rent to charge.
 
 ## How to reproduce
 

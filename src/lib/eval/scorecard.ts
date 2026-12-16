@@ -466,7 +466,18 @@ function limitations(i: ReportInputs): string {
   L.push("**Speed and cost come from runs on a development computer and in a sandbox, not from production.** Real traffic on Vercel may be slower or faster. Dollar costs use the price in `src/lib/memo/usage.ts` as of its listed date.");
   L.push("**The investor review is a few people reading a few memos.** Even when filled in, three scores are an impression, not a measurement, and the investors were not blinded to the product's existence.");
   L.push("**No rule, rate or default was changed to improve any score in this report.** Where a number looks bad, it is shown as it is.");
-  return `## Limitations\n\n${L.map((x) => `- ${x}`).join("\n")}\n`;
+  L.push("**More on what the agent cannot do, and what to fix next, is in `docs/LIMITATIONS-AND-NEXT-STEPS.md`.**");
+  const A = [
+    "**Fulton County only, single-family rentals only.** Other counties, multifamily, condos, flood risk and code violations are out of scope. A parcel the county layer cannot find, or a tax district with no rate in the table, stops the run with an error.",
+    "**The tax figure is a range built on an assumption.** It assumes the county will reassess toward the sale price, which Georgia law allows but does not require in year one. The backtest shows the high figure leaning high (see the tax section), and the open rate doubts above can move the answer.",
+    "**The rent range is an area figure, not the house.** It comes from HUD and Census statistics for the ZIP code. It cannot see condition, a renovated kitchen, a bad street or the actual lease, and it is a range of two sources, not a market comp.",
+    "**Insurance, vacancy, repairs, capital expenses, management and the targets are starting assumptions.** The owner approved them as defaults; they are not measured for the property. The memo prints who set each one, and the user can only replace insurance with a quote.",
+    "**The memo writer can still use wording the checks dislike.** The model never types a number, and a code check plus a model review read every sentence, but sentences can still fail. After three attempts the memo is shown with a visible warning, as designed. It is not advice, and the memo says so.",
+    "**It depends on outside services.** The county, HUD, Census and the model provider can be slow, down or out of credit; the app shows what happened and what to try, but it cannot write a memo without them. The prepaid model credit and the daily memo cap (default 10) limit how many memos it can write.",
+    "**The daily cap is only reliable with an Upstash database connected.** Without it the count lives in each server's memory and is approximate.",
+    "**It never uses tenant, applicant or protected-class data and does not set rents.** That is a rule, so it will not answer questions about who might rent the home or what rent to charge.",
+  ];
+  return `## Limitations\n\n### Of this evaluation\n\n${L.map((x) => `- ${x}`).join("\n")}\n\n### Of the agent itself\n\n${A.map((x) => `- ${x}`).join("\n")}\n`;
 }
 
 export function renderFullReport(i: ReportInputs): string {
