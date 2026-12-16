@@ -26,7 +26,7 @@ export function flattenFacts(memo: Memo): Map<string, Fact> {
   return facts;
 }
 
-const PERCENT_LEAVES = new Set(["downPaymentPct", "annualRate", "vacancyPct", "repairsPct", "capexPct", "managementPct", "closingCostPct", "cashOnCash"]);
+export const PERCENT_LEAVES = new Set(["downPaymentPct", "annualRate", "vacancyPct", "repairsPct", "capexPct", "managementPct", "closingCostPct", "cashOnCash"]);
 
 const trim = (n: number, digits: number) => Number(n.toFixed(digits)).toString();
 const usd = (n: number) => {

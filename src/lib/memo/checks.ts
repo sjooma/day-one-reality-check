@@ -3,7 +3,7 @@
  * They run on the writer's raw output (placeholders still in) and on the final markdown.
  */
 import type { Memo } from "@/lib/underwriting/memo";
-import { flattenFacts, PLACEHOLDER, placeholdersIn } from "./facts";
+import { flattenFacts, PERCENT_LEAVES, PLACEHOLDER, placeholdersIn } from "./facts";
 import { DISCLAIMER_LINE, type Failure, type WriterOutput } from "./schema";
 
 /** Every text field of the writer output with a label for error messages. */
@@ -56,6 +56,33 @@ const GUARANTEE_OR_ADVICE = [
   /\bshould (buy|purchase|invest|offer|pass)\b/i,
 ];
 
+/**
+ * Code fills in a figure WITH its unit ("30 years", "40.909 mills", "7.5%", "$1,532"). If the writer adds the unit again
+ * the memo reads "30 years years". This finds a unit written right next to a placeholder that already prints it.
+ */
+const REPEATED_UNIT_AFTER: { applies: (leaf: string) => boolean; unit: RegExp; name: string }[] = [
+  { applies: (leaf) => leaf === "years", unit: /^\s*-?\s*years?\b/i, name: "years" },
+  { applies: (leaf) => leaf === "mills", unit: /^\s*-?\s*mills?\b/i, name: "mills" },
+  { applies: (leaf) => leaf === "bedrooms", unit: /^\s*-?\s*(bedrooms?|beds?)\b/i, name: "bedrooms" },
+  { applies: (leaf) => PERCENT_LEAVES.has(leaf), unit: /^\s*(%|percent|per cent)/i, name: "percent" },
+  { applies: (leaf) => leaf === "dscr", unit: /^x\b/i, name: "x" },
+  { applies: (leaf) => !PERCENT_LEAVES.has(leaf) && !["years", "mills", "bedrooms", "dscr"].includes(leaf), unit: /^\s*(dollars?|usd)\b/i, name: "dollars" },
+];
+
+/** Returns a description of each place where a placeholder's own unit is written a second time. */
+export function repeatedUnits(text: string): string[] {
+  const found: string[] = [];
+  for (const m of text.matchAll(PLACEHOLDER)) {
+    const path = m[1];
+    const leaf = path.split(".").pop() ?? path;
+    const before = text.slice(0, m.index);
+    const after = text.slice((m.index ?? 0) + m[0].length);
+    if (/\$\s*$/.test(before) || /\b(usd)\s*$/i.test(before)) found.push(`a currency sign written before {{${path}}}`);
+    for (const u of REPEATED_UNIT_AFTER) if (u.applies(leaf) && u.unit.test(after)) found.push(`"${u.name}" written after {{${path}}}`);
+  }
+  return found;
+}
+
 const hit = (patterns: RegExp[], text: string) => patterns.map((p) => text.match(p)?.[0]).find((m) => m !== undefined);
 
 const HAS_URL_OR_EXEMPT_KINDS = new Set(["user input", "default"]);
@@ -98,6 +125,8 @@ export function codeChecks(writer: WriterOutput, memo: Memo): Failure[] {
     // The writer may not type a number.
     const digits = bare.match(/\d[\d,.]*/);
     if (digits) fail("literal-number", where, `The text contains the number "${digits[0]}". Numbers must come from {{placeholders}}.`);
+    // The placeholder already prints its own unit.
+    for (const d of repeatedUnits(text)) fail("doubled-unit", where, `${d}, but the placeholder already prints its own unit ($, %, years, mills). Write the placeholder alone.`);
     // Content rules.
     const p = hit(PROTECTED, bare);
     if (p) fail("protected-class", where, `Mentions "${p}". Tenant, applicant and protected-class content is not allowed.`);
