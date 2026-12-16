@@ -98,16 +98,19 @@ npm run eval:report      # rebuilds evals/REPORT.md
 
 ## Product decisions
 
-_To be written by the owner: why the math stays in code, why the maximum offer uses the conservative case, why the app shows ranges._
+**I kept every number out of the model's hands.** All the financial math (tax, loan payment, net operating income, DSCR, cash-on-cash, the three cases, the maximum offer) is plain TypeScript with unit tests, and the memo writer refers to each number by name, like `{{maxOffer.price}}`, while code fills in the value. If a language model never types a number, it can't invent one, so the critic only has to guard the words. This is also why every number carries a source and a retrieval date: a figure an investor can't trace is a figure they shouldn't trust.
 
-<!--
-Prompts for this section:
-- Why does every number come from code and public data, and never from the model?
-- Why is the maximum offer based on the conservative case and not the base case?
-- Why show a tax range and underwrite the high end instead of one number?
-- Why a workflow with a critic loop instead of a free-roaming agent?
-- What did the evals show that changed your mind?
--->
+**The maximum offer uses the conservative case, on purpose.** I wanted a deliberately cautious number to start from, one I could loosen later with evidence, rather than a hopeful number I would have to walk back. The conservative case (a higher rate and no rent growth) has to meet both the DSCR and the cash-on-cash target, so the answer errs toward not overpaying. An idea for later, not built yet: offer guidance that opens at 90% to 95% of the maximum, to leave room to negotiate. I have not changed any default to make a result look better.
+
+**It shows a tax range and tells you to underwrite the high end.** Georgia can reassess a home toward its sale price, and a rental gets no homestead exemption, so the seller's tax bill says little about yours, and the county may or may not catch up in year one. The errors are not symmetric: underestimating tax costs an investor real money, while overestimating only costs a deal. The backtest says the high figure leans high by about 25% on 10 parcels, with only half within ±10% of the real bill, and that is a result I publish rather than hide. It means the range is wider than I'd like and the rates still need work (see [evals/REPORT.md](evals/REPORT.md)).
+
+**It is a workflow with a critic loop, not a free-roaming agent.** The steps are predictable (find the parcel, tax, rent, costs, write, check), so code runs them in order and the model does only what it's good at: writing and checking sentences. The critic runs cheap code checks first, then a model review of each sentence, with a hard cap of two retries so a picky critic and a stubborn writer can't loop and burn money. If a memo still fails, it is shown with a visible warning rather than hidden.
+
+**"Every number has a source" needed a link check, not just a label.** I had assumed that attaching a source to each number was enough. When I checked the links in three sample memos, only 6 of 116 numbers had a source link that worked: one HUD link points at an API that needs a key, and some figures (my own default assumptions) have no web page at all. That is a miss against my own target, and it is the first thing I would fix.
+
+**I started with Fulton County, single-family rentals and the small investor.** Georgia reassesses at fair market value every year and gives investors no homestead discount, so when an investor buys from an owner-occupant the seller's low tax bill disappears. That is a trap a small investor can easily walk into, and a tax range is the first thing they need. Fulton also publishes good public data (parcels, values and rates), so every number can be traced to a source. Other counties, multifamily and anything about tenants are out of scope on purpose.
+
+**Defaults are starting assumptions, and the memo says who set them.** Down payment, rate, vacancy, repairs, capex, management, closing costs and the two targets are my approved starting values, shown in every memo next to the word "owner" so they are never mistaken for measured facts. The only thing a user can replace is insurance, with a real quote.
 
 ## Limitations
 
