@@ -1,41 +1,37 @@
 # Deal memo: 836 PONCE DE LEON TER NE
 
-> **Warning: this memo did not pass review.** Read it with care. What failed:
-> - flags[5]: "The tax rates used are for the most recent tax year in the source data, and rates for later years may differ." — JSON says rates are for tax year 2025, not that it is the most recent year in the source data; unsupported claim.
-
 **Verdict:** Pass: the highest price that meets both targets, $120,000, is well below the $450,000 asking price.
 
 ## Key points
-- At $450,000, the base case debt service coverage ratio is 0.36x against a target of 1.20x, and cash-on-cash is -18.81% against a target of 8%.
-- Base case net operating income is $10,735, while yearly debt service is $30,206, leaving annual cash flow of -$19,471.
-- Estimated property tax of $10,060 is the largest operating cost line in the base case.
-- The maximum price comes from the conservative case and is limited by the cash-on-cash target.
-- Rent is an area estimate of $2,560 a month, not a figure from this property's lease.
+- The highest price at which the conservative case meets both targets is $120,000, and the limiting target is cash-on-cash.
+- At the asking price of $450,000, the base case debt service coverage ratio is 0.36x against a target of 1.20x.
+- At the asking price, the base case annual cash flow is -$19,471 and cash-on-cash is -18.81% against a target of 8%.
+- Estimated property tax of $10,060 is a large share of operating costs of $17,527, leaving net operating income of $10,735 against yearly debt service of $30,206.
 
 ## Cases
-- **Base:** With the loan assumptions at an interest rate of 7.5%, the base case shows net operating income of $10,735 and a debt service coverage ratio of 0.36x. Annual cash flow is -$19,471, or -18.81% on $103,500 invested.
-- **Conservative:** The conservative case raises the interest rate to 8%, with rent unchanged. The debt service coverage ratio is 0.34x and cash-on-cash is -20.25%, and this case supports an offer up to $120,000.
-- **Downside:** The downside case uses rent of $2,304 a month, a rate of 8.5%, and higher vacancy and insurance. Net operating income is $6,372 against yearly debt service of $33,217, for annual cash flow of -$26,845.
+- **Base:** At the asking price, net operating income is $10,735 against yearly debt service of $30,206, giving a debt service coverage ratio of 0.36x and annual cash flow of -$19,471.
+- **Conservative:** With the interest rate at 8%, the debt service coverage ratio is 0.34x and cash-on-cash is -20.25%. This case supports an offer up to $120,000.
+- **Downside:** This case lowers the monthly rent to $2,304, which is the low rent estimate reduced by a tenth, and uses an interest rate of 8.5% with higher vacancy and insurance assumptions. Net operating income is $6,372, the debt service coverage ratio is 0.19x and annual cash flow is -$26,845.
 
 ## Flags
-- The rent range is a single figure: only HUD fair market rent was available, so low, mid and high rent are all $2,560.
-- Estimated property tax ranges from $7,364 to $10,060; the lower figure depends on the county reducing its value, which is not required. The cases use the higher figure.
+- The rent range is a single figure ($2,560) because only HUD's fair market rent was available, so there is no real range; it is an area estimate, not this property's lease.
+- The lower tax estimate ($7,364) and the higher estimate ($10,060) differ widely; the cases use the higher figure.
+- The tax caveats say the county could value the home above the price paid, and that the tax could fall to the lower figure but the county is not required to cut the value. The higher figure is not presented as a ceiling.
+- The tax rates are for the tax year given in the JSON caveats, and later years' rates may differ.
+- The tax estimate includes a parks levy that the state report omits, and whether the address is in Atlanta Public Schools or Fulton County Schools has not yet been checked.
+- The year's tax bill goes to whoever owned the home on January first; the estimate is for the first full year after the county records the sale.
 - Insurance of $1,532 is an estimate, not a quote.
-- The ZIP code was looked up from the address by the Census Geocoder, and Census rent data was skipped because no API key is set.
-- The tax estimate includes a parks levy that the state report omits, and the school district assignment (Atlanta Public Schools or Fulton County Schools) has not been checked.
-- The tax rates used are for the most recent tax year in the source data, and rates for later years may differ.
-- Georgia no longer caps a home's value at its last sale price, so the county could value the home above the price paid, and the high tax figure is not a firm upper limit.
-- Several defaults are marked as proposed and awaiting owner decision.
+- The ZIP code was looked up from the address with the Census Geocoder, and Census rent was skipped because no API key is set.
+- Several defaults are proposed starting guesses awaiting owner decision, not facts.
 
 ## Assumptions
-- Loan (owner-approved): down payment of 20% of price, interest rate of 7.5%, and a term of 30 years years.
-- Vacancy of 8% is applied to gross rent; it is a rounded value awaiting owner decision.
-- Repairs of 8%, capital expenses of 5% and management of 8% are applied to collected rent (gross rent minus vacancy); these are proposed rules of thumb awaiting owner decision.
-- Closing costs of 3% are applied to the price and are proposed, awaiting owner decision.
-- Insurance of $1,532 a year is an estimate.
+- Loan: down payment of 20%, interest rate of 7.5%, term of 30 years; these are owner-approved.
+- Vacancy of 8% is a share of gross rent; it is a rounded builder value awaiting owner decision.
+- Repairs of 8%, capital expenses of 5% and management of 8% are shares of collected rent (gross rent minus vacancy); all are proposed and awaiting owner decision.
+- Closing costs of 3% are a share of the price; this is proposed and awaiting owner decision.
+- Insurance of $1,532 is an estimate.
 - Targets are a debt service coverage ratio of 1.20x and cash-on-cash of 8%; both are proposed and awaiting owner decision.
 - No homestead exemption is assumed.
-- The three cases were specified by the owner.
 
 ## Sources
 - Calculated by Day-One Reality Check: no web page (calculation), retrieved 2026-12-14T12:58:33.816Z
@@ -67,10 +63,11 @@
 This memo is not legal, tax or financial advice.
 
 ---
-Passed review: false. Attempts: 3.
-write #1: 27202 in, 1512 out, $0.0695, 11363 ms
-write #2: 28976 in, 1544 out, $0.0734, 8560 ms
-write #3: 28934 in, 1543 out, $0.0733, 8108 ms
-review #3: 27975 in, 1289 out, $0.0688, 8133 ms
+Passed review: true. Attempts: 3.
+write #1: 27560 in, 1495 out, $0.0701, 9464 ms
+write #2: 29315 in, 1542 out, $0.0741, 8884 ms
+review #2: 27952 in, 1250 out, $0.0684, 8550 ms
+write #3: 29340 in, 1560 out, $0.0743, 8197 ms
+review #3: 27969 in, 1239 out, $0.0683, 7467 ms
 
-memo: 4 model calls, 113087 input tokens, 5888 output tokens, $0.2851, 36.2 s
+memo: 5 model calls, 142136 input tokens, 7086 output tokens, $0.3551, 42.6 s
