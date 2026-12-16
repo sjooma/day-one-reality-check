@@ -79,6 +79,13 @@ export function errorFor(code: RunErrorCode, detail = "", extra: { cap?: number 
         what: detail || "The numbers were worked out, but the AI service that writes the memo didn't answer.",
         tryThis: "Press Try again in a minute. If it keeps failing, tell the site owner: the AI account may need attention. This attempt didn't use up today's limit.",
       };
+    case "credits_spent":
+      return {
+        code,
+        title: "Memo writing is paused: the AI credits are spent",
+        what: "The numbers were worked out, but this app's prepaid AI credits have been spent, so it can't write memos until the site owner adds more.",
+        tryThis: "Trying again won't help right now. Please check back later. This attempt didn't use up today's limit.",
+      };
     case "cap_reached":
       if (extra.cap === 0) {
         return { code, title: "Memo writing is paused", what: "The site owner has set the daily memo limit to zero, so no memos are being written right now.", tryThis: "Please check back later." };
@@ -208,7 +215,9 @@ export async function runMemoJob(input: MemoInput, deps: JobDeps, emit: (event: 
       // Nothing was written at all. The model never produced text, so this is not a memo that failed review.
       modelStarted = false;
       const why = run.failures.map((f) => f.detail).join(" ");
-      const noAccess = /api key|authentication|unauthori[sz]ed|\b40[13]\b|credit balance|billing/i.test(why);
+      const creditsSpent = /credit balance|billing|purchase credits|insufficient (credit|fund)/i.test(why);
+      if (creditsSpent) return await fail(errorFor("credits_spent"));
+      const noAccess = /api key|authentication|unauthori[sz]ed|\b40[13]\b/i.test(why);
       const busy = /rate limit|overloaded|\b429\b|\b50[0-9]\b|timed? ?out|ECONN|fetch failed/i.test(why);
       const what = noAccess
         ? "The numbers were worked out, but the AI service that writes the memo refused the request. Its access key may be missing or its account may need attention."

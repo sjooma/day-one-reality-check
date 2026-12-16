@@ -114,8 +114,17 @@ describe("clear errors, and no daily slot used up when no memo was written", () 
   it("the memo writer cannot be reached", async () => {
     const empty: MemoRun = { ...okRun, passed: false, writer: null, failures: [{ check: "writer-output", where: "writer", detail: "400 Your credit balance is too low" }] };
     const { last, released } = await run({ generateMemo: async () => empty });
-    expect(code(last)).toBe("writer_unavailable");
+    expect(code(last)).toBe("credits_spent");
+    if (last.type === "error") {
+      expect(last.error.what).toContain("credits have been spent");
+      expect(last.error.tryThis).toContain("won't help");
+    }
     expect(released).toBe(1);
+  });
+  it("the writer is refused for another reason (bad key) is not reported as credits", async () => {
+    const bad: MemoRun = { ...okRun, passed: false, writer: null, failures: [{ check: "writer-output", where: "writer", detail: "401 invalid x-api-key" }] };
+    const { last } = await run({ generateMemo: async () => bad });
+    expect(code(last)).toBe("writer_unavailable");
   });
   it("the writer throws before answering (for example no API key)", async () => {
     const { last, released } = await run({ generateMemo: async () => { throw new Error("Missing API key"); } });
@@ -123,7 +132,7 @@ describe("clear errors, and no daily slot used up when no memo was written", () 
     expect(released).toBe(1);
   });
   it("every error says what happened and what to try", () => {
-    for (const c of ["no_parcel", "ambiguous_parcel", "no_tax_rate", "tax_unavailable", "rent_unavailable", "service_down", "writer_unavailable", "cap_reached", "cap_unavailable", "invalid_input", "unexpected"] as const) {
+    for (const c of ["no_parcel", "ambiguous_parcel", "no_tax_rate", "tax_unavailable", "rent_unavailable", "service_down", "writer_unavailable", "credits_spent", "cap_reached", "cap_unavailable", "invalid_input", "unexpected"] as const) {
       const e = errorFor(c, "a detailed explanation from the service");
       expect(e.title.length).toBeGreaterThan(5);
       expect(e.what.length).toBeGreaterThan(10);
@@ -183,14 +192,14 @@ describe("daily cap", () => {
     expect(capDay(new Date("2026-12-17T04:59:00Z"))).toBe("2026-12-16");
     expect(capDay(new Date("2026-12-17T05:01:00Z"))).toBe("2026-12-17");
   });
-  it("reads MEMO_DAILY_CAP, defaulting to 25", () => {
-    expect(dailyCapFromEnv(undefined)).toBe(25);
-    expect(dailyCapFromEnv("")).toBe(25);
+  it("reads MEMO_DAILY_CAP, defaulting to 10", () => {
+    expect(dailyCapFromEnv(undefined)).toBe(10);
+    expect(dailyCapFromEnv("")).toBe(10);
     expect(dailyCapFromEnv("10")).toBe(10);
     expect(dailyCapFromEnv("0")).toBe(0);
-    expect(dailyCapFromEnv("lots")).toBe(25);
-    expect(dailyCapFromEnv("-3")).toBe(25);
-    expect(dailyCapFromEnv("2.5")).toBe(25);
+    expect(dailyCapFromEnv("lots")).toBe(10);
+    expect(dailyCapFromEnv("-3")).toBe(10);
+    expect(dailyCapFromEnv("2.5")).toBe(10);
   });
   it("a cap of 0 pauses memo writing", async () => {
     expect((await reserveMemo(memoryStore(), 0, new Date())).ok).toBe(false);

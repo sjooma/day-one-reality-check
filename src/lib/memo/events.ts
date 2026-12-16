@@ -21,6 +21,7 @@ export type RunErrorCode =
   | "rent_unavailable"
   | "service_down"
   | "writer_unavailable"
+  | "credits_spent"
   | "cap_reached"
   | "cap_unavailable"
   | "invalid_input"

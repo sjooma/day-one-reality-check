@@ -16,7 +16,7 @@ Planted-error fixtures: `fixtures/planted.ts`. Example memos: `examples/`.
 Form (`/`) -> confirm the parcel (same page, step 2) -> memo page (`/memo?parcelId=...&price=...`).
 The memo page calls `POST /api/memo`, which streams one JSON line per event (`events.ts`): six progress stages
 (parcel, tax, rent, costs, writing, checking), then a `result` or an `error` that says what happened and what to try.
-`job.ts` runs the steps in order; `cap.ts` keeps the daily count (`MEMO_DAILY_CAP`, default 25, resets at midnight Eastern;
+`job.ts` runs the steps in order; `cap.ts` keeps the daily count (`MEMO_DAILY_CAP`, default 10, resets at midnight Eastern;
 the count is kept in Upstash Redis when `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set, otherwise in server memory).
 A slot is taken before any work and given back if no memo was written (no parcel, no tax rate, a data service down, the writer unreachable).
 `view.ts` and `src/components/MemoView.tsx` lay the memo out; every figure links to its entry in the Sources list.
