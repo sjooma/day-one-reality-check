@@ -52,7 +52,7 @@ export async function GET(request: Request) {
 /**
  * POST /api/memo  with a JSON body {parcelId, price, bedrooms?, zip?, insuranceQuote?}
  * Runs the whole flow and streams one JSON object per line (application/x-ndjson): progress events, then either
- * a "result" or an "error". Counts against MEMO_DAILY_CAP (default 25 memos a day for the whole app).
+ * a "result" or an "error". Counts against MEMO_DAILY_CAP (default 10 memos a day for the whole app).
  */
 export async function POST(request: Request) {
   let body: Record<string, unknown>;

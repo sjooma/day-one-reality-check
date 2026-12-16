@@ -1,6 +1,6 @@
 /**
  * Daily cap on memos, across the whole app. Each memo costs real money (about $0.20 to $0.40 of model time),
- * so the app writes at most MEMO_DAILY_CAP a day (default 25). The day rolls over at midnight US Eastern.
+ * so the app writes at most MEMO_DAILY_CAP a day (default 10). The day rolls over at midnight US Eastern.
  *
  * Where the count lives:
  *  - Upstash Redis (free tier), when UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN are set. This is the only
@@ -9,7 +9,7 @@
  *  - Otherwise a counter in this server's memory. That is exact on a laptop but on Vercel each warm instance
  *    keeps its own count and a restart resets it, so the cap is only approximate there.
  */
-export const DEFAULT_DAILY_CAP = 25;
+export const DEFAULT_DAILY_CAP = 10;
 
 /** MEMO_DAILY_CAP as a whole number of memos. Missing or invalid means the default; 0 pauses memo writing. */
 export function dailyCapFromEnv(value: string | undefined): number {

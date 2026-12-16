@@ -2,7 +2,7 @@ import type { RunError as RunErrorInfo } from "@/lib/memo/events";
 
 /** A failed run: what happened and what to try, with a way to try again or start over. */
 export default function RunError({ error, onRetry, backHref = "/" }: { error: RunErrorInfo; onRetry?: () => void; backHref?: string }) {
-  const canRetry = onRetry && !["cap_reached", "no_parcel", "ambiguous_parcel", "no_tax_rate", "invalid_input"].includes(error.code);
+  const canRetry = onRetry && !["cap_reached", "credits_spent", "no_parcel", "ambiguous_parcel", "no_tax_rate", "invalid_input"].includes(error.code);
   return (
     <section role="alert" aria-label="Problem" className="space-y-4">
       <div className="rounded-lg border border-red-300 bg-red-50 p-4 dark:border-red-800 dark:bg-red-950">
