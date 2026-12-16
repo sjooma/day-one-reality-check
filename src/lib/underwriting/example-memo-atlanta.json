@@ -2176,7 +2176,7 @@
     "method": "Binary search, because price changes the tax, the loan and the down payment."
   },
   "caveats": [
-    "Defaults marked 'proposed, awaiting owner decision' in the sources are starting guesses, not facts.",
+    "Repairs, capex, management, closing costs and the two targets are owner-approved starting assumptions, not measured facts.",
     "Rent comes from area statistics (HUD and Census), not from this property's actual lease.",
     "Insurance is an estimate, not a quote. Replace it with a real quote."
   ],
@@ -2280,56 +2280,56 @@
       "url": "https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv",
       "retrievedAt": "2026-12-14",
       "kind": "default",
-      "note": "Census Housing Vacancy Survey, Georgia rental vacancy rate: 6.6% in 2025, 8.3% in 2024 and 2023. 8% is a rounded value chosen by the builder, awaiting owner decision."
+      "note": "Census Housing Vacancy Survey, Georgia rental vacancy rate: 6.6% in 2025, 8.3% in 2024 and 2023. 8% is a rounded value, approved by the owner on 2026-12-14."
     },
     "default-repairsPct": {
       "label": "Repairs default",
       "url": null,
       "retrievedAt": "2026-12-14",
       "kind": "default",
-      "note": "proposed, awaiting owner decision, 2026-12-14. Common rule of thumb; no public source found."
+      "note": "owner decision, 2026-12-14. Approved by the owner. Common rule of thumb; no public source found."
     },
     "default-capexPct": {
       "label": "Capex default",
       "url": null,
       "retrievedAt": "2026-12-14",
       "kind": "default",
-      "note": "proposed, awaiting owner decision, 2026-12-14. Common rule of thumb; no public source found."
+      "note": "owner decision, 2026-12-14. Approved by the owner. Common rule of thumb; no public source found."
     },
     "default-managementPct": {
       "label": "Management default",
       "url": null,
       "retrievedAt": "2026-12-14",
       "kind": "default",
-      "note": "proposed, awaiting owner decision, 2026-12-14. Common rule of thumb for single-family management; no public source found."
+      "note": "owner decision, 2026-12-14. Approved by the owner. Common rule of thumb for single-family management; no public source found."
     },
     "default-closingCostPct": {
       "label": "Closing cost default",
       "url": null,
       "retrievedAt": "2026-12-14",
       "kind": "default",
-      "note": "proposed, awaiting owner decision, 2026-12-14. Common rule of thumb for buyer closing costs; no public source found."
+      "note": "owner decision, 2026-12-14. Approved by the owner. Common rule of thumb for buyer closing costs; no public source found."
     },
     "default-insuranceEstimate": {
       "label": "Insurance estimate",
       "url": "https://www.steadily.com/states/georgia",
       "retrievedAt": "2026-12-14",
       "kind": "default",
-      "note": "Steadily (a landlord insurer) reports a Georgia median landlord policy of about $1,532 a year. Other published figures range from $926 (NAIC data via insurance.com) to $2,100-$2,400 for a $300,000 Atlanta home (Obie). Insurer pages, not government statistics. Replace with a quote."
+      "note": "Steadily (a landlord insurer) reports a Georgia median landlord policy of about $1,532 a year. Other published figures range from $926 (NAIC data via insurance.com) to $2,100-$2,400 for a $300,000 Atlanta home (Obie). Insurer pages, not government statistics. Approved by the owner as the default estimate on 2026-12-14. Replace with a quote."
     },
     "default-targetDscr": {
       "label": "DSCR target",
       "url": null,
       "retrievedAt": "2026-12-14",
       "kind": "default",
-      "note": "proposed, awaiting owner decision, 2026-12-14. Lenders usually want about 1.0 to 1.25 or higher (the build plan). 1.20 is the builder's pick."
+      "note": "owner decision, 2026-12-14. Approved by the owner. Lenders usually want about 1.0 to 1.25 or higher (the build plan). 1.20 is the builder's pick."
     },
     "default-targetCashOnCash": {
       "label": "Cash-on-cash target",
       "url": null,
       "retrievedAt": "2026-12-14",
       "kind": "default",
-      "note": "proposed, awaiting owner decision, 2026-12-14. No source; 8% is the builder's starting guess."
+      "note": "owner decision, 2026-12-14. Approved by the owner. No source; 8% is the builder's starting guess."
     },
     "default-cases": {
       "label": "Case definitions",
