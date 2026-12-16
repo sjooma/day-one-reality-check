@@ -110,7 +110,12 @@ async function fetchValueHistory(
   }
 }
 
-export class ParcelLookupError extends Error {}
+/** `kind` says whether the person's input was the problem ("input") or the county's service was ("service"). */
+export class ParcelLookupError extends Error {
+  constructor(message: string, readonly kind: "input" | "service" = "input") {
+    super(message);
+  }
+}
 
 type FetchLike = (url: string) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>;
 
@@ -132,12 +137,12 @@ export async function lookupParcels(
   const { url, matchedBy } = buildQueryUrl(trimmed);
   const response = await fetchImpl(url);
   if (!response.ok) {
-    throw new ParcelLookupError(`The county service answered with an error (HTTP ${response.status}).`);
+    throw new ParcelLookupError(`The county service answered with an error (HTTP ${response.status}).`, "service");
   }
   const body = await response.json();
   // ArcGIS reports some errors with HTTP 200 and an { error } body.
   if (body && typeof body === "object" && "error" in body) {
-    throw new ParcelLookupError("The county service could not run that search.");
+    throw new ParcelLookupError("The county service could not run that search.", "service");
   }
   const raw = RawResponseSchema.parse(body);
   const retrievedAt = now().toISOString();

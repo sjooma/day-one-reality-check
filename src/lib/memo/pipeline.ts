@@ -21,7 +21,10 @@ export type MemoRun = {
   usage: UsageLog;
 };
 
-export type Options = { maxRetries?: number; log?: (line: string) => void; now?: () => number };
+/** Tells the caller which model call is starting or has finished, so the page can show progress. */
+export type Progress = { step: "write" | "review"; attempt: number; maxAttempts: number; phase: "start" | "end" };
+
+export type Options = { maxRetries?: number; log?: (line: string) => void; now?: () => number; onProgress?: (p: Progress) => void };
 
 export async function generateMemo(memo: Memo, llm: MemoLlm, options: Options = {}): Promise<MemoRun> {
   const maxRetries = options.maxRetries ?? MAX_RETRIES;
@@ -29,10 +32,14 @@ export async function generateMemo(memo: Memo, llm: MemoLlm, options: Options = 
   const now = options.now ?? (() => performance.now());
   const started = now();
   const calls: CallLog[] = [];
+  const onProgress = options.onProgress ?? (() => {});
+  const maxAttempts = maxRetries + 1;
 
   const timed = async <T extends { usage: { inputTokens: number; outputTokens: number } }>(step: CallLog["step"], attempt: number, run: () => Promise<T>) => {
     const t0 = now();
+    onProgress({ step, attempt, maxAttempts, phase: "start" });
     const result = await run();
+    onProgress({ step, attempt, maxAttempts, phase: "end" });
     calls.push({ step, attempt, ...result.usage, usd: costUsd(result.usage), ms: Math.round(now() - t0) });
     return result;
   };

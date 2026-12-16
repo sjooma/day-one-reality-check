@@ -1,37 +1,54 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { DEAL_DEFAULTS } from "@/lib/defaults";
+import { DEAL_DEFAULTS, UNDERWRITING_DEFAULTS } from "@/lib/defaults";
 import { formatUsd } from "@/lib/format";
 import { lookupMillage } from "@/lib/millage/lookup";
 import type { Parcel, ParcelLookupResult } from "@/lib/parcel/schema";
-import RentEstimate from "./RentEstimate";
-import TaxEstimate from "./TaxEstimate";
 
 const inputClass =
-  "mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-zinc-900 shadow-sm focus:border-zinc-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50";
+  "mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-3 text-base text-zinc-900 shadow-sm focus:border-zinc-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50";
 const labelClass = "block text-sm font-medium text-zinc-800 dark:text-zinc-200";
 const hintClass = "mt-1 text-xs text-zinc-500 dark:text-zinc-400";
+const primaryButton =
+  "w-full rounded-md bg-zinc-900 px-4 py-3 text-base font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300 sm:w-auto";
+const secondaryButton = "w-full rounded-md border border-zinc-300 px-4 py-3 text-base font-medium dark:border-zinc-700 sm:w-auto";
+
+function Steps({ current }: { current: 1 | 2 }) {
+  const steps = ["The deal", "Confirm the property", "Your memo"];
+  return (
+    <ol className="mb-6 flex items-center gap-2 text-xs" aria-label="Steps">
+      {steps.map((label, i) => (
+        <li key={label} aria-current={i + 1 === current ? "step" : undefined} className={`flex items-center gap-1 ${i + 1 === current ? "font-semibold text-zinc-900 dark:text-zinc-50" : "text-zinc-500 dark:text-zinc-400"}`}>
+          <span className={`flex h-5 w-5 items-center justify-center rounded-full border text-[11px] ${i + 1 === current ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900" : "border-zinc-400"}`}>{i + 1}</span>
+          {label}
+          {i < steps.length - 1 && <span aria-hidden="true" className="ml-1 text-zinc-300">›</span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export default function DealForm() {
+  const router = useRouter();
+  const [address, setAddress] = useState("");
   const [price, setPrice] = useState("");
   const [bedrooms, setBedrooms] = useState(String(DEAL_DEFAULTS.bedrooms));
   const [zip, setZip] = useState("");
+  const [insuranceQuote, setInsuranceQuote] = useState("");
   const [lookup, setLookup] = useState<
     | { status: "idle" }
     | { status: "loading" }
     | { status: "error"; message: string }
     | { status: "done"; result: ParcelLookupResult }
   >({ status: "idle" });
-  const [confirmed, setConfirmed] = useState<Parcel | null>(null);
 
   const priceNumber = Number(price);
   const showPricePreview = price !== "" && Number.isFinite(priceNumber) && priceNumber > 0;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const address = String(new FormData(event.currentTarget).get("address") ?? "");
-    setConfirmed(null);
     setLookup({ status: "loading" });
     try {
       const response = await fetch(`/api/parcels?q=${encodeURIComponent(address)}`);
@@ -46,8 +63,52 @@ export default function DealForm() {
     }
   }
 
+  /** Step 3: go to the memo page, which starts the run. */
+  function confirmParcel(parcel: Parcel) {
+    const params = new URLSearchParams({ parcelId: parcel.parcelId, price: String(priceNumber), bedrooms });
+    if (zip.trim()) params.set("zip", zip.trim());
+    if (insuranceQuote.trim()) params.set("insuranceQuote", insuranceQuote.trim());
+    router.push(`/memo?${params.toString()}`);
+  }
+
+  if (lookup.status === "done") {
+    const { parcels, truncated } = lookup.result;
+    return (
+      <section aria-label="Confirm the property" className="space-y-4">
+        <Steps current={2} />
+        {parcels.length === 0 ? (
+          <div role="alert" className="rounded-lg border border-amber-400 bg-amber-50 p-4 text-base text-amber-950 dark:border-amber-600 dark:bg-amber-950 dark:text-amber-100">
+            <p className="font-semibold">We couldn&apos;t find that parcel.</p>
+            <p className="mt-1 text-sm">Fulton County has no parcel matching &ldquo;{address}&rdquo;. Check the house number and street, or paste the parcel ID from the assessor&apos;s site.</p>
+          </div>
+        ) : (
+          <>
+            <h2 className="text-lg font-semibold">
+              {parcels.length === 1 ? "We found one parcel. Is this the property?" : `We found ${parcels.length}${truncated ? "+" : ""} parcels. Pick yours.`}
+            </h2>
+            <ul className="space-y-3">
+              {parcels.map((parcel) => (
+                <li key={parcel.parcelId} className="rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-800">
+                  <ParcelDetails parcel={parcel} />
+                  <button type="button" onClick={() => confirmParcel(parcel)} className={`mt-4 ${primaryButton}`}>
+                    Yes, this is the property
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p className={hintClass}>Next we pull the tax, rent and costs and write the memo. It can take up to 2 minutes and uses one of today&apos;s memos.</p>
+          </>
+        )}
+        <button type="button" onClick={() => setLookup({ status: "idle" })} className={secondaryButton}>
+          Search again
+        </button>
+      </section>
+    );
+  }
+
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
+      <Steps current={1} />
       <div>
         <label htmlFor="address" className={labelClass}>
           Property address <span className="text-red-600">*</span>
@@ -59,6 +120,8 @@ export default function DealForm() {
           required
           autoComplete="street-address"
           placeholder="123 Main St NW, Atlanta, GA"
+          value={address}
+          onChange={(event) => setAddress(event.target.value)}
           className={inputClass}
         />
         <p className={hintClass}>
@@ -100,6 +163,7 @@ export default function DealForm() {
             min={0}
             max={10}
             step={1}
+            inputMode="numeric"
             value={bedrooms}
             onChange={(event) => setBedrooms(event.target.value)}
             className={inputClass}
@@ -127,65 +191,9 @@ export default function DealForm() {
       </div>
 
       <details className="rounded-md border border-zinc-200 p-4 dark:border-zinc-800">
-        <summary className="cursor-pointer text-sm font-medium text-zinc-800 dark:text-zinc-200">
-          Advanced (optional)
-        </summary>
-        <p className={hintClass}>
-          Leave these alone to use the defaults shown. Every default will be printed on your
-          results.
-        </p>
-
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <summary className="cursor-pointer py-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">Advanced (optional)</summary>
+        <div className="mt-4 space-y-4">
           <div>
-            <label htmlFor="downPayment" className={labelClass}>
-              Down payment (%)
-            </label>
-            <input
-              id="downPayment"
-              name="downPayment"
-              type="number"
-              min={0}
-              max={100}
-              step="any"
-              defaultValue={DEAL_DEFAULTS.downPaymentPercent}
-              className={inputClass}
-            />
-            <p className={hintClass}>Default: {DEAL_DEFAULTS.downPaymentPercent}%</p>
-          </div>
-
-          <div>
-            <label htmlFor="interestRate" className={labelClass}>
-              Interest rate (%)
-            </label>
-            <input
-              id="interestRate"
-              name="interestRate"
-              type="number"
-              min={0}
-              step="any"
-              defaultValue={DEAL_DEFAULTS.interestRatePercent}
-              className={inputClass}
-            />
-            <p className={hintClass}>Default: {DEAL_DEFAULTS.interestRatePercent}%</p>
-          </div>
-
-          <div>
-            <label htmlFor="loanTerm" className={labelClass}>
-              Loan term (years)
-            </label>
-            <input
-              id="loanTerm"
-              name="loanTerm"
-              type="number"
-              min={1}
-              step={1}
-              defaultValue={DEAL_DEFAULTS.loanTermYears}
-              className={inputClass}
-            />
-            <p className={hintClass}>Default: {DEAL_DEFAULTS.loanTermYears} years</p>
-          </div>
-
-          <div className="sm:col-span-2">
             <label htmlFor="insuranceQuote" className={labelClass}>
               Insurance quote (USD per year)
             </label>
@@ -195,96 +203,31 @@ export default function DealForm() {
               type="number"
               min={0}
               step="any"
+              inputMode="decimal"
               placeholder="Leave blank to use our estimate"
+              value={insuranceQuote}
+              onChange={(event) => setInsuranceQuote(event.target.value)}
               className={inputClass}
             />
-            <p className={hintClass}>Default: our estimate (added in a later step)</p>
+            <p className={hintClass}>If you have a real quote, it replaces our estimate of {formatUsd(UNDERWRITING_DEFAULTS.insuranceEstimate.value)} a year.</p>
           </div>
-
-          <div className="sm:col-span-2">
-            <label htmlFor="listingText" className={labelClass}>
-              Pasted listing text
-            </label>
-            <textarea
-              id="listingText"
-              name="listingText"
-              rows={4}
-              placeholder="Paste the listing description if you want us to compare the seller's claims with public records."
-              className={inputClass}
-            />
+          <div className="text-sm text-zinc-700 dark:text-zinc-300">
+            <p className="font-medium">Loan terms we use (set by the owner)</p>
+            <p className="mt-1">
+              {DEAL_DEFAULTS.downPaymentPercent}% down, {DEAL_DEFAULTS.interestRatePercent}% interest, {DEAL_DEFAULTS.loanTermYears}-year loan. The memo prints every assumption and who set it.
+            </p>
           </div>
         </div>
       </details>
 
-      <button
-        type="submit"
-        className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
-      >
-        Run reality check
+      <button type="submit" disabled={lookup.status === "loading"} className={`${primaryButton} disabled:opacity-60`}>
+        {lookup.status === "loading" ? "Looking up the parcel…" : "Find the property"}
       </button>
 
-      {lookup.status === "loading" && (
-        <p role="status" className={hintClass}>
-          Looking up the parcel&hellip;
-        </p>
-      )}
-
       {lookup.status === "error" && (
-        <p role="alert" className="text-sm text-red-700 dark:text-red-400">
+        <p role="alert" className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-100">
           {lookup.message}
         </p>
-      )}
-
-      {lookup.status === "done" && !confirmed && (
-        <section aria-label="Matching parcels" className="space-y-3">
-          {lookup.result.parcels.length === 0 ? (
-            <p className="text-sm text-zinc-700 dark:text-zinc-300">
-              No Fulton County parcel matched that. Check the house number and street, or paste the
-              parcel ID.
-            </p>
-          ) : (
-            <>
-              <h2 className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
-                {lookup.result.parcels.length === 1
-                  ? "We found one parcel. Is this the property?"
-                  : `We found ${lookup.result.parcels.length}${lookup.result.truncated ? "+" : ""} parcels. Pick yours.`}
-              </h2>
-              <ul className="space-y-3">
-                {lookup.result.parcels.map((parcel) => (
-                  <li
-                    key={parcel.parcelId}
-                    className="rounded-md border border-zinc-200 p-4 text-sm dark:border-zinc-800"
-                  >
-                    <ParcelDetails parcel={parcel} />
-                    <button
-                      type="button"
-                      onClick={() => setConfirmed(parcel)}
-                      className="mt-3 rounded-md bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
-                    >
-                      Yes, this is the property
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </section>
-      )}
-
-      {confirmed && (
-        <section
-          role="status"
-          className="rounded-md border border-green-300 bg-green-50 p-4 text-sm text-green-900 dark:border-green-700 dark:bg-green-950 dark:text-green-100"
-        >
-          <p className="font-medium">Property confirmed.</p>
-          <ParcelDetails parcel={confirmed} />
-          <TaxEstimate parcel={confirmed} price={showPricePreview ? priceNumber : null} />
-          <RentEstimate address={confirmed.address} zip={zip} bedrooms={bedrooms} />
-          <p className="mt-3">
-            Coming soon: the loan and maximum-offer numbers aren&apos;t shown here yet. Nothing you
-            entered has been saved.
-          </p>
-        </section>
       )}
     </form>
   );
