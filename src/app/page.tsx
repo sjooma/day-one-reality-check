@@ -1,4 +1,6 @@
 import DealForm from "@/components/DealForm";
+import { Suspense } from "react";
+import DemoBanner from "@/components/DemoBanner";
 
 export default function Home() {
   return (
@@ -8,6 +10,9 @@ export default function Home() {
         Check what a Fulton County, GA rental will really cost you to own, before you make an
         offer.
       </p>
+      <Suspense fallback={null}>
+        <DemoBanner />
+      </Suspense>
       <div className="mt-8">
         <DealForm />
       </div>
