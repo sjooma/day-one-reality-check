@@ -1,3 +1,4 @@
+import { demoEnabled, runDemo } from "@/lib/memo/demo";
 import { lookupMillage } from "@/lib/millage/lookup";
 import { looksLikeParcelId, lookupParcels, ParcelLookupError } from "@/lib/parcel/lookup";
 import { getRentEstimate } from "@/lib/rent/estimate";
@@ -79,7 +80,9 @@ export async function POST(request: Request) {
           // The reader went away. The run carries on to the end so the daily count stays honest.
         }
       };
-      await runMemoJob(
+      if (demoEnabled(process.env.DEMO_MODE)) {
+        await runDemo(parsed.input, emit);
+      } else await runMemoJob(
         parsed.input,
         {
           reserve: () => reserveMemo(store, cap),
