@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareRow, diagnose, parseBillsCsv, renderReport, summarize, type BillInput, type ParcelFacts } from "./billComparison";
+import { assessorGap, compareRow, diagnose, excludedRows, parseBillsCsv, renderReport, summarize, type BillInput, type Day2Baseline, type ParcelFacts, type RowResult } from "./billComparison";
 import { lookupMillage } from "@/lib/millage/lookup";
 
 const header = "parcel_id,sale_price,sale_date,actual_2025_tax,bill_has_exemption,notes";
@@ -182,5 +182,51 @@ describe("renderReport", () => {
     expect(report).toMatch(/county \+ school only/);
     expect(report).toMatch(/14 000000000001/);
     expect(report).toMatch(/no-parcel/);
+  });
+});
+
+describe("assessor gap, excluded rows and the Day 2 comparison", () => {
+  const mk = (ratio: number | null, status: RowResult["status"] = "compared", message?: string): RowResult => ({
+    input: { parcelId: `11 ${ratio}`, salePrice: 100000, saleDate: "2024-06-01", actualTax: 1000, hasExemption: status === "left-out-exemption", notes: "" },
+    status,
+    message,
+    countyValueVsPrice: ratio,
+    errorHigh: 0.05,
+    predictedHigh: 1050,
+    predictedLow: 900,
+    insideRange: true,
+    errorFromCountyValue: 0,
+    predictedFromCountyValue: 1000,
+  });
+  it("assessor gap: median ratio, mean shortfall and share below 1.00, ignoring unscored rows", () => {
+    const gap = assessorGap([mk(0.8), mk(0.9), mk(1.1), mk(0.5, "left-out-exemption"), mk(null)]);
+    expect(gap?.n).toBe(3);
+    expect(gap?.medianRatio).toBeCloseTo(0.9);
+    expect(gap?.meanGap).toBeCloseTo((0.2 + 0.1 - 0.1) / 3);
+    expect(gap?.shareBelowPrice).toBeCloseTo(2 / 3);
+    expect(assessorGap([])).toBeNull();
+  });
+  it("lists every row that was read but not scored, with the reason", () => {
+    const out = excludedRows([mk(0.9), mk(0.9, "left-out-exemption"), mk(null, "no-parcel", "Parcel ID not found in the county layer.")]);
+    expect(out).toHaveLength(2);
+    expect(out[0].reason).toMatch(/exemption/);
+    expect(out[1].reason).toMatch(/not found/);
+  });
+  it("the report shows Day 2 next to today and the excluded list", () => {
+    const baseline: Day2Baseline = {
+      label: "test baseline",
+      parcels: 10,
+      A: { mape: 0.267, bias: 0.246, within: 0.5, median: 0.05 },
+      B: { mape: 0.286, bias: 0.057, within: 0.5 },
+      insideRange: 0.6,
+      insideRangeN: 10,
+      countyValueVsPrice: [{ parcelId: "x", ratio: 0.8 }, { parcelId: "y", ratio: 1 }],
+    };
+    const md = renderReport([mk(0.9), mk(0.9, "left-out-exemption")], "2026-12-17T00:00:00.000Z", baseline);
+    expect(md).toContain("## Day 2 next to today");
+    expect(md).toContain("26.7%");
+    expect(md).toContain("## Excluded parcels");
+    expect(md).toContain("Assessor gap");
+    expect(md).toContain("smoke test");
   });
 });

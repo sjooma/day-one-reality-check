@@ -223,6 +223,49 @@ export function summarize(results: RowResult[]) {
   };
 }
 
+/**
+ * The assessor gap: how far the county's own value sat from what the sale price implies (40% of the price).
+ * ratio = county value / (40% of price). Below 1.00 means the county had not caught up to the price when the bill was issued.
+ * This is a diagnostic. The product spec sets no target for it.
+ */
+export function assessorGap(results: RowResult[]) {
+  const ratios = results
+    .filter((r) => r.status === "compared" && r.countyValueVsPrice != null)
+    .map((r) => r.countyValueVsPrice as number)
+    .sort((a, b) => a - b);
+  if (ratios.length === 0) return null;
+  const mid = Math.floor(ratios.length / 2);
+  const median = ratios.length % 2 ? ratios[mid] : (ratios[mid - 1] + ratios[mid]) / 2;
+  return {
+    n: ratios.length,
+    medianRatio: median,
+    /** Average of (1 - ratio): positive means the county was, on average, below the price-implied value. */
+    meanGap: ratios.reduce((s, x) => s + (1 - x), 0) / ratios.length,
+    shareBelowPrice: ratios.filter((x) => x < 1).length / ratios.length,
+  };
+}
+
+/** Rows that were read but not scored, with the reason, for the "excluded parcels" list. */
+export function excludedRows(results: RowResult[]): { parcelId: string; reason: string }[] {
+  return results
+    .filter((r) => r.status !== "compared")
+    .map((r) => ({
+      parcelId: r.input.parcelId,
+      reason: r.status === "left-out-exemption" ? "The real bill shows an exemption; the product predicts a rental with none." : (r.message ?? r.status),
+    }));
+}
+
+/** The Day 2 numbers, frozen in evals/bill-comparison/day2-baseline.json, so the report can show them next to today's. */
+export type Day2Baseline = {
+  label: string;
+  parcels: number;
+  A: { mape: number; bias: number; within: number; median: number };
+  B: { mape: number; bias: number; within: number };
+  insideRange: number;
+  insideRangeN: number;
+  countyValueVsPrice: { parcelId: string; ratio: number }[];
+};
+
 const pct = (x: number) => `${x >= 0 ? "+" : ""}${(x * 100).toFixed(1)}%`;
 const usd = (x: number) => `$${Math.round(x).toLocaleString("en-US")}`;
 
@@ -240,8 +283,32 @@ export function diagnose(s: ReturnType<typeof summarize>): string {
   return "Both methods are within target for most rows.";
 }
 
-export function renderReport(results: RowResult[], generatedAt: string): string {
+function baselineSection(s: ReturnType<typeof summarize>, gap: ReturnType<typeof assessorGap>, b: Day2Baseline): string {
+  const f = (x: number | undefined, kind: "pct" | "signed") => (x === undefined ? "n/a" : kind === "pct" ? `${(x * 100).toFixed(1)}%` : pct(x));
+  const bRatios = b.countyValueVsPrice.map((r) => r.ratio).sort((x, y) => x - y);
+  const bMid = Math.floor(bRatios.length / 2);
+  const bMedian = bRatios.length % 2 ? bRatios[bMid] : (bRatios[bMid - 1] + bRatios[bMid]) / 2;
+  const insideNow = s.insideRange ? `${(s.insideRange.share * 100).toFixed(0)}%` : "n/a";
+  return `## Day 2 next to today
+
+Day 2 is the committed report from the first 10-parcel run (${b.label}). Today is this run. If the two columns differ on the same parcels, the cause is a code change or a county data update since Day 2, not a change to any rule, rate or default made to improve a score.
+
+| Measure | Day 2 (${b.parcels} parcels) | Today (${s.scored} parcels) |
+| --- | --- | --- |
+| Mean absolute error, A | ${f(b.A.mape, "pct")} | ${f(s.fromPrice?.mape, "pct")} |
+| Bias, A (+ = we lean high) | ${f(b.A.bias, "signed")} | ${f(s.fromPrice?.bias, "signed")} |
+| Within ±${TARGET_WITHIN * 100}%, A | ${(b.A.within * 100).toFixed(0)}% | ${s.fromPrice ? `${(s.fromPrice.withinTarget * 100).toFixed(0)}%` : "n/a"} |
+| Real tax inside A's range | ${(b.insideRange * 100).toFixed(0)}% | ${insideNow} |
+| Mean absolute error, B (control) | ${f(b.B.mape, "pct")} | ${f(s.fromCountyValue?.mape, "pct")} |
+| Median county value vs price (assessor gap) | ${bMedian.toFixed(2)} | ${gap ? gap.medianRatio.toFixed(2) : "n/a"} |
+
+`;
+}
+
+export function renderReport(results: RowResult[], generatedAt: string, baseline?: Day2Baseline): string {
   const s = summarize(results);
+  const gap = assessorGap(results);
+  const excluded = excludedRows(results);
   const line = (label: string, m: MethodStats | null) =>
     m
       ? `| ${label} | ${m.n} | ${(m.mape * 100).toFixed(1)}% | ${pct(m.bias)} | ${(m.withinTarget * 100).toFixed(0)}% | ${pct(m.medianError)} |`
@@ -281,6 +348,15 @@ Real tax inside A's low-high range: ${inside}.
 ${s.total} rows read; ${s.scored} scored; ${s.leftOut} not scored.
 
 **Reading this:** ${diagnose(s)}
+
+${s.scored < 30 ? `**Sample size:** ${s.scored} scored parcels. The plan calls 10 a smoke test and 30 the baseline, so this is ${s.scored < 10 ? "below even a smoke test" : "a smoke test, not the baseline"}.` : "**Sample size:** 30 or more scored parcels, the plan's baseline."}
+
+**Assessor gap** (county value vs 40% of price): ${gap ? `median ratio ${gap.medianRatio.toFixed(2)}, on average ${(gap.meanGap * 100).toFixed(1)}% below the price-implied value, ${(gap.shareBelowPrice * 100).toFixed(0)}% of parcels below 1.00 (${gap.n} parcels).` : "n/a"}
+
+${baseline ? baselineSection(s, gap, baseline) : ""}
+## Excluded parcels
+
+${excluded.length === 0 ? "None. Every row was scored." : excluded.map((e) => `- ${e.parcelId}: ${e.reason}`).join("\n")}
 
 ## Rows
 

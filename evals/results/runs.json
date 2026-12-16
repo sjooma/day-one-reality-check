@@ -1,0 +1,44 @@
+[
+  {
+    "label": "Atlanta example, 836 Ponce De Leon Ter NE",
+    "seconds": 36.2,
+    "usd": 0.2851,
+    "calls": 4,
+    "source": "cost line in live-atlanta.md at commit 8302b6a (2026-12-15)"
+  },
+  {
+    "label": "Atlanta example, 836 Ponce De Leon Ter NE",
+    "seconds": 42.6,
+    "usd": 0.3551,
+    "calls": 5,
+    "source": "cost line in live-atlanta.md at commit de01851 (2026-12-16)"
+  },
+  {
+    "label": "Atlanta example, 836 Ponce De Leon Ter NE",
+    "seconds": 26.4,
+    "usd": 0.2117,
+    "calls": 3,
+    "source": "cost line in live-atlanta.md at commit bd9cf6a (2026-12-16)"
+  },
+  {
+    "label": "Johns Creek example, 405 Cadeleigh Ct",
+    "seconds": 31.6,
+    "usd": 0.2749,
+    "calls": 4,
+    "source": "cost line in live-johns-creek.md at commit 8302b6a (2026-12-15)"
+  },
+  {
+    "label": "Johns Creek example, 405 Cadeleigh Ct",
+    "seconds": 24.8,
+    "usd": 0.2102,
+    "calls": 3,
+    "source": "cost line in live-johns-creek.md at commit de01851 (2026-12-16)"
+  },
+  {
+    "label": "Johns Creek example, 405 Cadeleigh Ct",
+    "seconds": 23.6,
+    "usd": 0.2107,
+    "calls": 3,
+    "source": "cost line in live-johns-creek.md at commit bd9cf6a (2026-12-16)"
+  }
+]

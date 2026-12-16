@@ -1,0 +1,60 @@
+{
+  "label": "committed report generated 2026-12-14T13:10:12.595Z",
+  "source": "evals/bill-comparison/report.md as committed in PR 10, before any Day 5 change",
+  "parcels": 10,
+  "A": {
+    "mape": 0.267,
+    "bias": 0.24600000000000002,
+    "within": 0.5,
+    "median": 0.052000000000000005
+  },
+  "B": {
+    "mape": 0.28600000000000003,
+    "bias": 0.057,
+    "within": 0.5
+  },
+  "insideRange": 0.6,
+  "insideRangeN": 10,
+  "countyValueVsPrice": [
+    {
+      "parcelId": "11 032601050057",
+      "ratio": 0.92
+    },
+    {
+      "parcelId": "11 077003171647",
+      "ratio": 0.86
+    },
+    {
+      "parcelId": "11 102103630118",
+      "ratio": 0.77
+    },
+    {
+      "parcelId": "11 065202682027",
+      "ratio": 0.99
+    },
+    {
+      "parcelId": "11 101103700939",
+      "ratio": 0.88
+    },
+    {
+      "parcelId": "11 014200490033",
+      "ratio": 0.69
+    },
+    {
+      "parcelId": "11 104103650690",
+      "ratio": 0.91
+    },
+    {
+      "parcelId": "21 576112580472",
+      "ratio": 0.69
+    },
+    {
+      "parcelId": "11 046201650520",
+      "ratio": 0.69
+    },
+    {
+      "parcelId": "11 115004101104",
+      "ratio": 0.9
+    }
+  ]
+}

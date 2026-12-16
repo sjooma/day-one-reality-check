@@ -1,6 +1,6 @@
 # Tax bill comparison: predicted vs actual 2025 tax
 
-Generated 2026-12-14T13:10:12.595Z. Target from the plan: predicted tax within ±10% of the actual tax for most parcels.
+Generated 2026-12-16T12:55:58.425Z. Target from the plan: predicted tax within ±10% of the actual tax for most parcels.
 
 **Actual tax** is the sum of the real bill's tax lines (county, schools, city, bonds). Fees such as Atlanta's solid waste charge are left out.
 
@@ -17,6 +17,28 @@ Real tax inside A's low-high range: 60% (10 rows).
 10 rows read; 10 scored; 0 not scored.
 
 **Reading this:** Even with the county's own assessed value the predictions miss. Suspect the rates: check the Fairburn, Atlanta-schools and special-district items in src/lib/millage/README.md, starting with the rows with the biggest error.
+
+**Sample size:** 10 scored parcels. The plan calls 10 a smoke test and 30 the baseline, so this is a smoke test, not the baseline.
+
+**Assessor gap** (county value vs 40% of price): median ratio 0.87, on average 17.0% below the price-implied value, 100% of parcels below 1.00 (10 parcels).
+
+## Day 2 next to today
+
+Day 2 is the committed report from the first 10-parcel run (committed report generated 2026-12-14T13:10:12.595Z). Today is this run. If the two columns differ on the same parcels, the cause is a code change or a county data update since Day 2, not a change to any rule, rate or default made to improve a score.
+
+| Measure | Day 2 (10 parcels) | Today (10 parcels) |
+| --- | --- | --- |
+| Mean absolute error, A | 26.7% | 26.7% |
+| Bias, A (+ = we lean high) | +24.6% | +24.6% |
+| Within ±10%, A | 50% | 50% |
+| Real tax inside A's range | 60% | 60% |
+| Mean absolute error, B (control) | 28.6% | 28.6% |
+| Median county value vs price (assessor gap) | 0.87 | 0.87 |
+
+
+## Excluded parcels
+
+None. Every row was scored.
 
 ## Rows
 

@@ -1,0 +1,257 @@
+{
+  "generatedAt": "2026-12-16T12:55:58.425Z",
+  "billYear": 2025,
+  "csv": "evals/bill-comparison/bills.csv",
+  "rows": [
+    {
+      "input": {
+        "parcelId": "11 032601050057",
+        "salePrice": 2800000,
+        "saleDate": "2024-12-13",
+        "actualTax": 31784.04,
+        "hasExemption": false,
+        "notes": ""
+      },
+      "address": "9330 COLONNADE TRL",
+      "taxDistrict": "57",
+      "status": "compared",
+      "mills": 29.861,
+      "countySchoolOnly": false,
+      "predictedHigh": 33444.32,
+      "predictedLow": 30796.25,
+      "insideRange": true,
+      "predictedFromCountyValue": 30796.25,
+      "errorHigh": 0.05223627959189577,
+      "errorFromCountyValue": -0.031078176342592096,
+      "countyValueVsPrice": 0.9208214285714286
+    },
+    {
+      "input": {
+        "parcelId": "11 077003171647",
+        "salePrice": 535000,
+        "saleDate": "2024-12-13",
+        "actualTax": 5713.01,
+        "hasExemption": false,
+        "notes": ""
+      },
+      "address": "405 CADELEIGH CT",
+      "taxDistrict": "57",
+      "status": "compared",
+      "mills": 29.861,
+      "countySchoolOnly": false,
+      "predictedHigh": 6390.25,
+      "predictedLow": 5146.84,
+      "insideRange": true,
+      "predictedFromCountyValue": 5505.17,
+      "errorHigh": 0.11854346482852292,
+      "errorFromCountyValue": -0.03638012186220576,
+      "countyValueVsPrice": 0.8614953271028037
+    },
+    {
+      "input": {
+        "parcelId": "11 102103630118",
+        "salePrice": 2150000,
+        "saleDate": "2024-12-12",
+        "actualTax": 17505.67,
+        "hasExemption": false,
+        "notes": ""
+      },
+      "address": "201 SOUTHAMPTON CIR",
+      "taxDistrict": "57",
+      "status": "compared",
+      "mills": 29.861,
+      "countySchoolOnly": false,
+      "predictedHigh": 25680.46,
+      "predictedLow": 17805.52,
+      "insideRange": false,
+      "predictedFromCountyValue": 19691.54,
+      "errorHigh": 0.4669795557667888,
+      "errorFromCountyValue": 0.12486640042911827,
+      "countyValueVsPrice": 0.7667906976744187
+    },
+    {
+      "input": {
+        "parcelId": "11 065202682027",
+        "salePrice": 615000,
+        "saleDate": "2024-12-12",
+        "actualTax": 2813,
+        "hasExemption": false,
+        "notes": ""
+      },
+      "address": "5625 HILLGATE CROSSING",
+      "taxDistrict": "57",
+      "status": "compared",
+      "mills": 29.861,
+      "countySchoolOnly": false,
+      "predictedHigh": 7345.81,
+      "predictedLow": 7051.97,
+      "insideRange": false,
+      "predictedFromCountyValue": 7284.89,
+      "errorHigh": 1.6113793103448277,
+      "errorFromCountyValue": 1.589722715961607,
+      "countyValueVsPrice": 0.9917073170731707
+    },
+    {
+      "input": {
+        "parcelId": "11 101103700939",
+        "salePrice": 587000,
+        "saleDate": "2024-12-09",
+        "actualTax": 6680.51,
+        "hasExemption": false,
+        "notes": ""
+      },
+      "address": "10790 HAWKHURST WAY",
+      "taxDistrict": "57",
+      "status": "compared",
+      "mills": 29.861,
+      "countySchoolOnly": false,
+      "predictedHigh": 7011.36,
+      "predictedLow": 6698.42,
+      "insideRange": false,
+      "predictedFromCountyValue": 6153.75,
+      "errorHigh": 0.04952466203927536,
+      "errorFromCountyValue": -0.07885026741970301,
+      "countyValueVsPrice": 0.8776831345826235
+    },
+    {
+      "input": {
+        "parcelId": "11 014200490033",
+        "salePrice": 419500,
+        "saleDate": "2024-12-09",
+        "actualTax": 4898.88,
+        "hasExemption": false,
+        "notes": ""
+      },
+      "address": "5429 BRIDGE POINTE DR",
+      "taxDistrict": "10",
+      "status": "compared",
+      "message": "City of Alpharetta bills its own city tax, so only county and school millage were compared.",
+      "mills": 26.119,
+      "countySchoolOnly": true,
+      "predictedHigh": 4382.77,
+      "predictedLow": 3304.58,
+      "insideRange": false,
+      "predictedFromCountyValue": 3032.94,
+      "errorHigh": -0.10535265203475074,
+      "errorFromCountyValue": -0.38089114246521655,
+      "countyValueVsPrice": 0.6920143027413588
+    },
+    {
+      "input": {
+        "parcelId": "11 104103650690",
+        "salePrice": 1325000,
+        "saleDate": "2024-12-06",
+        "actualTax": 15215.97,
+        "hasExemption": false,
+        "notes": ""
+      },
+      "address": "1120 VINTAGE CLUB DR",
+      "taxDistrict": "57",
+      "status": "compared",
+      "mills": 29.861,
+      "countySchoolOnly": false,
+      "predictedHigh": 15826.33,
+      "predictedLow": 12596.56,
+      "insideRange": true,
+      "predictedFromCountyValue": 14355.97,
+      "errorHigh": 0.04011311799379209,
+      "errorFromCountyValue": -0.05651956464162324,
+      "countyValueVsPrice": 0.9070943396226415
+    },
+    {
+      "input": {
+        "parcelId": "21 576112580472",
+        "salePrice": 1150000,
+        "saleDate": "2024-12-03",
+        "actualTax": 11921.71,
+        "hasExemption": false,
+        "notes": ""
+      },
+      "address": "900 MAGNOLIA BLOSSOM CT",
+      "taxDistrict": "57",
+      "status": "compared",
+      "mills": 29.861,
+      "countySchoolOnly": false,
+      "predictedHigh": 13736.06,
+      "predictedLow": 10260.24,
+      "insideRange": true,
+      "predictedFromCountyValue": 9450.41,
+      "errorHigh": 0.15218873802499813,
+      "errorFromCountyValue": -0.20729408784478062,
+      "countyValueVsPrice": 0.688
+    },
+    {
+      "input": {
+        "parcelId": "11 046201650520",
+        "salePrice": 500000,
+        "saleDate": "2024-11-22",
+        "actualTax": 5678.37,
+        "hasExemption": false,
+        "notes": ""
+      },
+      "address": "4730 HANSTEDT TRC",
+      "taxDistrict": "57",
+      "status": "compared",
+      "mills": 29.861,
+      "countySchoolOnly": false,
+      "predictedHigh": 5972.2,
+      "predictedLow": 4831.51,
+      "insideRange": true,
+      "predictedFromCountyValue": 4102.9,
+      "errorHigh": 0.051745483298904424,
+      "errorFromCountyValue": -0.27745109952327873,
+      "countyValueVsPrice": 0.687
+    },
+    {
+      "input": {
+        "parcelId": "11 115004101104",
+        "salePrice": 774000,
+        "saleDate": "2024-11-20",
+        "actualTax": 9057.44,
+        "hasExemption": false,
+        "notes": ""
+      },
+      "address": "10762 GLENLEIGH DR",
+      "taxDistrict": "57",
+      "status": "compared",
+      "mills": 29.861,
+      "countySchoolOnly": false,
+      "predictedHigh": 9244.97,
+      "predictedLow": 7765.05,
+      "insideRange": true,
+      "predictedFromCountyValue": 8364.66,
+      "errorHigh": 0.020704525782119322,
+      "errorFromCountyValue": -0.076487395997103,
+      "countyValueVsPrice": 0.904780361757106
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "scored": 10,
+    "leftOut": 0,
+    "fromPrice": {
+      "n": 10,
+      "mape": 0.2668767789705875,
+      "bias": 0.24580624856363736,
+      "withinTarget": 0.5,
+      "medianError": 0.051990881445400094
+    },
+    "insideRange": {
+      "n": 10,
+      "share": 0.6
+    },
+    "fromCountyValue": {
+      "n": 10,
+      "mape": 0.2859540972487228,
+      "bias": 0.056963726029422235,
+      "withinTarget": 0.5,
+      "medianError": -0.06650348031936312
+    }
+  },
+  "assessorGap": {
+    "n": 10,
+    "medianRatio": 0.8695892308427136,
+    "meanGap": 0.17026130908744483,
+    "shareBelowPrice": 1
+  }
+}
