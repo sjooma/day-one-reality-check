@@ -3,7 +3,7 @@ import { checkEnding, codeChecks, MIN_OFFER_SHARE_OF_ASKING, requiredAction } fr
 import { fillPlaceholders, flattenFacts, formatFact } from "./facts";
 import { examples } from "./fixtures/examples";
 import { baseMemo, controlWriter, planted } from "./fixtures/planted";
-import type { MemoLlm } from "./llm";
+import { WRITER_SYSTEM, type MemoLlm } from "./llm";
 import { generateMemo } from "./pipeline";
 import { renderMarkdown, sentencesOf } from "./render";
 import type { CriticOutput, WriterOutput } from "./schema";
@@ -54,6 +54,19 @@ describe("code checks (critic layer a)", () => {
   it("cannot catch the unsupported claim (that is the LLM critic's job)", () => {
     const p = planted.find((x) => x.id === "unsupported-claim")!;
     expect(codeChecks(p.writer, p.memo)).toEqual([]);
+  });
+  it("rejects the caveat words 'guaranteed' and 'tenant-paid', and accepts the rewordings the writer is told to use", () => {
+    const f = (text: string) => codeChecks({ ...controlWriter, flags: [text] }, baseMemo).filter((x) => x.check === "guarantee-or-advice" || x.check === "protected-class");
+    expect(f("The higher figure is not a guaranteed ceiling.")).toHaveLength(1);
+    expect(f("Census gross rent runs higher than rent with tenant-paid utilities.")).toHaveLength(1);
+    expect(f("The county could value the home above this higher estimate.")).toEqual([]);
+    expect(f("Census gross rent includes utilities, so it can run higher than a rent that leaves utilities out.")).toEqual([]);
+  });
+  it("tells the writer to reword those caveat words, and its own example does not use them", () => {
+    expect(WRITER_SYSTEM).toMatch(/Restate their meaning in other words/);
+    const example = WRITER_SYSTEM.match(/for example "(the higher figure is a high estimate[^"]*)"/)?.[1] ?? "";
+    expect(example).not.toBe("");
+    expect(codeChecks({ ...controlWriter, flags: [example] }, baseMemo).filter((x) => x.check === "guarantee-or-advice")).toEqual([]);
   });
   it("rejects text that talks about the JSON or its caveats, which the reader never sees", () => {
     const f = (text: string) => codeChecks({ ...controlWriter, flags: [text] }, baseMemo).filter((x) => x.check === "internal-term");
