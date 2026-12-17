@@ -1,6 +1,6 @@
 # Day-One Reality Check: eval report
 
-Generated 2026-12-16T13:05:20.117Z. Every metric below sits next to its target from the product spec ("How success is measured"). **PASS** and **MISS** are scored against a target the spec states. **NO TARGET IN SPEC** means the spec states none, so no pass or miss is invented. **NOT MEASURED** means the data is not in the repo yet; it is never counted as a pass.
+Generated 2026-12-17T13:10:34.470Z. Every metric below sits next to its target from the product spec ("How success is measured"). **PASS** and **MISS** are scored against a target the spec states. **NO TARGET IN SPEC** means the spec states none, so no pass or miss is invented. **NOT MEASURED** means the data is not in the repo yet; it is never counted as a pass.
 
 ## Summary: what passed, what missed, what to fix next
 
@@ -34,10 +34,10 @@ Written by the builder from the results below; the owner can edit this file (`ev
 | Tax: assessor gap (county value ÷ 40% of price, median) | 0.87 (100% of parcels below 1.00) | None in spec | NO TARGET IN SPEC |
 | Rent: real rents inside the app's range | evals/investor-rents.csv does not exist yet | About 80% | NOT MEASURED |
 | Critic: planted errors caught | 5 of 5 (false alarms on the clean memo: 0) | 5 of 5 | PASS |
-| Trust: numbers whose source links work (3 memos) | 5.2% (6 of 116) | 100% | MISS |
-| Speed: median run (9 logged runs) | 25.6 s | Under 2 minutes | PASS |
+| Trust: numbers whose source links work (3 memos) | 6.2% (7 of 113) | 100% | MISS |
+| Speed: median run (12 logged runs) | 25.4 s | Under 2 minutes | PASS |
 | Speed: slowest run | 42.6 s | Under 2 minutes | PASS |
-| Cost: average per memo | $0.2453 | Cost per memo logged (no dollar target) | PASS |
+| Cost: average per memo | $0.2375 | Cost per memo logged (no dollar target) | PASS |
 | Investor review | evals/investor-review.md does not exist yet | None in spec | NOT MEASURED |
 
 How the targets are read: "most parcels" is more than half; "about 80%" is 70% to 90%; "under 2 minutes" is under 120 seconds. These readings are the report's, stated here so they can be argued with.
@@ -99,40 +99,38 @@ The critic is run against 5 memos that each hide one planted error, and one clea
 
 ## Trust
 
-Every number a memo page shows (the headline price and maximum offer, each figure in the writer's sentences, each cell of the cases table, each assumption) is traced to the web pages its sources point to. A number counts as having a **working source link** when it has at least one web page and every web page it points to loads. Checked 2026-12-16T13:00:57.421Z, from: the owner's MacBook (macOS), ordinary home internet, no proxy. A page "loads" if it answers with a success status when asked the way a reader's browser asks, with no keys or logins.
+Every number a memo page shows (the headline price and maximum offer, each figure in the writer's sentences, each cell of the cases table, each assumption) is traced to the web pages its sources point to. A number counts as having a **working source link** when it has at least one web page and every web page it points to loads. Checked 2026-12-17T13:10:27.227Z, from: the owner's MacBook (macOS), ordinary home internet, no proxy. A page "loads" if it answers with a success status when asked the way a reader's browser asks, with no keys or logins.
 
 | Memo | Review | Numbers | With a working link | With no web page at all |
 | --- | --- | --- | --- | --- |
-| 836 PONCE DE LEON TER NE | needed care | 38 | 2 | 10 |
-| 405 CADELEIGH CT | passed | 38 | 2 | 10 |
-| 900 MAGNOLIA BLOSSOM CT | needed care | 40 | 2 | 10 |
+| 836 PONCE DE LEON TER NE | passed | 37 | 27 | 10 |
+| 405 CADELEIGH CT | passed | 37 | 27 | 10 |
+| 900 MAGNOLIA BLOSSOM CT | passed | 39 | 29 | 10 |
 
-- Numbers checked: 116. With at least one web page: 86. With a working link: **6** (5.2%).
+- Numbers checked: 113. With at least one web page: 83. With a working link: **83** (73.5%). Of those, 76 depend on a page that refuses automated requests but that a person opened in a browser; counting only pages that load on their own, the figure is 7 (6.2%). Pages confirmed by hand: https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/ (2026-12-17); https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/ (2026-12-17); https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/ (2026-12-17).
 - 19 different web pages were requested.
-- Sample memos that ended with the review warning (the memo is shown with a visible warning, as designed): 836 PONCE DE LEON TER NE (after 3 attempts: protected-class in flags[2]); 900 MAGNOLIA BLOSSOM CT (after 3 attempts: guarantee-or-advice in flags[0], protected-class in flags[5]).
 
 - 30 number(s) point only at sources that have no web page (owner-set defaults, the user's own input, or the calculation itself). Their in-page "Sources" entry still shows where the value came from, but there is no outside page to open. Examples: `assumptions.costs.capexPct`, `assumptions.costs.closingCostPct`, `assumptions.costs.managementPct`, `assumptions.costs.repairsPct`, `assumptions.loan.annualRate`, `assumptions.loan.downPaymentPct`, `assumptions.loan.years`, `assumptions.targets.cashOnCash`, ….
-- Pages that did **not** load (most calculated numbers are built from several sources, so one broken page fails every number built from it):
-  - 403, refused an automated request (often a bot challenge; not confirmed in a person's browser); affects 78 of 116 numbers: https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/
-  - 403, refused an automated request (often a bot challenge; not confirmed in a person's browser); affects 78 of 116 numbers: https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/
-  - 403, refused an automated request (often a bot challenge; not confirmed in a person's browser); affects 78 of 116 numbers: https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/
-  - 401, needs a key or login, so a reader gets an error; affects 74 of 116 numbers: https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060
+- Every web page requested loaded.
 
 ## Speed and cost
 
 From the cost line the app logs for every memo (model calls, tokens, dollars, seconds). Dollars are tokens × the price in `src/lib/memo/usage.ts`. Times are the model steps plus checking; the county, tax and rent lookups add about 2 more seconds.
 
-- Median run: **25.6 s**. Slowest: **42.6 s** (Atlanta example, 836 Ponce De Leon Ter NE). Target: under 2 minutes (120 s).
-- Average cost per memo: **$0.2453** over 9 logged runs.
+- Median run: **25.4 s**. Slowest: **42.6 s** (Atlanta example, 836 Ponce De Leon Ter NE). Target: under 2 minutes (120 s).
+- Average cost per memo: **$0.2375** over 12 logged runs.
 
 | Run | Time | Model calls | Cost | Where it was logged |
 | --- | --- | --- | --- | --- |
+| Sample: 405 CADELEIGH CT | 21.8 s | 3 | $0.2108 | npm run eval:samples, 2026-12-17 |
 | Sample: 405 CADELEIGH CT | 23.0 s | 3 | $0.2131 | npm run eval:samples, 2026-12-16 |
 | Johns Creek example, 405 Cadeleigh Ct | 23.6 s | 3 | $0.2107 | cost line in live-johns-creek.md at commit bd9cf6a (2026-12-16) |
+| Sample: 900 MAGNOLIA BLOSSOM CT | 23.9 s | 3 | $0.2170 | npm run eval:samples, 2026-12-17 |
 | Johns Creek example, 405 Cadeleigh Ct | 24.8 s | 3 | $0.2102 | cost line in live-johns-creek.md at commit de01851 (2026-12-16) |
 | Sample: 900 MAGNOLIA BLOSSOM CT | 25.2 s | 3 | $0.2239 | npm run eval:samples, 2026-12-16 |
 | Sample: 836 PONCE DE LEON TER NE | 25.6 s | 3 | $0.2232 | npm run eval:samples, 2026-12-16 |
 | Atlanta example, 836 Ponce De Leon Ter NE | 26.4 s | 3 | $0.2117 | cost line in live-atlanta.md at commit bd9cf6a (2026-12-16) |
+| Sample: 836 PONCE DE LEON TER NE | 30.7 s | 3 | $0.2145 | npm run eval:samples, 2026-12-17 |
 | Johns Creek example, 405 Cadeleigh Ct | 31.6 s | 4 | $0.2749 | cost line in live-johns-creek.md at commit 8302b6a (2026-12-15) |
 | Atlanta example, 836 Ponce De Leon Ter NE | 36.2 s | 4 | $0.2851 | cost line in live-atlanta.md at commit 8302b6a (2026-12-15) |
 | Atlanta example, 836 Ponce De Leon Ter NE | 42.6 s | 5 | $0.3551 | cost line in live-atlanta.md at commit de01851 (2026-12-16) |

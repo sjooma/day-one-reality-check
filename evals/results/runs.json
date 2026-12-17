@@ -64,5 +64,29 @@
     "calls": 3,
     "attempts": 3,
     "source": "npm run eval:samples, 2026-12-16"
+  },
+  {
+    "label": "Sample: 836 PONCE DE LEON TER NE",
+    "seconds": 30.7,
+    "usd": 0.2145,
+    "calls": 3,
+    "attempts": 2,
+    "source": "npm run eval:samples, 2026-12-17"
+  },
+  {
+    "label": "Sample: 405 CADELEIGH CT",
+    "seconds": 21.8,
+    "usd": 0.2108,
+    "calls": 3,
+    "attempts": 2,
+    "source": "npm run eval:samples, 2026-12-17"
+  },
+  {
+    "label": "Sample: 900 MAGNOLIA BLOSSOM CT",
+    "seconds": 23.9,
+    "usd": 0.217,
+    "calls": 3,
+    "attempts": 2,
+    "source": "npm run eval:samples, 2026-12-17"
   }
 ]

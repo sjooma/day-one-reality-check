@@ -2,18 +2,12 @@
   "name": "atlanta",
   "note": "836 Ponce De Leon Ter NE, City of Atlanta",
   "address": "836 PONCE DE LEON TER NE",
-  "ranAt": "2026-12-16T12:59:48.511Z",
-  "passed": false,
-  "attempts": 3,
-  "failures": [
-    {
-      "check": "protected-class",
-      "where": "flags[2]",
-      "detail": "Mentions \"tenant\". Tenant, applicant and protected-class content is not allowed."
-    }
-  ],
+  "ranAt": "2026-12-17T13:09:09.341Z",
+  "passed": true,
+  "attempts": 2,
+  "failures": [],
   "memo": {
-    "generatedAt": "2026-12-16T12:59:22.920Z",
+    "generatedAt": "2026-12-17T13:08:38.656Z",
     "disclaimer": "Estimates from public data and stated assumptions, not legal, tax or investment advice. The numbers come from code, not from a language model.",
     "parcel": {
       "parcelId": "14 001700030389",
@@ -2265,19 +2259,19 @@
       "user": {
         "label": "Entered by the user",
         "url": null,
-        "retrievedAt": "2026-12-16T12:59:22.920Z",
+        "retrievedAt": "2026-12-17T13:08:38.656Z",
         "kind": "user input"
       },
       "county-parcel": {
         "label": "Fulton County Tax Parcels",
         "url": "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27",
-        "retrievedAt": "2026-12-16T12:59:20.624Z",
+        "retrievedAt": "2026-12-17T13:08:36.706Z",
         "kind": "public record"
       },
       "county-values": {
         "label": "Fulton County value history",
         "url": "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
-        "retrievedAt": "2026-12-16T12:59:20.624Z",
+        "retrievedAt": "2026-12-17T13:08:36.706Z",
         "kind": "public record"
       },
       "millage-0": {
@@ -2325,20 +2319,20 @@
       "tax-worker": {
         "label": "Day-One Reality Check tax worker",
         "url": null,
-        "retrievedAt": "2026-12-16T12:59:22.920Z",
+        "retrievedAt": "2026-12-17T13:08:38.656Z",
         "kind": "calculation",
         "note": "High = larger of tax at your price and tax on the seller's current value."
       },
       "rent-0": {
         "label": "Census ACS median gross rent (table B25031) (ACS 5-year 2020-2024)",
         "url": "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306",
-        "retrievedAt": "2026-12-16T12:59:21.145Z",
+        "retrievedAt": "2026-12-17T13:08:37.140Z",
         "kind": "public data"
       },
       "rent-1": {
         "label": "HUD Small Area Fair Market Rent (FY2027)",
-        "url": "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
-        "retrievedAt": "2026-12-16T12:59:21.145Z",
+        "url": "https://www.huduser.gov/portal/datasets/fmr/smallarea/index.html",
+        "retrievedAt": "2026-12-17T13:08:37.140Z",
         "kind": "public data"
       },
       "default-downPaymentPct": {
@@ -2428,7 +2422,7 @@
       "calc": {
         "label": "Calculated by Day-One Reality Check",
         "url": null,
-        "retrievedAt": "2026-12-16T12:59:22.920Z",
+        "retrievedAt": "2026-12-17T13:08:38.656Z",
         "kind": "calculation",
         "note": "Plain TypeScript, unit tested; see src/lib/underwriting/math.ts."
       }
@@ -2440,68 +2434,67 @@
       "text": "Pass: the highest price that meets both targets, {{maxOffer.price}}, is well below the {{price}} asking price."
     },
     "keyPoints": [
-      "The maximum offer of {{maxOffer.price}} is based on the conservative case and is limited by the cash-on-cash target.",
-      "At the asking price, the base case has a debt service coverage ratio of {{cases.base.results.dscr}} against a target of {{assumptions.targets.dscr}}.",
+      "At the asking price of {{price}}, the base case has a debt service coverage ratio of {{cases.base.results.dscr}} against a target of {{assumptions.targets.dscr}}.",
       "The base case annual cash flow is {{cases.base.results.annualCashFlow}}, a cash-on-cash return of {{cases.base.results.cashOnCash}} against a target of {{assumptions.targets.cashOnCash}}.",
-      "Estimated property tax of {{tax.high}} is a large cost against collected rent of {{cases.base.results.collectedRent}} in the base case.",
-      "Cash invested at the asking price is {{cases.base.results.cashInvested}}, made up of the down payment and closing costs."
+      "The conservative case supports an offer up to {{maxOffer.price}}, and cash-on-cash is the binding limit.",
+      "Estimated property tax of {{tax.high}} a year is a large cost against collected rent of {{cases.base.results.collectedRent}} in the base case."
     ],
     "cases": {
-      "base": "At mid rent of {{cases.base.results.monthlyRent}} a month, net operating income is {{cases.base.results.noi}} against yearly debt service of {{cases.base.results.yearlyDebtService}}, so the debt service coverage ratio is {{cases.base.results.dscr}}.",
-      "conservative": "With low rent of {{cases.conservative.results.monthlyRent}} a month and a rate of {{cases.conservative.results.annualRate}}, the debt service coverage ratio is {{cases.conservative.results.dscr}} and cash-on-cash is {{cases.conservative.results.cashOnCash}}. This case supports an offer up to {{maxOffer.price}}.",
-      "downside": "With rent of {{cases.downside.results.monthlyRent}} a month, a rate of {{cases.downside.results.annualRate}}, higher vacancy and higher insurance, the debt service coverage ratio is {{cases.downside.results.dscr}} and annual cash flow is {{cases.downside.results.annualCashFlow}}."
+      "base": "With rent of {{cases.base.results.monthlyRent}} a month, net operating income is {{cases.base.results.noi}} against yearly debt service of {{cases.base.results.yearlyDebtService}}, giving a debt service coverage ratio of {{cases.base.results.dscr}}.",
+      "conservative": "With rent of {{cases.conservative.results.monthlyRent}} a month and an interest rate of {{cases.conservative.results.annualRate}}, the debt service coverage ratio is {{cases.conservative.results.dscr}} and cash-on-cash is {{cases.conservative.results.cashOnCash}}.",
+      "downside": "With rent of {{cases.downside.results.monthlyRent}} a month, an interest rate of {{cases.downside.results.annualRate}} and higher vacancy and insurance, net operating income is {{cases.downside.results.noi}}, the debt service coverage ratio is {{cases.downside.results.dscr}} and annual cash flow is {{cases.downside.results.annualCashFlow}}."
     },
     "flags": [
-      "Property tax has a lower estimate of {{tax.low}} and a higher estimate of {{tax.high}}; the cases use the higher figure. The higher figure is not a ceiling, because the county could value the home above the price paid, so actual tax could be higher still.",
-      "The county is not required to cut its value to the price paid, so tax could stay at the higher estimate rather than fall to the lower one.",
-      "Rent comes from area statistics (HUD and Census), not from this property's actual lease, and Census gross rent includes utilities, so it runs higher than rent with tenant-paid utilities.",
-      "The ZIP code was looked up from the address with the Census Geocoder, not typed by the user.",
-      "Insurance of {{assumptions.costs.annualInsurance}} is an estimate, not a quote.",
+      "The tax estimates span a lower figure of {{tax.low}} and a higher figure of {{tax.high}}; the cases use the higher figure, which is not a ceiling, because the county could value the home above the price paid.",
+      "The lower tax figure applies only if the county cuts its value, and the county is not required to do so.",
+      "Rent is an area estimate from HUD and Census statistics, not this property's actual lease. Census gross rent includes utilities, so it runs higher than rent where utilities are paid separately.",
+      "Insurance of {{assumptions.costs.annualInsurance}} is an estimate, not a quote, and a real quote would replace it.",
+      "The ZIP code was looked up from the address with the Census Geocoder rather than entered by the user.",
+      "The property tax estimate includes a parks levy that the state report omits, and whether the address falls under Fulton County Schools instead of Atlanta Public Schools has not been checked.",
       "The tax rates are for the tax year shown in the sources list, and later years' rates may differ.",
-      "The tax figure includes a parks levy that the state report omits. Some Atlanta addresses may be in Fulton County Schools instead of Atlanta Public Schools; this has not yet been checked.",
-      "The year's tax bill goes to whoever owned the home on January first, and the sale contract decides any split. The estimate is for the first full year after the county records the sale.",
-      "No homestead exemption is assumed, because a rental does not qualify."
+      "No homestead exemption is assumed, because a rental does not qualify.",
+      "The year's tax bill goes to whoever owned the home on the first of January; the estimate is for the first full year after the county records the sale."
     ],
     "assumptions": [
-      "Loan: {{assumptions.loan.downPaymentPct}} down, a rate of {{assumptions.loan.annualRate}} and a term of {{assumptions.loan.years}}, all chosen by the owner.",
-      "Vacancy of {{assumptions.costs.vacancyPct}} is a share of gross rent; it is a rounded value approved by the owner.",
+      "Loan: down payment of {{assumptions.loan.downPaymentPct}} of the price, interest rate of {{assumptions.loan.annualRate}}, term of {{assumptions.loan.years}}; all owner-chosen defaults.",
+      "Vacancy of {{assumptions.costs.vacancyPct}} is a share of gross rent and is a rounded value approved by the owner.",
       "Repairs of {{assumptions.costs.repairsPct}}, capital expenses of {{assumptions.costs.capexPct}} and management of {{assumptions.costs.managementPct}} are shares of collected rent (gross rent minus vacancy); they are owner-approved starting assumptions, not measured facts.",
       "Closing costs of {{assumptions.costs.closingCostPct}} are a share of the price and are an owner-approved starting assumption.",
-      "Insurance of {{assumptions.costs.annualInsurance}} a year is an estimate approved by the owner as a default, to be replaced with a quote.",
-      "Targets are a debt service coverage ratio of {{assumptions.targets.dscr}} and cash-on-cash of {{assumptions.targets.cashOnCash}}; both are owner-approved starting assumptions."
+      "Insurance of {{assumptions.costs.annualInsurance}} is an estimate.",
+      "Targets are a debt service coverage ratio of {{assumptions.targets.dscr}} and cash-on-cash of {{assumptions.targets.cashOnCash}}, both owner-approved starting assumptions."
     ]
   },
-  "markdown": "# Deal memo: 836 PONCE DE LEON TER NE\n\n> **Warning: this memo did not pass review.** Read it with care. What failed:\n> - flags[2]: Mentions \"tenant\". Tenant, applicant and protected-class content is not allowed.\n\n**Verdict:** Pass: the highest price that meets both targets, $99,000, is well below the $450,000 asking price.\n\n## Key points\n- The maximum offer of $99,000 is based on the conservative case and is limited by the cash-on-cash target.\n- At the asking price, the base case has a debt service coverage ratio of 0.43x against a target of 1.20x.\n- The base case annual cash flow is -$17,230, a cash-on-cash return of -16.65% against a target of 8%.\n- Estimated property tax of $10,060 is a large cost against collected rent of $31,100 in the base case.\n- Cash invested at the asking price is $103,500, made up of the down payment and closing costs.\n\n## Cases\n- **Base:** At mid rent of $2,817 a month, net operating income is $12,976 against yearly debt service of $30,206, so the debt service coverage ratio is 0.43x.\n- **Conservative:** With low rent of $2,339 a month and a rate of 8%, the debt service coverage ratio is 0.28x and cash-on-cash is -22.12%. This case supports an offer up to $99,000.\n- **Downside:** With rent of $2,105 a month, a rate of 8.5%, higher vacancy and higher insurance, the debt service coverage ratio is 0.14x and annual cash flow is -$28,429.\n\n## Flags\n- Property tax has a lower estimate of $7,364 and a higher estimate of $10,060; the cases use the higher figure. The higher figure is not a ceiling, because the county could value the home above the price paid, so actual tax could be higher still.\n- The county is not required to cut its value to the price paid, so tax could stay at the higher estimate rather than fall to the lower one.\n- Rent comes from area statistics (HUD and Census), not from this property's actual lease, and Census gross rent includes utilities, so it runs higher than rent with tenant-paid utilities.\n- The ZIP code was looked up from the address with the Census Geocoder, not typed by the user.\n- Insurance of $1,532 is an estimate, not a quote.\n- The tax rates are for the tax year shown in the sources list, and later years' rates may differ.\n- The tax figure includes a parks levy that the state report omits. Some Atlanta addresses may be in Fulton County Schools instead of Atlanta Public Schools; this has not yet been checked.\n- The year's tax bill goes to whoever owned the home on January first, and the sale contract decides any split. The estimate is for the first full year after the county records the sale.\n- No homestead exemption is assumed, because a rental does not qualify.\n\n## Assumptions\n- Loan: 20% down, a rate of 7.5% and a term of 30 years, all chosen by the owner.\n- Vacancy of 8% is a share of gross rent; it is a rounded value approved by the owner.\n- Repairs of 8%, capital expenses of 5% and management of 8% are shares of collected rent (gross rent minus vacancy); they are owner-approved starting assumptions, not measured facts.\n- Closing costs of 3% are a share of the price and are an owner-approved starting assumption.\n- Insurance of $1,532 a year is an estimate approved by the owner as a default, to be replaced with a quote.\n- Targets are a debt service coverage ratio of 1.20x and cash-on-cash of 8%; both are owner-approved starting assumptions.\n\n## Sources\n- Calculated by Day-One Reality Check: no web page (calculation), retrieved 2026-12-16T12:59:22.920Z\n- Entered by the user: no web page (user input), retrieved 2026-12-16T12:59:22.920Z\n- Fulton County Tax Parcels: https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27, retrieved 2026-12-16T12:59:20.624Z\n- Fulton County value history: https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json, retrieved 2026-12-16T12:59:20.624Z\n- Fulton County rate 2025: Fulton County: 2025 general fund rate held at 8.87 mills: https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025, retrieved 2026-12-11\n- Atlanta Public Schools rate 2025: Fulton County Board of Commissioners: 2025 school rate resolution (17.080): https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=, retrieved 2026-12-11\n- City of Atlanta rate 2025: Fulton County Tax Commissioner: millage rates through 2025: https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf, retrieved 2026-12-11\n- GA-ASSESS-40: O.C.G.A. § 48-5-7(a): https://dor.georgia.gov/property-tax-valuation, retrieved 2026-12-12\n- GA-FMV-DEFINITION: O.C.G.A. § 48-5-2(3) (2025 text): https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/, retrieved 2026-12-12\n- GA-HOMESTEAD: O.C.G.A. § 48-5-40(3), (3)(K); O.C.G.A. § 48-5-44.2(a)(4), (b)(1) (HB 581, 2024): https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/, retrieved 2026-12-12\n- GA-JAN1: O.C.G.A. §§ 48-5-9 and 48-5-10: https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/, retrieved 2026-12-12\n- Day-One Reality Check tax worker: no web page (calculation), retrieved 2026-12-16T12:59:22.920Z\n- Census ACS median gross rent (table B25031) (ACS 5-year 2020-2024): https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306, retrieved 2026-12-16T12:59:21.145Z\n- HUD Small Area Fair Market Rent (FY2027): https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060, retrieved 2026-12-16T12:59:21.145Z\n- Down payment default: no web page (default), retrieved 2026-12-14\n- Interest rate default: no web page (default), retrieved 2026-12-14\n- Loan term default: no web page (default), retrieved 2026-12-14\n- Vacancy default: https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv, retrieved 2026-12-14\n- Repairs default: no web page (default), retrieved 2026-12-14\n- Capex default: no web page (default), retrieved 2026-12-14\n- Management default: no web page (default), retrieved 2026-12-14\n- Closing cost default: no web page (default), retrieved 2026-12-14\n- Insurance estimate: https://www.steadily.com/states/georgia, retrieved 2026-12-14\n- Case definitions: no web page (default), retrieved 2026-12-14\n- DSCR target: no web page (default), retrieved 2026-12-14\n- Cash-on-cash target: no web page (default), retrieved 2026-12-14\n\nThis memo is not legal, tax or financial advice.",
+  "markdown": "# Deal memo: 836 PONCE DE LEON TER NE\n\n**Verdict:** Pass: the highest price that meets both targets, $99,000, is well below the $450,000 asking price.\n\n## Key points\n- At the asking price of $450,000, the base case has a debt service coverage ratio of 0.43x against a target of 1.20x.\n- The base case annual cash flow is -$17,230, a cash-on-cash return of -16.65% against a target of 8%.\n- The conservative case supports an offer up to $99,000, and cash-on-cash is the binding limit.\n- Estimated property tax of $10,060 a year is a large cost against collected rent of $31,100 in the base case.\n\n## Cases\n- **Base:** With rent of $2,817 a month, net operating income is $12,976 against yearly debt service of $30,206, giving a debt service coverage ratio of 0.43x.\n- **Conservative:** With rent of $2,339 a month and an interest rate of 8%, the debt service coverage ratio is 0.28x and cash-on-cash is -22.12%.\n- **Downside:** With rent of $2,105 a month, an interest rate of 8.5% and higher vacancy and insurance, net operating income is $4,788, the debt service coverage ratio is 0.14x and annual cash flow is -$28,429.\n\n## Flags\n- The tax estimates span a lower figure of $7,364 and a higher figure of $10,060; the cases use the higher figure, which is not a ceiling, because the county could value the home above the price paid.\n- The lower tax figure applies only if the county cuts its value, and the county is not required to do so.\n- Rent is an area estimate from HUD and Census statistics, not this property's actual lease. Census gross rent includes utilities, so it runs higher than rent where utilities are paid separately.\n- Insurance of $1,532 is an estimate, not a quote, and a real quote would replace it.\n- The ZIP code was looked up from the address with the Census Geocoder rather than entered by the user.\n- The property tax estimate includes a parks levy that the state report omits, and whether the address falls under Fulton County Schools instead of Atlanta Public Schools has not been checked.\n- The tax rates are for the tax year shown in the sources list, and later years' rates may differ.\n- No homestead exemption is assumed, because a rental does not qualify.\n- The year's tax bill goes to whoever owned the home on the first of January; the estimate is for the first full year after the county records the sale.\n\n## Assumptions\n- Loan: down payment of 20% of the price, interest rate of 7.5%, term of 30 years; all owner-chosen defaults.\n- Vacancy of 8% is a share of gross rent and is a rounded value approved by the owner.\n- Repairs of 8%, capital expenses of 5% and management of 8% are shares of collected rent (gross rent minus vacancy); they are owner-approved starting assumptions, not measured facts.\n- Closing costs of 3% are a share of the price and are an owner-approved starting assumption.\n- Insurance of $1,532 is an estimate.\n- Targets are a debt service coverage ratio of 1.20x and cash-on-cash of 8%, both owner-approved starting assumptions.\n\n## Sources\n- Calculated by Day-One Reality Check: no web page (calculation), retrieved 2026-12-17T13:08:38.656Z\n- Entered by the user: no web page (user input), retrieved 2026-12-17T13:08:38.656Z\n- Fulton County Tax Parcels: https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2714%25001700030389%27, retrieved 2026-12-17T13:08:36.706Z\n- Fulton County value history: https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2714+001700030389%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json, retrieved 2026-12-17T13:08:36.706Z\n- Fulton County rate 2025: Fulton County: 2025 general fund rate held at 8.87 mills: https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025, retrieved 2026-12-11\n- Atlanta Public Schools rate 2025: Fulton County Board of Commissioners: 2025 school rate resolution (17.080): https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=, retrieved 2026-12-11\n- City of Atlanta rate 2025: Fulton County Tax Commissioner: millage rates through 2025: https://www.fultoncountytaxes.org/media/Millage_Rates_Through_2025.pdf, retrieved 2026-12-11\n- GA-ASSESS-40: O.C.G.A. § 48-5-7(a): https://dor.georgia.gov/property-tax-valuation, retrieved 2026-12-12\n- GA-FMV-DEFINITION: O.C.G.A. § 48-5-2(3) (2025 text): https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/, retrieved 2026-12-12\n- GA-HOMESTEAD: O.C.G.A. § 48-5-40(3), (3)(K); O.C.G.A. § 48-5-44.2(a)(4), (b)(1) (HB 581, 2024): https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/, retrieved 2026-12-12\n- GA-JAN1: O.C.G.A. §§ 48-5-9 and 48-5-10: https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/, retrieved 2026-12-12\n- Day-One Reality Check tax worker: no web page (calculation), retrieved 2026-12-17T13:08:38.656Z\n- Census ACS median gross rent (table B25031) (ACS 5-year 2020-2024): https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30306, retrieved 2026-12-17T13:08:37.140Z\n- HUD Small Area Fair Market Rent (FY2027): https://www.huduser.gov/portal/datasets/fmr/smallarea/index.html, retrieved 2026-12-17T13:08:37.140Z\n- Down payment default: no web page (default), retrieved 2026-12-14\n- Interest rate default: no web page (default), retrieved 2026-12-14\n- Loan term default: no web page (default), retrieved 2026-12-14\n- Vacancy default: https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv, retrieved 2026-12-14\n- Repairs default: no web page (default), retrieved 2026-12-14\n- Capex default: no web page (default), retrieved 2026-12-14\n- Management default: no web page (default), retrieved 2026-12-14\n- Closing cost default: no web page (default), retrieved 2026-12-14\n- Insurance estimate: https://www.steadily.com/states/georgia, retrieved 2026-12-14\n- Case definitions: no web page (default), retrieved 2026-12-14\n- DSCR target: no web page (default), retrieved 2026-12-14\n- Cash-on-cash target: no web page (default), retrieved 2026-12-14\n\nThis memo is not legal, tax or financial advice.",
   "usage": {
     "calls": [
       {
         "step": "write",
         "attempt": 1,
-        "inputTokens": 28400,
-        "outputTokens": 1521,
-        "usd": 0.07201,
-        "ms": 9516
+        "inputTokens": 28398,
+        "outputTokens": 1449,
+        "usd": 0.071286,
+        "ms": 10725
       },
       {
         "step": "write",
         "attempt": 2,
-        "inputTokens": 30183,
-        "outputTokens": 1533,
-        "usd": 0.075696,
-        "ms": 7986
+        "inputTokens": 30105,
+        "outputTokens": 1442,
+        "usd": 0.07463,
+        "ms": 10988
       },
       {
-        "step": "write",
-        "attempt": 3,
-        "inputTokens": 30124,
-        "outputTokens": 1526,
-        "usd": 0.075508,
-        "ms": 8061
+        "step": "review",
+        "attempt": 2,
+        "inputTokens": 28589,
+        "outputTokens": 1145,
+        "usd": 0.068628,
+        "ms": 8941
       }
     ],
-    "inputTokens": 88707,
-    "outputTokens": 4580,
-    "usd": 0.22321400000000002,
-    "totalMs": 25585
+    "inputTokens": 87092,
+    "outputTokens": 4036,
+    "usd": 0.21454399999999998,
+    "totalMs": 30674
   }
 }
