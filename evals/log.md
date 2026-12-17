@@ -33,5 +33,6 @@ One entry per working day: what is done, what is not, and the first thing to do 
 - The first link check (6 of 116 numbers with a working source link) showed two real problems: the HUD source needed a key, and the Georgia law pages on Justia answered scripts with a bot check.
 - Owner's decision after seeing the gap: fix the HUD link (memos now link HUD's public rent page) and confirm four Justia pages by hand in a browser (listed in `evals/hand-checked-links.json`, reported separately from pages that load on their own).
 - Result after re-running the samples and the link check: 83 of 113 (73.5%); 7 of 113 (6.2%) counting only pages that load on their own. All 3 sample memos passed review.
-- The 30 numbers with no web page (27 owner default assumptions and the 3 prices a user types) are still open. They are kept in memos because they drive the math and a reader needs to see them.
+- Second step the same day: owner defaults now link to their written record in the public repo (pinned commit) and the typed price is left out of the count. Re-run: 112 of 112 (100%); 36 of 112 (32.1%) counting only pages that load on their own; 97.4% if the typed price is counted. This run, 2 of 3 sample memos ended with the review warning again (guarantee-or-advice and protected-class checks).
+- The 30 numbers with no web page (27 owner default assumptions and the 3 prices a user types) were kept in memos because they drive the math and a reader needs to see them; see the second step below.
 - No rule, rate, default or check was changed to improve a score.
