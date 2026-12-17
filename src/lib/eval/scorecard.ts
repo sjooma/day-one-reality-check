@@ -131,7 +131,23 @@ export function speedCost(runs: RunLog[]) {
 // ---------- trust: does each number's source link work? ----------
 
 export type SampleFigure = { memo: string; path: string; shown: string; urls: string[] };
-export type LinkResult = { ok: boolean; status: number | null; note?: string };
+export type LinkResult = {
+  ok: boolean;
+  status: number | null;
+  note?: string;
+  /** Set only when a script was refused with a bot check (403) and a person confirmed in a browser that the page loads. Date as YYYY-MM-DD. */
+  handCheckedOn?: string;
+};
+export type HandCheckedPage = { url: string; checkedOn: string; checkedBy: string };
+
+/** Marks a refused (403) page as checked by hand, if a person listed it. Never covers 401, 404 or no answer: those are real failures. */
+export function applyHandChecks(url: string, result: LinkResult, pages: HandCheckedPage[]): LinkResult {
+  if (result.ok || result.status !== 403) return result;
+  const hit = pages.find((p) => p.url === url);
+  return hit ? { ...result, handCheckedOn: hit.checkedOn } : result;
+}
+
+const loadsOrChecked = (r: LinkResult | undefined) => !!r && (r.ok || !!r.handCheckedOn);
 export type TrustData = {
   checkedAt: string;
   /** Where the check ran. A link behind a login or a key will show as broken from a reader's computer, which is the point. */
@@ -170,16 +186,21 @@ export function trustStats(t: TrustData) {
   const total = t.figures.length;
   const withLink = t.figures.filter((f) => f.urls.length > 0);
   const working = withLink.filter((f) => f.urls.every((u) => t.links[u]?.ok));
-  const brokenUrls = Object.entries(t.links).filter(([, r]) => !r.ok);
+  const workingWithHandChecks = withLink.filter((f) => f.urls.every((u) => loadsOrChecked(t.links[u])));
+  const brokenUrls = Object.entries(t.links).filter(([, r]) => !loadsOrChecked(r));
+  const handCheckedUrls = Object.entries(t.links).filter(([, r]) => !r.ok && !!r.handCheckedOn);
   const noLink = t.figures.filter((f) => f.urls.length === 0);
   return {
     total,
     withLink: withLink.length,
     working: working.length,
+    workingWithHandChecks: workingWithHandChecks.length,
+    handCheckedUrls,
     noLink,
     brokenUrls,
     uniqueUrls: Object.keys(t.links).length,
     shareWorking: total === 0 ? 0 : working.length / total,
+    shareWorkingWithHandChecks: total === 0 ? 0 : workingWithHandChecks.length / total,
   };
 }
 
@@ -389,7 +410,7 @@ function trustSection(i: ReportInputs): string {
   const byMemo = t.memos
     .map((m) => {
       const fs = t.figures.filter((f) => f.memo === m.name);
-      const ok = fs.filter((f) => f.urls.length > 0 && f.urls.every((u) => t.links[u]?.ok)).length;
+      const ok = fs.filter((f) => f.urls.length > 0 && f.urls.every((u) => loadsOrChecked(t.links[u]))).length;
       return `| ${esc(m.address)} | ${m.passedReview ? "passed" : "needed care"} | ${fs.length} | ${ok} | ${fs.filter((f) => f.urls.length === 0).length} |`;
     })
     .join("\n");
@@ -409,7 +430,7 @@ Every number a memo page shows (the headline price and maximum offer, each figur
 | --- | --- | --- | --- | --- |
 ${byMemo}
 
-- Numbers checked: ${s.total}. With at least one web page: ${s.withLink}. With a working link: **${s.working}** (${pctText(s.shareWorking, 1)}).
+- Numbers checked: ${s.total}. With at least one web page: ${s.withLink}. With a working link: **${s.workingWithHandChecks}** (${pctText(s.shareWorkingWithHandChecks, 1)}).${s.handCheckedUrls.length ? ` Of those, ${s.workingWithHandChecks - s.working} depend on a page that refuses automated requests but that a person opened in a browser; counting only pages that load on their own, the figure is ${s.working} (${pctText(s.shareWorking, 1)}). Pages confirmed by hand: ${s.handCheckedUrls.map(([u, r]) => `${u} (${r.handCheckedOn})`).join("; ")}.` : ""}
 - ${s.uniqueUrls} different web pages were requested.
 ${i.sampleNotes?.length ? `- Sample memos that ended with the review warning (the memo is shown with a visible warning, as designed): ${i.sampleNotes.join("; ")}.\n` : ""}
 - ${s.noLink.length} number(s) point only at sources that have no web page (owner-set defaults, the user's own input, or the calculation itself). Their in-page "Sources" entry still shows where the value came from, but there is no outside page to open. ${noLinkKinds.length ? `Examples: ${noLinkKinds.slice(0, 8).map((p) => `\`${p}\``).join(", ")}${noLinkKinds.length > 8 ? ", …" : ""}.` : ""}

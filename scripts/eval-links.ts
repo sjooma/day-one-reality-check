@@ -10,7 +10,7 @@
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
-import { sampleFigures, type LinkResult, type TrustData } from "@/lib/eval/scorecard";
+import { applyHandChecks, sampleFigures, type HandCheckedPage, type LinkResult, type TrustData } from "@/lib/eval/scorecard";
 import type { WriterOutput } from "@/lib/memo/schema";
 import type { Memo } from "@/lib/underwriting/memo";
 
@@ -26,6 +26,8 @@ async function check(url: string): Promise<LinkResult> {
     return { ok: false, status: null, note: e instanceof Error ? e.message : String(e) };
   }
 }
+
+const HAND_CHECKED = (JSON.parse(readFileSync("evals/hand-checked-links.json", "utf8")) as { pages: HandCheckedPage[] }).pages;
 
 async function main() {
   const files = readdirSync(DIR).filter((f) => f.endsWith(".json")).sort();
@@ -46,15 +48,15 @@ async function main() {
   await Promise.all(
     Array.from({ length: 4 }, async () => {
       for (let u = queue.shift(); u; u = queue.shift()) {
-        data.links[u] = await check(u);
-        console.log(`${data.links[u].ok ? "ok " : "BAD"} ${data.links[u].status ?? data.links[u].note} ${u.slice(0, 110)}`);
+        data.links[u] = applyHandChecks(u, await check(u), HAND_CHECKED);
+        console.log(`${data.links[u].ok ? "ok " : data.links[u].handCheckedOn ? "HND" : "BAD"} ${data.links[u].status ?? data.links[u].note} ${u.slice(0, 110)}`);
       }
     }),
   );
   mkdirSync("evals/results", { recursive: true });
   writeFileSync("evals/results/trust.json", `${JSON.stringify(data, null, 2)}\n`);
-  const working = data.figures.filter((f) => f.urls.length > 0 && f.urls.every((u) => data.links[u]?.ok)).length;
-  console.log(`\n${working} of ${data.figures.length} numbers have a working source link. Saved evals/results/trust.json`);
+  const working = data.figures.filter((f) => f.urls.length > 0 && f.urls.every((u) => data.links[u]?.ok || data.links[u]?.handCheckedOn)).length;
+  console.log(`\n${working} of ${data.figures.length} numbers have a working source link (pages checked by hand count; see evals/hand-checked-links.json). Saved evals/results/trust.json`);
 }
 
 main().catch((e) => {
