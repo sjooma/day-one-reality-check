@@ -1,6 +1,6 @@
 # Day-One Reality Check: eval report
 
-Generated 2026-12-17T13:17:05.187Z. Every metric below sits next to its target from the product spec ("How success is measured"). **PASS** and **MISS** are scored against a target the spec states. **NO TARGET IN SPEC** means the spec states none, so no pass or miss is invented. **NOT MEASURED** means the data is not in the repo yet; it is never counted as a pass.
+Generated 2026-12-17T13:26:07.378Z. Every metric below sits next to its target from the product spec ("How success is measured"). **PASS** and **MISS** are scored against a target the spec states. **NO TARGET IN SPEC** means the spec states none, so no pass or miss is invented. **NOT MEASURED** means the data is not in the repo yet; it is never counted as a pass.
 
 ## Summary: what passed, what missed, what to fix next
 
@@ -10,17 +10,17 @@ Written by the builder from the results below; the owner can edit this file (`ev
 
 **What missed.**
 - **Tax accuracy:** only half of the 10 parcels land within ±10% of the real bill (target: most), and the app leans high by about 25% on average. One parcel (5625 Hillgate Crossing: real bill $2,813, predicted about $7,300) drives much of the error and has not been re-checked against its bill.
-- **Source links:** 83 of 113 numbers have a source link that works (73.5%; target: 100%). That counts four Georgia law pages on Justia that refuse automated requests but that I opened in a normal browser on 2026-12-17; counting only pages that load on their own, it is 7 of 113 (6.2%). The other 30 numbers (my own default assumptions and the price a user types) have no web page at all. The HUD link that needed a key is fixed: memos now link HUD's public rent page.
+- **Source links:** 112 of 112 counted numbers have a source link that works (100%; target: 100%), but that counts four Georgia law pages on Justia that refuse automated requests and that I opened in a normal browser on 2026-12-17. Counting only pages that load on their own, it is 36 of 112 (32.1%). The price a user types (3 numbers) is left out because it can never have an outside page; counting it, 97.4%. The link check proves a page answers, not that it says what the memo claims.
 
-**What I changed after the first link check.** The first check found only 6 of 116 numbers with a working source link. On 2026-12-17, after seeing that gap, I had the HUD link fixed to point at HUD's public page and confirmed four Georgia law pages by hand in my own browser; the checker now lists those pages and reports them separately from pages that load on their own. Nothing was changed to make a score look better: no rule, rate, default or check was touched.
+**What I changed after the first link check.** The first check found only 6 of 116 numbers with a working source link. On 2026-12-17, after seeing that gap, I had the HUD link fixed to point at HUD's public page and confirmed four Georgia law pages by hand in my own browser, and linked each owner-set default to its written record in the public repo; the checker now lists those pages and reports them separately from pages that load on their own. Nothing was changed to make a score look better: no rule, rate, default or check was touched.
 
-**Since the last report.** All three sample memos passed review this time (before, two ended with the review warning over the word "tenant"). Each still needed 2 attempts, and one run is not proof, so I would watch it.
+**Since the last report.** Two of the three sample memos (Atlanta and South Fulton) ended with the review warning again after 3 attempts, this time over guarantee-or-advice wording and the protected-class check; Johns Creek passed. An earlier run had passed all three, so the writer's wording is not settled and one run proves little.
 
 **Not measured yet.** The backtest has 10 parcels, not 30; rent calibration and the investor review have no data in the repo. None of these counts as a pass.
 
 **What I would fix next, in order.**
-1. **Close the rest of the source-link gap.** Done: HUD now links its public page. Left: the 30 numbers with no web page (link each owner default to its written decision in the public repo, and decide whether the price a user types should count), and the law pages that only a person has confirmed (cite an official copy of the Georgia code that does not block automated checks, or keep re-confirming by hand).
-2. **Watch the writer's use of the word "tenant".** All three samples passed this time, but each needed 2 attempts. If the warning comes back, fix it in the writer's instructions (say "the lease" or "renters' rent"), not by loosening the check.
+1. **Make the law-page links verifiable without a person.** Done: HUD links its public page, owner defaults link to their record in the repo, and the typed price is left out. Left: the four Justia pages only a person has confirmed. Cite an official copy of the Georgia code that does not block automated checks, or keep re-confirming by hand.
+2. **Stop the writer's wording from tripping the review.** Two of three samples ended with the review warning again (guarantee-or-advice wording, protected-class check). Fix it in the writer's instructions, not by loosening the checks.
 3. **Add the other 20 bills and re-check Hillgate Crossing.** Until the backtest reaches 30 parcels the tax numbers are a first look. Then work the rate doubts (Atlanta Public Schools boundaries, Fairburn, special districts), starting with the largest misses, and decide whether the product should keep underwriting the high end when it leans this far high.
 4. **Collect the rent and investor data.** Five real rents and three investors' scores would turn two "not measured" rows into real results.
 5. **Connect the Upstash database and time a run on Vercel.** The daily cap is only reliable with it, and the speed numbers so far come from a development machine, not production.
@@ -38,10 +38,10 @@ Written by the builder from the results below; the owner can edit this file (`ev
 | Tax: assessor gap (county value ÷ 40% of price, median) | 0.87 (100% of parcels below 1.00) | None in spec | NO TARGET IN SPEC |
 | Rent: real rents inside the app's range | evals/investor-rents.csv does not exist yet | About 80% | NOT MEASURED |
 | Critic: planted errors caught | 5 of 5 (false alarms on the clean memo: 0) | 5 of 5 | PASS |
-| Trust: numbers whose source links work (3 memos) | 6.2% (7 of 113) | 100% | MISS |
-| Speed: median run (12 logged runs) | 25.4 s | Under 2 minutes | PASS |
+| Trust: numbers whose source links work (3 memos) | 32.1% (36 of 112) | 100% | MISS |
+| Speed: median run (15 logged runs) | 25.2 s | Under 2 minutes | PASS |
 | Speed: slowest run | 42.6 s | Under 2 minutes | PASS |
-| Cost: average per memo | $0.2375 | Cost per memo logged (no dollar target) | PASS |
+| Cost: average per memo | $0.2350 | Cost per memo logged (no dollar target) | PASS |
 | Investor review | evals/investor-review.md does not exist yet | None in spec | NOT MEASURED |
 
 How the targets are read: "most parcels" is more than half; "about 80%" is 70% to 90%; "under 2 minutes" is under 120 seconds. These readings are the report's, stated here so they can be argued with.
@@ -103,37 +103,41 @@ The critic is run against 5 memos that each hide one planted error, and one clea
 
 ## Trust
 
-Every number a memo page shows (the headline price and maximum offer, each figure in the writer's sentences, each cell of the cases table, each assumption) is traced to the web pages its sources point to. A number counts as having a **working source link** when it has at least one web page and every web page it points to loads. Checked 2026-12-17T13:10:27.227Z, from: the owner's MacBook (macOS), ordinary home internet, no proxy. A page "loads" if it answers with a success status when asked the way a reader's browser asks, with no keys or logins.
+Every number a memo page shows (the headline price and maximum offer, each figure in the writer's sentences, each cell of the cases table, each assumption) is traced to the web pages its sources point to. A number counts as having a **working source link** when it has at least one web page and every web page it points to loads. Checked 2026-12-17T13:25:35.653Z, from: the owner's MacBook (macOS), ordinary home internet, no proxy. A page "loads" if it answers with a success status when asked the way a reader's browser asks, with no keys or logins.
 
 | Memo | Review | Numbers | With a working link | With no web page at all |
 | --- | --- | --- | --- | --- |
-| 836 PONCE DE LEON TER NE | passed | 37 | 27 | 10 |
-| 405 CADELEIGH CT | passed | 37 | 27 | 10 |
-| 900 MAGNOLIA BLOSSOM CT | passed | 39 | 29 | 10 |
+| 836 PONCE DE LEON TER NE | needed care | 39 | 39 | 0 |
+| 405 CADELEIGH CT | passed | 37 | 37 | 0 |
+| 900 MAGNOLIA BLOSSOM CT | needed care | 36 | 36 | 0 |
 
-- Numbers checked: 113. With at least one web page: 83. With a working link: **83** (73.5%). Of those, 76 depend on a page that refuses automated requests but that a person opened in a browser; counting only pages that load on their own, the figure is 7 (6.2%). Pages confirmed by hand: https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/ (2026-12-17); https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/ (2026-12-17); https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/ (2026-12-17).
-- 19 different web pages were requested.
+- Numbers checked: 112 (left out: 3 price(s) typed by the user, which have no outside page; counting them too, 97.4% have a working link). With at least one web page: 112. With a working link: **112** (100.0%). Of those, 76 depend on a page that refuses automated requests but that a person opened in a browser; counting only pages that load on their own, the figure is 36 (32.1%). Pages confirmed by hand: https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/ (2026-12-17); https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/ (2026-12-17); https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/ (2026-12-17).
+- 20 different web pages were requested.
+- Sample memos that ended with the review warning (the memo is shown with a visible warning, as designed): 836 PONCE DE LEON TER NE (after 3 attempts: guarantee-or-advice in flags[0], protected-class in flags[6]); 900 MAGNOLIA BLOSSOM CT (after 3 attempts: guarantee-or-advice in flags[0], protected-class in flags[1]).
 
-- 30 number(s) point only at sources that have no web page (owner-set defaults, the user's own input, or the calculation itself). Their in-page "Sources" entry still shows where the value came from, but there is no outside page to open. Examples: `assumptions.costs.capexPct`, `assumptions.costs.closingCostPct`, `assumptions.costs.managementPct`, `assumptions.costs.repairsPct`, `assumptions.loan.annualRate`, `assumptions.loan.downPaymentPct`, `assumptions.loan.years`, `assumptions.targets.cashOnCash`, ….
+- 0 number(s) point only at sources that have no web page (owner-set defaults, the user's own input, or the calculation itself). Their in-page "Sources" entry still shows where the value came from, but there is no outside page to open. 
 - Every web page requested loaded.
 
 ## Speed and cost
 
 From the cost line the app logs for every memo (model calls, tokens, dollars, seconds). Dollars are tokens × the price in `src/lib/memo/usage.ts`. Times are the model steps plus checking; the county, tax and rent lookups add about 2 more seconds.
 
-- Median run: **25.4 s**. Slowest: **42.6 s** (Atlanta example, 836 Ponce De Leon Ter NE). Target: under 2 minutes (120 s).
-- Average cost per memo: **$0.2375** over 12 logged runs.
+- Median run: **25.2 s**. Slowest: **42.6 s** (Atlanta example, 836 Ponce De Leon Ter NE). Target: under 2 minutes (120 s).
+- Average cost per memo: **$0.2350** over 15 logged runs.
 
 | Run | Time | Model calls | Cost | Where it was logged |
 | --- | --- | --- | --- | --- |
 | Sample: 405 CADELEIGH CT | 21.8 s | 3 | $0.2108 | npm run eval:samples, 2026-12-17 |
+| Sample: 405 CADELEIGH CT | 22.6 s | 3 | $0.2199 | npm run eval:samples, 2026-12-17 |
 | Sample: 405 CADELEIGH CT | 23.0 s | 3 | $0.2131 | npm run eval:samples, 2026-12-16 |
 | Johns Creek example, 405 Cadeleigh Ct | 23.6 s | 3 | $0.2107 | cost line in live-johns-creek.md at commit bd9cf6a (2026-12-16) |
 | Sample: 900 MAGNOLIA BLOSSOM CT | 23.9 s | 3 | $0.2170 | npm run eval:samples, 2026-12-17 |
 | Johns Creek example, 405 Cadeleigh Ct | 24.8 s | 3 | $0.2102 | cost line in live-johns-creek.md at commit de01851 (2026-12-16) |
+| Sample: 836 PONCE DE LEON TER NE | 25.1 s | 3 | $0.2315 | npm run eval:samples, 2026-12-17 |
 | Sample: 900 MAGNOLIA BLOSSOM CT | 25.2 s | 3 | $0.2239 | npm run eval:samples, 2026-12-16 |
 | Sample: 836 PONCE DE LEON TER NE | 25.6 s | 3 | $0.2232 | npm run eval:samples, 2026-12-16 |
 | Atlanta example, 836 Ponce De Leon Ter NE | 26.4 s | 3 | $0.2117 | cost line in live-atlanta.md at commit bd9cf6a (2026-12-16) |
+| Sample: 900 MAGNOLIA BLOSSOM CT | 27.8 s | 3 | $0.2227 | npm run eval:samples, 2026-12-17 |
 | Sample: 836 PONCE DE LEON TER NE | 30.7 s | 3 | $0.2145 | npm run eval:samples, 2026-12-17 |
 | Johns Creek example, 405 Cadeleigh Ct | 31.6 s | 4 | $0.2749 | cost line in live-johns-creek.md at commit 8302b6a (2026-12-15) |
 | Atlanta example, 836 Ponce De Leon Ter NE | 36.2 s | 4 | $0.2851 | cost line in live-atlanta.md at commit 8302b6a (2026-12-15) |
