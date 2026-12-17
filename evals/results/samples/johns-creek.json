@@ -2,12 +2,12 @@
   "name": "johns-creek",
   "note": "405 Cadeleigh Ct, Johns Creek",
   "address": "405 CADELEIGH CT",
-  "ranAt": "2026-12-16T13:00:13.452Z",
+  "ranAt": "2026-12-17T13:09:33.140Z",
   "passed": true,
   "attempts": 2,
   "failures": [],
   "memo": {
-    "generatedAt": "2026-12-16T12:59:50.444Z",
+    "generatedAt": "2026-12-17T13:09:11.371Z",
     "disclaimer": "Estimates from public data and stated assumptions, not legal, tax or investment advice. The numbers come from code, not from a language model.",
     "parcel": {
       "parcelId": "11 077003171647",
@@ -2257,19 +2257,19 @@
       "user": {
         "label": "Entered by the user",
         "url": null,
-        "retrievedAt": "2026-12-16T12:59:50.444Z",
+        "retrievedAt": "2026-12-17T13:09:11.371Z",
         "kind": "user input"
       },
       "county-parcel": {
         "label": "Fulton County Tax Parcels",
         "url": "https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27",
-        "retrievedAt": "2026-12-16T12:59:48.746Z",
+        "retrievedAt": "2026-12-17T13:09:09.500Z",
         "kind": "public record"
       },
       "county-values": {
         "label": "Fulton County value history",
         "url": "https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json",
-        "retrievedAt": "2026-12-16T12:59:48.746Z",
+        "retrievedAt": "2026-12-17T13:09:09.500Z",
         "kind": "public record"
       },
       "millage-0": {
@@ -2317,20 +2317,20 @@
       "tax-worker": {
         "label": "Day-One Reality Check tax worker",
         "url": null,
-        "retrievedAt": "2026-12-16T12:59:50.444Z",
+        "retrievedAt": "2026-12-17T13:09:11.371Z",
         "kind": "calculation",
         "note": "High = larger of tax at your price and tax on the seller's current value."
       },
       "rent-0": {
         "label": "Census ACS median gross rent (table B25031) (ACS 5-year 2020-2024)",
         "url": "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005",
-        "retrievedAt": "2026-12-16T12:59:49.234Z",
+        "retrievedAt": "2026-12-17T13:09:10.134Z",
         "kind": "public data"
       },
       "rent-1": {
         "label": "HUD Small Area Fair Market Rent (FY2027)",
-        "url": "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
-        "retrievedAt": "2026-12-16T12:59:49.234Z",
+        "url": "https://www.huduser.gov/portal/datasets/fmr/smallarea/index.html",
+        "retrievedAt": "2026-12-17T13:09:10.134Z",
         "kind": "public data"
       },
       "default-downPaymentPct": {
@@ -2420,7 +2420,7 @@
       "calc": {
         "label": "Calculated by Day-One Reality Check",
         "url": null,
-        "retrievedAt": "2026-12-16T12:59:50.444Z",
+        "retrievedAt": "2026-12-17T13:09:11.371Z",
         "kind": "calculation",
         "note": "Plain TypeScript, unit tested; see src/lib/underwriting/math.ts."
       }
@@ -2432,67 +2432,65 @@
       "text": "Pass: the highest price that meets both targets, {{maxOffer.price}}, is well below the {{price}} asking price."
     },
     "keyPoints": [
-      "The base case at the asking price of {{price}} produces a DSCR of {{cases.base.results.dscr}} against a target of {{assumptions.targets.dscr}}, and a cash-on-cash return of {{cases.base.results.cashOnCash}} against a target of {{assumptions.targets.cashOnCash}}.",
-      "Base-case annual cash flow is {{cases.base.results.annualCashFlow}}, because yearly debt service of {{cases.base.results.yearlyDebtService}} exceeds NOI of {{cases.base.results.noi}}.",
-      "The maximum offer is based on the conservative case and is limited by the cash-on-cash target.",
-      "Estimated property tax of {{tax.high}} a year is used in every case, together with insurance of {{cases.base.results.insurance}} in the base case.",
-      "Rent is an area estimate, with a mid figure of {{rent.mid}} a month."
+      "The base case at the asking price of {{price}} shows a debt service coverage ratio of {{cases.base.results.dscr}} against a target of {{assumptions.targets.dscr}}.",
+      "The base case annual cash flow is {{cases.base.results.annualCashFlow}}, and cash-on-cash is {{cases.base.results.cashOnCash}} against a target of {{assumptions.targets.cashOnCash}}.",
+      "The maximum offer is based on the conservative case and is limited by cash-on-cash.",
+      "Yearly debt service of {{cases.base.results.yearlyDebtService}} in the base case is well above net operating income of {{cases.base.results.noi}}."
     ],
     "cases": {
-      "base": "At {{cases.base.results.monthlyRent}} a month in rent and a rate of {{cases.base.results.annualRate}}, NOI is {{cases.base.results.noi}}, DSCR is {{cases.base.results.dscr}} and cash-on-cash is {{cases.base.results.cashOnCash}}.",
-      "conservative": "With rent of {{cases.conservative.results.monthlyRent}} a month and a rate of {{cases.conservative.results.annualRate}}, DSCR is {{cases.conservative.results.dscr}} and annual cash flow is {{cases.conservative.results.annualCashFlow}}. The conservative case supports an offer up to {{maxOffer.price}}.",
-      "downside": "With rent of {{cases.downside.results.monthlyRent}} a month, a rate of {{cases.downside.results.annualRate}}, higher vacancy and higher insurance, DSCR falls to {{cases.downside.results.dscr}} and annual cash flow is {{cases.downside.results.annualCashFlow}}."
+      "base": "At mid rent of {{cases.base.results.monthlyRent}} a month and a rate of {{cases.base.results.annualRate}}, net operating income is {{cases.base.results.noi}} against yearly debt service of {{cases.base.results.yearlyDebtService}}, giving a ratio of {{cases.base.results.dscr}}.",
+      "conservative": "With low rent of {{cases.conservative.results.monthlyRent}} a month and a rate of {{cases.conservative.results.annualRate}}, the ratio is {{cases.conservative.results.dscr}} and cash-on-cash is {{cases.conservative.results.cashOnCash}}. This case supports an offer up to {{maxOffer.price}}.",
+      "downside": "With rent of {{cases.downside.results.monthlyRent}} a month, a rate of {{cases.downside.results.annualRate}} and higher insurance of {{cases.downside.results.insurance}}, the ratio is {{cases.downside.results.dscr}} and annual cash flow is {{cases.downside.results.annualCashFlow}}."
     },
     "flags": [
-      "The lower tax estimate is {{tax.low}} and the higher estimate is {{tax.high}}; the cases use the higher figure. It is not a ceiling, because the county could value the home above the price paid.",
-      "Insurance is an estimate, not a quote.",
-      "Rent comes from area statistics (HUD and Census), not from this property's actual lease. Census gross rent includes utilities, so it runs higher than rent where utilities are paid separately.",
-      "The ZIP code was looked up from the address with the Census Geocoder, not typed by the user.",
-      "The tax rates are for the tax year shown in the sources list, and later years' rates may differ.",
+      "The tax figures are a lower estimate of {{tax.low}} and a higher estimate of {{tax.high}}; the cases use the higher figure, which is not a ceiling, because Georgia no longer caps a home's value at its last sale price.",
+      "Rates are for the tax year shown in the sources list, and later years' rates may differ.",
       "No homestead exemption is assumed, because a rental does not qualify.",
-      "The year's tax bill goes to whoever owned the home on January first, usually the seller, and the sale contract decides any split. The tax estimate is for the first full year after the county records the sale.",
-      "Repairs, capex, management, closing costs and the two targets are owner-approved starting assumptions, not measured facts."
+      "The year's bill goes to whoever owned the home on January first, usually the seller, and the sale contract decides any split; the estimate is for the first full year after the county records the sale.",
+      "Rent comes from area statistics (HUD and Census), not from this property's actual lease, and Census gross rent includes utilities, so it runs higher than rent with utilities paid separately.",
+      "The ZIP code was looked up from the address with the Census Geocoder, not typed in.",
+      "Insurance of {{assumptions.costs.annualInsurance}} is an estimate, not a quote."
     ],
     "assumptions": [
-      "Loan: down payment of {{assumptions.loan.downPaymentPct}} of the price, an interest rate of {{assumptions.loan.annualRate}} and a term of {{assumptions.loan.years}}, all chosen by the owner.",
-      "Vacancy is {{assumptions.costs.vacancyPct}} of gross rent, a rounded value approved by the owner.",
-      "Repairs are {{assumptions.costs.repairsPct}}, capex is {{assumptions.costs.capexPct}} and management is {{assumptions.costs.managementPct}}, each of collected rent (gross rent minus vacancy), and all owner-approved.",
-      "Closing costs are {{assumptions.costs.closingCostPct}} of the price, owner-approved.",
-      "Insurance is {{assumptions.costs.annualInsurance}} a year, an estimate approved by the owner as the default and to be replaced with a quote.",
-      "Targets are a DSCR of {{assumptions.targets.dscr}} and cash-on-cash of {{assumptions.targets.cashOnCash}}, both owner-approved."
+      "Loan: down payment of {{assumptions.loan.downPaymentPct}}, rate of {{assumptions.loan.annualRate}}, term of {{assumptions.loan.years}}; all owner-approved.",
+      "Vacancy of {{assumptions.costs.vacancyPct}} is a share of gross rent.",
+      "Repairs of {{assumptions.costs.repairsPct}}, capital expenses of {{assumptions.costs.capexPct}} and management of {{assumptions.costs.managementPct}} are shares of collected rent (gross rent minus vacancy); all are owner-approved starting assumptions, not measured facts.",
+      "Closing costs of {{assumptions.costs.closingCostPct}} are a share of the price and are an owner-approved starting assumption.",
+      "Insurance of {{assumptions.costs.annualInsurance}} a year is an estimate.",
+      "Targets are a ratio of {{assumptions.targets.dscr}} and cash-on-cash of {{assumptions.targets.cashOnCash}}; both are owner-approved starting assumptions."
     ]
   },
-  "markdown": "# Deal memo: 405 CADELEIGH CT\n\n**Verdict:** Pass: the highest price that meets both targets, $158,000, is well below the $535,000 asking price.\n\n## Key points\n- The base case at the asking price of $535,000 produces a DSCR of 0.40x against a target of 1.20x, and a cash-on-cash return of -17.39% against a target of 8%.\n- Base-case annual cash flow is -$21,402, because yearly debt service of $35,912 exceeds NOI of $14,510.\n- The maximum offer is based on the conservative case and is limited by the cash-on-cash target.\n- Estimated property tax of $6,390 a year is used in every case, together with insurance of $1,532 in the base case.\n- Rent is an area estimate, with a mid figure of $2,572 a month.\n\n## Cases\n- **Base:** At $2,572 a month in rent and a rate of 7.5%, NOI is $14,510, DSCR is 0.40x and cash-on-cash is -17.39%.\n- **Conservative:** With rent of $2,449 a month and a rate of 8%, DSCR is 0.36x and annual cash flow is -$24,249. The conservative case supports an offer up to $158,000.\n- **Downside:** With rent of $2,204 a month, a rate of 8.5%, higher vacancy and higher insurance, DSCR falls to 0.23x and annual cash flow is -$30,245.\n\n## Flags\n- The lower tax estimate is $5,713 and the higher estimate is $6,390; the cases use the higher figure. It is not a ceiling, because the county could value the home above the price paid.\n- Insurance is an estimate, not a quote.\n- Rent comes from area statistics (HUD and Census), not from this property's actual lease. Census gross rent includes utilities, so it runs higher than rent where utilities are paid separately.\n- The ZIP code was looked up from the address with the Census Geocoder, not typed by the user.\n- The tax rates are for the tax year shown in the sources list, and later years' rates may differ.\n- No homestead exemption is assumed, because a rental does not qualify.\n- The year's tax bill goes to whoever owned the home on January first, usually the seller, and the sale contract decides any split. The tax estimate is for the first full year after the county records the sale.\n- Repairs, capex, management, closing costs and the two targets are owner-approved starting assumptions, not measured facts.\n\n## Assumptions\n- Loan: down payment of 20% of the price, an interest rate of 7.5% and a term of 30 years, all chosen by the owner.\n- Vacancy is 8% of gross rent, a rounded value approved by the owner.\n- Repairs are 8%, capex is 5% and management is 8%, each of collected rent (gross rent minus vacancy), and all owner-approved.\n- Closing costs are 3% of the price, owner-approved.\n- Insurance is $1,532 a year, an estimate approved by the owner as the default and to be replaced with a quote.\n- Targets are a DSCR of 1.20x and cash-on-cash of 8%, both owner-approved.\n\n## Sources\n- Calculated by Day-One Reality Check: no web page (calculation), retrieved 2026-12-16T12:59:50.444Z\n- Entered by the user: no web page (user input), retrieved 2026-12-16T12:59:50.444Z\n- Fulton County Tax Parcels: https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27, retrieved 2026-12-16T12:59:48.746Z\n- Fulton County value history: https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json, retrieved 2026-12-16T12:59:48.746Z\n- Fulton County rate 2025: Fulton County: 2025 general fund rate held at 8.87 mills: https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025, retrieved 2026-12-11\n- Fulton County Schools rate 2025: Fulton County Board of Commissioners: 2025 school rate resolution (17.080): https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=, retrieved 2026-12-11\n- City of Johns Creek rate 2025: Georgia Dept. of Revenue: 2025 County Ad Valorem Tax Digest Millage Rates: https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download, retrieved 2026-12-11\n- GA-ASSESS-40: O.C.G.A. § 48-5-7(a): https://dor.georgia.gov/property-tax-valuation, retrieved 2026-12-12\n- GA-FMV-DEFINITION: O.C.G.A. § 48-5-2(3) (2025 text): https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/, retrieved 2026-12-12\n- GA-HOMESTEAD: O.C.G.A. § 48-5-40(3), (3)(K); O.C.G.A. § 48-5-44.2(a)(4), (b)(1) (HB 581, 2024): https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/, retrieved 2026-12-12\n- GA-JAN1: O.C.G.A. §§ 48-5-9 and 48-5-10: https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/, retrieved 2026-12-12\n- Day-One Reality Check tax worker: no web page (calculation), retrieved 2026-12-16T12:59:50.444Z\n- Census ACS median gross rent (table B25031) (ACS 5-year 2020-2024): https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005, retrieved 2026-12-16T12:59:49.234Z\n- HUD Small Area Fair Market Rent (FY2027): https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060, retrieved 2026-12-16T12:59:49.234Z\n- Down payment default: no web page (default), retrieved 2026-12-14\n- Interest rate default: no web page (default), retrieved 2026-12-14\n- Loan term default: no web page (default), retrieved 2026-12-14\n- Vacancy default: https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv, retrieved 2026-12-14\n- Repairs default: no web page (default), retrieved 2026-12-14\n- Capex default: no web page (default), retrieved 2026-12-14\n- Management default: no web page (default), retrieved 2026-12-14\n- Closing cost default: no web page (default), retrieved 2026-12-14\n- Insurance estimate: https://www.steadily.com/states/georgia, retrieved 2026-12-14\n- Case definitions: no web page (default), retrieved 2026-12-14\n- DSCR target: no web page (default), retrieved 2026-12-14\n- Cash-on-cash target: no web page (default), retrieved 2026-12-14\n\nThis memo is not legal, tax or financial advice.",
+  "markdown": "# Deal memo: 405 CADELEIGH CT\n\n**Verdict:** Pass: the highest price that meets both targets, $158,000, is well below the $535,000 asking price.\n\n## Key points\n- The base case at the asking price of $535,000 shows a debt service coverage ratio of 0.40x against a target of 1.20x.\n- The base case annual cash flow is -$21,402, and cash-on-cash is -17.39% against a target of 8%.\n- The maximum offer is based on the conservative case and is limited by cash-on-cash.\n- Yearly debt service of $35,912 in the base case is well above net operating income of $14,510.\n\n## Cases\n- **Base:** At mid rent of $2,572 a month and a rate of 7.5%, net operating income is $14,510 against yearly debt service of $35,912, giving a ratio of 0.40x.\n- **Conservative:** With low rent of $2,449 a month and a rate of 8%, the ratio is 0.36x and cash-on-cash is -19.71%. This case supports an offer up to $158,000.\n- **Downside:** With rent of $2,204 a month, a rate of 8.5% and higher insurance of $1,915, the ratio is 0.23x and annual cash flow is -$30,245.\n\n## Flags\n- The tax figures are a lower estimate of $5,713 and a higher estimate of $6,390; the cases use the higher figure, which is not a ceiling, because Georgia no longer caps a home's value at its last sale price.\n- Rates are for the tax year shown in the sources list, and later years' rates may differ.\n- No homestead exemption is assumed, because a rental does not qualify.\n- The year's bill goes to whoever owned the home on January first, usually the seller, and the sale contract decides any split; the estimate is for the first full year after the county records the sale.\n- Rent comes from area statistics (HUD and Census), not from this property's actual lease, and Census gross rent includes utilities, so it runs higher than rent with utilities paid separately.\n- The ZIP code was looked up from the address with the Census Geocoder, not typed in.\n- Insurance of $1,532 is an estimate, not a quote.\n\n## Assumptions\n- Loan: down payment of 20%, rate of 7.5%, term of 30 years; all owner-approved.\n- Vacancy of 8% is a share of gross rent.\n- Repairs of 8%, capital expenses of 5% and management of 8% are shares of collected rent (gross rent minus vacancy); all are owner-approved starting assumptions, not measured facts.\n- Closing costs of 3% are a share of the price and are an owner-approved starting assumption.\n- Insurance of $1,532 a year is an estimate.\n- Targets are a ratio of 1.20x and cash-on-cash of 8%; both are owner-approved starting assumptions.\n\n## Sources\n- Calculated by Day-One Reality Check: no web page (calculation), retrieved 2026-12-17T13:09:11.371Z\n- Entered by the user: no web page (user input), retrieved 2026-12-17T13:09:11.371Z\n- Fulton County Tax Parcels: https://gismaps.fultoncountyga.gov/arcgispub/rest/services/OpenData/Tax_Parcels/MapServer/0/query?outFields=*&returnGeometry=false&resultRecordCount=25&orderByFields=Address&f=json&where=ParcelID+LIKE+%2711%25077003171647%27, retrieved 2026-12-17T13:09:09.500Z\n- Fulton County value history: https://gismaps.fultoncountyga.gov/arcgispub2/rest/services/PropertyMapViewer/GlobalSearch/MapServer/2/query?where=ParcelID+IN+%28%2711+077003171647%27%29+AND+TaxYear+%3E%3D+2024&outFields=ParcelID%2CTaxYear%2CApprValue%2CAssessed&returnGeometry=false&orderByFields=ParcelID%2CTaxYear&resultRecordCount=2000&f=json, retrieved 2026-12-17T13:09:09.500Z\n- Fulton County rate 2025: Fulton County: 2025 general fund rate held at 8.87 mills: https://www.fultoncountyga.gov/News/2025/08/06/Fulton-Holds-Millage-Rate-at-8-87-mills-for-2025, retrieved 2026-12-11\n- Fulton County Schools rate 2025: Fulton County Board of Commissioners: 2025 school rate resolution (17.080): https://fulton.legistar.com/LegislationDetail.aspx?GUID=BB1C2D74-6928-4E81-A352-73B68FA69223&ID=7515805&Options=&Search=, retrieved 2026-12-11\n- City of Johns Creek rate 2025: Georgia Dept. of Revenue: 2025 County Ad Valorem Tax Digest Millage Rates: https://dor.georgia.gov/document/document/2025-georgia-county-ad-valorem-tax-digest-millage-ratespdf/download, retrieved 2026-12-11\n- GA-ASSESS-40: O.C.G.A. § 48-5-7(a): https://dor.georgia.gov/property-tax-valuation, retrieved 2026-12-12\n- GA-FMV-DEFINITION: O.C.G.A. § 48-5-2(3) (2025 text): https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/, retrieved 2026-12-12\n- GA-HOMESTEAD: O.C.G.A. § 48-5-40(3), (3)(K); O.C.G.A. § 48-5-44.2(a)(4), (b)(1) (HB 581, 2024): https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/, retrieved 2026-12-12\n- GA-JAN1: O.C.G.A. §§ 48-5-9 and 48-5-10: https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/, retrieved 2026-12-12\n- Day-One Reality Check tax worker: no web page (calculation), retrieved 2026-12-17T13:09:11.371Z\n- Census ACS median gross rent (table B25031) (ACS 5-year 2020-2024): https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005, retrieved 2026-12-17T13:09:10.134Z\n- HUD Small Area Fair Market Rent (FY2027): https://www.huduser.gov/portal/datasets/fmr/smallarea/index.html, retrieved 2026-12-17T13:09:10.134Z\n- Down payment default: no web page (default), retrieved 2026-12-14\n- Interest rate default: no web page (default), retrieved 2026-12-14\n- Loan term default: no web page (default), retrieved 2026-12-14\n- Vacancy default: https://www.census.gov/housing/hvs/files/annual25/rvr_state_25.csv, retrieved 2026-12-14\n- Repairs default: no web page (default), retrieved 2026-12-14\n- Capex default: no web page (default), retrieved 2026-12-14\n- Management default: no web page (default), retrieved 2026-12-14\n- Closing cost default: no web page (default), retrieved 2026-12-14\n- Insurance estimate: https://www.steadily.com/states/georgia, retrieved 2026-12-14\n- Case definitions: no web page (default), retrieved 2026-12-14\n- DSCR target: no web page (default), retrieved 2026-12-14\n- Cash-on-cash target: no web page (default), retrieved 2026-12-14\n\nThis memo is not legal, tax or financial advice.",
   "usage": {
     "calls": [
       {
         "step": "write",
         "attempt": 1,
-        "inputTokens": 28312,
-        "outputTokens": 1430,
-        "usd": 0.070924,
-        "ms": 9331
+        "inputTokens": 28310,
+        "outputTokens": 1414,
+        "usd": 0.07076,
+        "ms": 8283
       },
       {
         "step": "write",
         "attempt": 2,
-        "inputTokens": 30000,
-        "outputTokens": 1424,
-        "usd": 0.07424,
-        "ms": 7398
+        "inputTokens": 30019,
+        "outputTokens": 1339,
+        "usd": 0.073428,
+        "ms": 7115
       },
       {
         "step": "review",
         "attempt": 2,
-        "inputTokens": 28515,
-        "outputTokens": 1095,
-        "usd": 0.06798,
-        "ms": 6264
+        "inputTokens": 28358,
+        "outputTokens": 992,
+        "usd": 0.066636,
+        "ms": 6359
       }
     ],
-    "inputTokens": 86827,
-    "outputTokens": 3949,
-    "usd": 0.213144,
-    "totalMs": 23005
+    "inputTokens": 86687,
+    "outputTokens": 3745,
+    "usd": 0.21082399999999998,
+    "totalMs": 21766
   }
 }
