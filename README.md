@@ -40,7 +40,7 @@ The full scorecard, with every metric next to its target and the misses left in,
 | --- | --- | --- | --- |
 | Tax: predicted within ±10% of the real 2025 bill | 50% of 10 parcels | most parcels | miss |
 | Critic: planted errors caught | 5 of 5 | 5 of 5 | pass |
-| Trust: numbers whose source links work | 6 of 116 | 100% | miss |
+| Trust: numbers whose source links work | 83 of 113 (73.5%; 7 of 113 without pages I confirmed by hand) | 100% | miss |
 | Speed: median / slowest run | 26 s / 43 s | under 2 minutes | pass |
 | Cost per memo | about $0.25 | logged | pass |
 | Rent range holds the real rent | not measured yet | about 80% | not measured |
@@ -106,7 +106,7 @@ npm run eval:report      # rebuilds evals/REPORT.md
 
 **It is a workflow with a critic loop, not a free-roaming agent.** The steps are predictable (find the parcel, tax, rent, costs, write, check), so code runs them in order and the model does only what it's good at: writing and checking sentences. The critic runs cheap code checks first, then a model review of each sentence, with a hard cap of two retries so a picky critic and a stubborn writer can't loop and burn money. If a memo still fails, it is shown with a visible warning rather than hidden.
 
-**"Every number has a source" needed a link check, not just a label.** I had assumed that attaching a source to each number was enough. When I checked the links in three sample memos, only 6 of 116 numbers had a source link that worked: one HUD link points at an API that needs a key, and some figures (my own default assumptions) have no web page at all. That is a miss against my own target, and it is the first thing I would fix.
+**"Every number has a source" needed a link check, not just a label.** I had assumed that attaching a source to each number was enough. When I first checked the links in three sample memos, only 6 of 116 numbers had a source link that worked: one HUD link pointed at an API that needs a key, and some figures (my own default assumptions) have no web page at all. I fixed the HUD link and confirmed four law pages by hand, which brought it to 83 of 113 (73.5%). That is still a miss against my own target; the 30 numbers with no web page are next.
 
 **I started with Fulton County, single-family rentals and the small investor.** Georgia reassesses at fair market value every year and gives investors no homestead discount, so when an investor buys from an owner-occupant the seller's low tax bill disappears. That is a trap a small investor can easily walk into, and a tax range is the first thing they need. Fulton also publishes good public data (parcels, values and rates), so every number can be traced to a source. Other counties, multifamily and anything about tenants are out of scope on purpose.
 
