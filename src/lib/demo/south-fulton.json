@@ -2328,7 +2328,7 @@
     },
     "rent-1": {
      "label": "HUD Small Area Fair Market Rent (FY2027)",
-     "url": "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060",
+     "url": "https://www.huduser.gov/portal/datasets/fmr/smallarea/index.html",
      "retrievedAt": "2026-12-16T13:00:13.908Z",
      "kind": "public data"
     },

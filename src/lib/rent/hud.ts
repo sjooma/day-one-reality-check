@@ -1,7 +1,10 @@
 import { HudResponseSchema } from "./schema";
 import type { Cache } from "./cache";
 
+/** The data address the app fetches. It needs a key, so a reader who opens it gets an "Unauthenticated" error. */
 export const HUD_URL = "https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060";
+/** The page a reader can open to see where the figure comes from (HUD's public Small Area Fair Market Rent page, no key). This is the source link shown in memos. */
+export const HUD_PUBLIC_URL = "https://www.huduser.gov/portal/datasets/fmr/smallarea/index.html";
 
 /** HUD's column names by bedroom count. HUD publishes no column above 4 bedrooms. */
 const COLUMNS = ["Efficiency", "One-Bedroom", "Two-Bedroom", "Three-Bedroom", "Four-Bedroom"] as const;
@@ -41,7 +44,7 @@ export async function fetchHudRent(
   return {
     rent: value,
     fiscalYear: String(parsed.data.data.year),
-    url: HUD_URL,
+    url: HUD_PUBLIC_URL,
     retrievedAt: now.toISOString(),
     usedBedrooms,
   };

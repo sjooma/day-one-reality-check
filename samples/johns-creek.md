@@ -46,7 +46,7 @@
 - GA-JAN1: O.C.G.A. §§ 48-5-9 and 48-5-10: https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/, retrieved 2026-12-12
 - Day-One Reality Check tax worker: no web page (calculation), retrieved 2026-12-16T12:59:50.444Z
 - Census ACS median gross rent (table B25031) (ACS 5-year 2020-2024): https://api.census.gov/data/2024/acs/acs5?get=NAME,B25031_005E,B25031_005M&for=zip%20code%20tabulation%20area:30005, retrieved 2026-12-16T12:59:49.234Z
-- HUD Small Area Fair Market Rent (FY2027): https://www.huduser.gov/hudapi/public/fmr/data/METRO12060M12060, retrieved 2026-12-16T12:59:49.234Z
+- HUD Small Area Fair Market Rent (FY2027): https://www.huduser.gov/portal/datasets/fmr/smallarea/index.html, retrieved 2026-12-16T12:59:49.234Z
 - Down payment default: no web page (default), retrieved 2026-12-14
 - Interest rate default: no web page (default), retrieved 2026-12-14
 - Loan term default: no web page (default), retrieved 2026-12-14

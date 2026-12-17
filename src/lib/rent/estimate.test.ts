@@ -7,6 +7,7 @@ import geoNone from "./fixtures/geocoder-no-match.json";
 import hud from "./fixtures/hud-fmr-atlanta-trimmed.json";
 import { createCache } from "./cache";
 import { getRentEstimate } from "./estimate";
+import { HUD_PUBLIC_URL, HUD_URL } from "./hud";
 import { RentEstimateSchema } from "./schema";
 
 const NOW = new Date("2026-12-14T12:00:00Z");
@@ -33,6 +34,18 @@ function fakeFetch(opts: { censusBody?: unknown; censusStatus?: number; hudStatu
 }
 
 const deps = (f: typeof fetch, extra = {}) => ({ hudToken: "t", censusKey: "SECRETKEY123", fetchImpl: f, cache: createCache(), now: NOW, ...extra });
+
+describe("the HUD source link a reader sees", () => {
+  it("is HUD's public page, not the key-protected data address, while the data is still fetched from the API", async () => {
+    const f = fakeFetch();
+    const r = await getRentEstimate({ zip: "30318", bedrooms: 3 }, deps(f));
+    if (!r.ok) throw new Error(r.reason);
+    const urls = [r.estimate.low, r.estimate.mid, r.estimate.high].flatMap((x) => x.sources.map((s) => s.url));
+    expect(urls).toContain(HUD_PUBLIC_URL);
+    expect(urls).not.toContain(HUD_URL);
+    expect(f).toHaveBeenCalledWith(HUD_URL, expect.anything());
+  });
+});
 
 describe("both sources, real data for ZIP 30318 (3 bedrooms)", () => {
   it("builds low/mid/high from HUD $2,220 and Census $2,078 +/- $330", async () => {
