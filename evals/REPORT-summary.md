@@ -8,6 +8,8 @@ Written by the builder from the results below; the owner can edit this file (`ev
 - **Tax accuracy:** only half of the 10 parcels land within ±10% of the real bill (target: most), and the app leans high by about 25% on average. One parcel (5625 Hillgate Crossing: real bill $2,813, predicted about $7,300) drives much of the error and has not been re-checked against its bill.
 - **Source links:** 83 of 113 numbers have a source link that works (73.5%; target: 100%). That counts four Georgia law pages on Justia that refuse automated requests but that I opened in a normal browser on 2026-12-17; counting only pages that load on their own, it is 7 of 113 (6.2%). The other 30 numbers (my own default assumptions and the price a user types) have no web page at all. The HUD link that needed a key is fixed: memos now link HUD's public rent page.
 
+**What I changed after the first link check.** The first check found only 6 of 116 numbers with a working source link. On 2026-12-17, after seeing that gap, I had the HUD link fixed to point at HUD's public page and confirmed four Georgia law pages by hand in my own browser; the checker now lists those pages and reports them separately from pages that load on their own. Nothing was changed to make a score look better: no rule, rate, default or check was touched.
+
 **Since the last report.** All three sample memos passed review this time (before, two ended with the review warning over the word "tenant"). Each still needed 2 attempts, and one run is not proof, so I would watch it.
 
 **Not measured yet.** The backtest has 10 parcels, not 30; rent calibration and the investor review have no data in the repo. None of these counts as a pass.

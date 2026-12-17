@@ -27,3 +27,11 @@ One entry per working day: what is done, what is not, and the first thing to do 
 1. Merge PR 10 if CI is green, then add 10 more bills (prefer Atlanta, Sandy Springs, Johns Creek) and re-run `npm run compare-bills`.
 2. Decide vacancy / repairs / DSCR target.
 3. Check the Vercel preview of `/api/memo`.
+
+## 2026-12-17: link results after the first check
+
+- The first link check (6 of 116 numbers with a working source link) showed two real problems: the HUD source needed a key, and the Georgia law pages on Justia answered scripts with a bot check.
+- Owner's decision after seeing the gap: fix the HUD link (memos now link HUD's public rent page) and confirm four Justia pages by hand in a browser (listed in `evals/hand-checked-links.json`, reported separately from pages that load on their own).
+- Result after re-running the samples and the link check: 83 of 113 (73.5%); 7 of 113 (6.2%) counting only pages that load on their own. All 3 sample memos passed review.
+- The 30 numbers with no web page (27 owner default assumptions and the 3 prices a user types) are still open. They are kept in memos because they drive the math and a reader needs to see them.
+- No rule, rate, default or check was changed to improve a score.
