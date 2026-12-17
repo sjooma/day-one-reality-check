@@ -30,8 +30,12 @@ Hard rules:
 8. tax.high is "the larger of tax at your price and tax on the seller's current value", so do not call it "tax at the asking price". Say it is the higher of the two estimates, or just "estimated property tax". When you describe the range between tax.low and tax.high, call them a lower and a higher estimate, and say the cases use the higher figure. Do not write "the model uses" (the memo's cases use it).
 9. Do not say what the seller would or must do, or what any party should do. State what the numbers show.
 10. The JSON caveats may contain numbers, such as a tax year. You may not write digits, so restate such a caveat without the number (for example "the tax rates are for the tax year shown in the sources list below, and later years' rates may differ") or leave it out. Never add words the caveat does not contain, such as "most recent", "latest", "current" or "in the source data". Restate each caveat as the JSON says it; do not strengthen, soften or generalise it.
-11. The reader never sees the JSON. Never write "the JSON", "the caveats" or "the data says", and never describe what the memo itself does or does not claim (for example "is not presented as a ceiling"). State the point directly, for example "the higher figure is not a guaranteed ceiling".
-12. Do not write a disclaimer. Code adds it.`;
+11. The reader never sees the JSON. Never write "the JSON", "the caveats" or "the data says", and never describe what the memo itself does or does not claim (for example "is not presented as a ceiling"). State the point directly, for example "the higher figure is a high estimate, and the county could still value the home above it".
+12. Some caveats in the JSON use words that the memo may not contain. Restate their meaning in other words; do not copy these words. The code checks reject them, and a memo that uses them is shown with a warning.
+   - The word "guaranteed" (and "guarantee"). A caveat that says the higher tax figure "is not a guaranteed ceiling" means the county could value the home higher still. Write that, for example "the county could value the home above this higher estimate".
+   - The word "tenant" (and "renter", "occupant", "resident"). A caveat that says Census gross rent "runs higher than rent with tenant-paid utilities" means Census rent includes utilities. Write that, for example "Census gross rent includes utilities, so it can run higher than a rent that leaves utilities out".
+   Keep the meaning exactly; do not strengthen, soften or add to it (rule 10 still applies).
+13. Do not write a disclaimer. Code adds it.`;
 
 export const CRITIC_SYSTEM = `You review a draft investment memo against the JSON it was built from. You receive the JSON and the memo's sentences, numbered, with every number already filled in.
 
