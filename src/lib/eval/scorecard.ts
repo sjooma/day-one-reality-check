@@ -130,7 +130,8 @@ export function speedCost(runs: RunLog[]) {
 
 // ---------- trust: does each number's source link work? ----------
 
-export type SampleFigure = { memo: string; path: string; shown: string; urls: string[] };
+/** `userInput` is true when every source of the number is something the user typed (the price): there is no outside page to check for it. */
+export type SampleFigure = { memo: string; path: string; shown: string; urls: string[]; userInput?: boolean };
 export type LinkResult = {
   ok: boolean;
   status: number | null;
@@ -177,21 +178,28 @@ export function sampleFigures(name: string, memo: Memo, writer: WriterOutput): S
     const primary = primarySourceId(f.sources, memo.sources);
     const primaryUrl = primary ? memo.sources[primary]?.url : null;
     if (primaryUrl && !urls.includes(primaryUrl)) urls.unshift(primaryUrl);
-    out.push({ memo: name, path, shown: formatFact(path, f.value), urls });
+    const userInput = f.sources.length > 0 && f.sources.every((id) => memo.sources[id]?.kind === "user input");
+    out.push({ memo: name, path, shown: formatFact(path, f.value), urls, ...(userInput ? { userInput: true } : {}) });
   }
   return out;
 }
 
 export function trustStats(t: TrustData) {
-  const total = t.figures.length;
-  const withLink = t.figures.filter((f) => f.urls.length > 0);
+  // The price a user types has no outside page, so it is left out of the count (and reported on its own line).
+  const typed = t.figures.filter((f) => f.userInput);
+  const counted = t.figures.filter((f) => !f.userInput);
+  const total = counted.length;
+  const withLink = counted.filter((f) => f.urls.length > 0);
   const working = withLink.filter((f) => f.urls.every((u) => t.links[u]?.ok));
   const workingWithHandChecks = withLink.filter((f) => f.urls.every((u) => loadsOrChecked(t.links[u])));
   const brokenUrls = Object.entries(t.links).filter(([, r]) => !loadsOrChecked(r));
   const handCheckedUrls = Object.entries(t.links).filter(([, r]) => !r.ok && !!r.handCheckedOn);
-  const noLink = t.figures.filter((f) => f.urls.length === 0);
+  const noLink = counted.filter((f) => f.urls.length === 0);
   return {
     total,
+    typedExcluded: typed.length,
+    /** Share working if the typed numbers were counted too (they can never have a web page). */
+    shareWorkingWithTyped: t.figures.length === 0 ? 0 : workingWithHandChecks.length / t.figures.length,
     withLink: withLink.length,
     working: working.length,
     workingWithHandChecks: workingWithHandChecks.length,
@@ -409,7 +417,7 @@ function trustSection(i: ReportInputs): string {
   const s = trustStats(t);
   const byMemo = t.memos
     .map((m) => {
-      const fs = t.figures.filter((f) => f.memo === m.name);
+      const fs = t.figures.filter((f) => f.memo === m.name && !f.userInput);
       const ok = fs.filter((f) => f.urls.length > 0 && f.urls.every((u) => loadsOrChecked(t.links[u]))).length;
       return `| ${esc(m.address)} | ${m.passedReview ? "passed" : "needed care"} | ${fs.length} | ${ok} | ${fs.filter((f) => f.urls.length === 0).length} |`;
     })
@@ -430,7 +438,7 @@ Every number a memo page shows (the headline price and maximum offer, each figur
 | --- | --- | --- | --- | --- |
 ${byMemo}
 
-- Numbers checked: ${s.total}. With at least one web page: ${s.withLink}. With a working link: **${s.workingWithHandChecks}** (${pctText(s.shareWorkingWithHandChecks, 1)}).${s.handCheckedUrls.length ? ` Of those, ${s.workingWithHandChecks - s.working} depend on a page that refuses automated requests but that a person opened in a browser; counting only pages that load on their own, the figure is ${s.working} (${pctText(s.shareWorking, 1)}). Pages confirmed by hand: ${s.handCheckedUrls.map(([u, r]) => `${u} (${r.handCheckedOn})`).join("; ")}.` : ""}
+- Numbers checked: ${s.total}${s.typedExcluded ? ` (left out: ${s.typedExcluded} price(s) typed by the user, which have no outside page; counting them too, ${pctText(s.shareWorkingWithTyped, 1)} have a working link)` : ""}. With at least one web page: ${s.withLink}. With a working link: **${s.workingWithHandChecks}** (${pctText(s.shareWorkingWithHandChecks, 1)}).${s.handCheckedUrls.length ? ` Of those, ${s.workingWithHandChecks - s.working} depend on a page that refuses automated requests but that a person opened in a browser; counting only pages that load on their own, the figure is ${s.working} (${pctText(s.shareWorking, 1)}). Pages confirmed by hand: ${s.handCheckedUrls.map(([u, r]) => `${u} (${r.handCheckedOn})`).join("; ")}.` : ""}
 - ${s.uniqueUrls} different web pages were requested.
 ${i.sampleNotes?.length ? `- Sample memos that ended with the review warning (the memo is shown with a visible warning, as designed): ${i.sampleNotes.join("; ")}.\n` : ""}
 - ${s.noLink.length} number(s) point only at sources that have no web page (owner-set defaults, the user's own input, or the calculation itself). Their in-page "Sources" entry still shows where the value came from, but there is no outside page to open. ${noLinkKinds.length ? `Examples: ${noLinkKinds.slice(0, 8).map((p) => `\`${p}\``).join(", ")}${noLinkKinds.length > 8 ? ", …" : ""}.` : ""}

@@ -70,9 +70,16 @@ export type MemoResult = { ok: true; memo: Memo } | { ok: false; reason: string 
 const DISCLAIMER =
   "Estimates from public data and stated assumptions, not legal, tax or investment advice. The numbers come from code, not from a language model.";
 
+/**
+ * Where an owner-decision default is written down: src/lib/defaults.ts in the public repo, pinned to one commit so the link
+ * keeps showing the file as it was when the values were approved (a branch link would drift as the file changes).
+ * Commit 8174ad7 is the main branch on 2026-12-17; the owner's decision dates are in the file itself.
+ */
+export const DEFAULTS_RECORD_URL = "https://github.com/sjooma/day-one-reality-check/blob/8174ad711caee3012d370c20df319aecbbdff9d6/src/lib/defaults.ts";
+
 const defaultRef = (label: string, s: DefaultSource): SourceRef => {
   if (s.kind === "url") return { label, url: s.url, retrievedAt: s.retrievedOn, kind: "default", note: s.note };
-  return { label, url: null, retrievedAt: s.date, kind: "default", note: `${s.kind}, ${s.date}. ${s.note}` };
+  return { label, url: DEFAULTS_RECORD_URL, retrievedAt: s.date, kind: "default", note: `${s.kind}, ${s.date}. ${s.note} Written down in src/lib/defaults.ts (link).` };
 };
 
 export function buildMemo(args: {

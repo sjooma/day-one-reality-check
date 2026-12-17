@@ -183,6 +183,32 @@ describe("pages checked by hand", () => {
   });
 });
 
+describe("the user's typed price", () => {
+  it("is left out of the count and reported on its own line", () => {
+    const t: TrustData = {
+      checkedAt: "now",
+      ranFrom: "test",
+      memos: [{ name: "t", address: "1 TEST ST", passedReview: true, figures: 3 }],
+      figures: [
+        { memo: "t", path: "price", shown: "$1", urls: [], userInput: true },
+        { memo: "t", path: "a", shown: "1", urls: ["https://ok.example/1"] },
+        { memo: "t", path: "b", shown: "2", urls: ["https://ok.example/1"] },
+      ],
+      links: { "https://ok.example/1": { ok: true, status: 200 } },
+    };
+    const s = trustStats(t);
+    expect(s).toMatchObject({ total: 2, working: 2, typedExcluded: 1 });
+    expect(s.noLink).toHaveLength(0);
+    expect(s.shareWorkingWithTyped).toBeCloseTo(2 / 3);
+  });
+  it("only counts a number as typed when every source is the user's", () => {
+    const figs = sampleFigures("t", baseMemo, controlWriter);
+    expect(figs.find((f) => f.path === "price")?.userInput).toBe(true);
+    expect(figs.filter((f) => f.userInput).every((f) => f.urls.length === 0)).toBe(true);
+    expect(figs.some((f) => f.path.startsWith("cases.base.results.") && f.userInput)).toBe(false);
+  });
+});
+
 describe("scorecard verdicts", () => {
   it("never marks missing data as a pass or a miss", () => {
     const lines = scorecardLines(empty);

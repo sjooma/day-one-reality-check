@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { lookupMillage } from "@/lib/millage/lookup";
 import type { Parcel } from "@/lib/parcel/schema";
 import type { RentEstimate } from "@/lib/rent/schema";
-import { buildMemo, type Memo } from "./memo";
+import { buildMemo, DEFAULTS_RECORD_URL, type Memo } from "./memo";
 
 const NOW = new Date("2026-12-14T12:00:00Z");
 const src = (name: string, url: string) => ({ name, url, dataYear: "FY2027", retrievedAt: NOW.toISOString() });
@@ -95,6 +95,19 @@ describe("memo: every number carries a source", () => {
   });
   it("never includes an API key", () => {
     expect(JSON.stringify(memo)).not.toMatch(/key=/i);
+  });
+  it("every default has a retrieval date and a web page: its own, or the written decision in the public repo", () => {
+    const defaults = Object.entries(memo.sources).filter(([id]) => id.startsWith("default-"));
+    expect(defaults.length).toBeGreaterThan(10);
+    for (const [id, s] of defaults) {
+      expect(s.retrievedAt, id).toBeTruthy();
+      expect(s.url, id).toMatch(/^https:\/\//);
+    }
+    expect(memo.sources["default-annualRate"].url).toBe(DEFAULTS_RECORD_URL);
+    expect(DEFAULTS_RECORD_URL).toMatch(/\/blob\/[0-9a-f]{40}\/src\/lib\/defaults\.ts$/);
+  });
+  it("the price the user typed keeps no web page", () => {
+    expect(memo.sources.user.url).toBeNull();
   });
 });
 
