@@ -2290,25 +2290,25 @@
      "kind": "public record"
     },
     "rule-GA-ASSESS-40": {
-     "label": "GA-ASSESS-40: O.C.G.A. \u00a7 48-5-7(a)",
+     "label": "GA-ASSESS-40: O.C.G.A. § 48-5-7(a)",
      "url": "https://dor.georgia.gov/property-tax-valuation",
      "retrievedAt": "2026-12-12",
      "kind": "public data"
     },
     "rule-GA-FMV-DEFINITION": {
-     "label": "GA-FMV-DEFINITION: O.C.G.A. \u00a7 48-5-2(3) (2025 text)",
+     "label": "GA-FMV-DEFINITION: O.C.G.A. § 48-5-2(3) (2025 text)",
      "url": "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/",
      "retrievedAt": "2026-12-12",
      "kind": "public data"
     },
     "rule-GA-HOMESTEAD": {
-     "label": "GA-HOMESTEAD: O.C.G.A. \u00a7 48-5-40(3), (3)(K); O.C.G.A. \u00a7 48-5-44.2(a)(4), (b)(1) (HB 581, 2024)",
+     "label": "GA-HOMESTEAD: O.C.G.A. § 48-5-40(3), (3)(K); O.C.G.A. § 48-5-44.2(a)(4), (b)(1) (HB 581, 2024)",
      "url": "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/",
      "retrievedAt": "2026-12-12",
      "kind": "public data"
     },
     "rule-GA-JAN1": {
-     "label": "GA-JAN1: O.C.G.A. \u00a7\u00a7 48-5-9 and 48-5-10",
+     "label": "GA-JAN1: O.C.G.A. §§ 48-5-9 and 48-5-10",
      "url": "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-9/",
      "retrievedAt": "2026-12-12",
      "kind": "public data"
@@ -2334,24 +2334,24 @@
     },
     "default-downPaymentPct": {
      "label": "Down payment default",
-     "url": null,
+     "url": "https://github.com/sjooma/day-one-reality-check/blob/8174ad711caee3012d370c20df319aecbbdff9d6/src/lib/defaults.ts",
      "retrievedAt": "2026-12-14",
      "kind": "default",
-     "note": "owner decision, 2026-12-14. Chosen by the owner: 20% down, 7.5% rate, 30-year term."
+     "note": "owner decision, 2026-12-14. Chosen by the owner: 20% down, 7.5% rate, 30-year term. Written down in src/lib/defaults.ts (link)."
     },
     "default-annualRate": {
      "label": "Interest rate default",
-     "url": null,
+     "url": "https://github.com/sjooma/day-one-reality-check/blob/8174ad711caee3012d370c20df319aecbbdff9d6/src/lib/defaults.ts",
      "retrievedAt": "2026-12-14",
      "kind": "default",
-     "note": "owner decision, 2026-12-14. Chosen by the owner: 20% down, 7.5% rate, 30-year term."
+     "note": "owner decision, 2026-12-14. Chosen by the owner: 20% down, 7.5% rate, 30-year term. Written down in src/lib/defaults.ts (link)."
     },
     "default-years": {
      "label": "Loan term default",
-     "url": null,
+     "url": "https://github.com/sjooma/day-one-reality-check/blob/8174ad711caee3012d370c20df319aecbbdff9d6/src/lib/defaults.ts",
      "retrievedAt": "2026-12-14",
      "kind": "default",
-     "note": "owner decision, 2026-12-14. Chosen by the owner: 20% down, 7.5% rate, 30-year term."
+     "note": "owner decision, 2026-12-14. Chosen by the owner: 20% down, 7.5% rate, 30-year term. Written down in src/lib/defaults.ts (link)."
     },
     "default-vacancyPct": {
      "label": "Vacancy default",
@@ -2362,31 +2362,31 @@
     },
     "default-repairsPct": {
      "label": "Repairs default",
-     "url": null,
+     "url": "https://github.com/sjooma/day-one-reality-check/blob/8174ad711caee3012d370c20df319aecbbdff9d6/src/lib/defaults.ts",
      "retrievedAt": "2026-12-14",
      "kind": "default",
-     "note": "owner decision, 2026-12-14. Approved by the owner. Common rule of thumb; no public source found."
+     "note": "owner decision, 2026-12-14. Approved by the owner. Common rule of thumb; no public source found. Written down in src/lib/defaults.ts (link)."
     },
     "default-capexPct": {
      "label": "Capex default",
-     "url": null,
+     "url": "https://github.com/sjooma/day-one-reality-check/blob/8174ad711caee3012d370c20df319aecbbdff9d6/src/lib/defaults.ts",
      "retrievedAt": "2026-12-14",
      "kind": "default",
-     "note": "owner decision, 2026-12-14. Approved by the owner. Common rule of thumb; no public source found."
+     "note": "owner decision, 2026-12-14. Approved by the owner. Common rule of thumb; no public source found. Written down in src/lib/defaults.ts (link)."
     },
     "default-managementPct": {
      "label": "Management default",
-     "url": null,
+     "url": "https://github.com/sjooma/day-one-reality-check/blob/8174ad711caee3012d370c20df319aecbbdff9d6/src/lib/defaults.ts",
      "retrievedAt": "2026-12-14",
      "kind": "default",
-     "note": "owner decision, 2026-12-14. Approved by the owner. Common rule of thumb for single-family management; no public source found."
+     "note": "owner decision, 2026-12-14. Approved by the owner. Common rule of thumb for single-family management; no public source found. Written down in src/lib/defaults.ts (link)."
     },
     "default-closingCostPct": {
      "label": "Closing cost default",
-     "url": null,
+     "url": "https://github.com/sjooma/day-one-reality-check/blob/8174ad711caee3012d370c20df319aecbbdff9d6/src/lib/defaults.ts",
      "retrievedAt": "2026-12-14",
      "kind": "default",
-     "note": "owner decision, 2026-12-14. Approved by the owner. Common rule of thumb for buyer closing costs; no public source found."
+     "note": "owner decision, 2026-12-14. Approved by the owner. Common rule of thumb for buyer closing costs; no public source found. Written down in src/lib/defaults.ts (link)."
     },
     "default-insuranceEstimate": {
      "label": "Insurance estimate",
@@ -2397,24 +2397,24 @@
     },
     "default-targetDscr": {
      "label": "DSCR target",
-     "url": null,
+     "url": "https://github.com/sjooma/day-one-reality-check/blob/8174ad711caee3012d370c20df319aecbbdff9d6/src/lib/defaults.ts",
      "retrievedAt": "2026-12-14",
      "kind": "default",
-     "note": "owner decision, 2026-12-14. Approved by the owner. Lenders usually want about 1.0 to 1.25 or higher (the build plan). 1.20 is the builder's pick."
+     "note": "owner decision, 2026-12-14. Approved by the owner. Lenders usually want about 1.0 to 1.25 or higher (the build plan). 1.20 is the builder's pick. Written down in src/lib/defaults.ts (link)."
     },
     "default-targetCashOnCash": {
      "label": "Cash-on-cash target",
-     "url": null,
+     "url": "https://github.com/sjooma/day-one-reality-check/blob/8174ad711caee3012d370c20df319aecbbdff9d6/src/lib/defaults.ts",
      "retrievedAt": "2026-12-14",
      "kind": "default",
-     "note": "owner decision, 2026-12-14. Approved by the owner. No source; 8% is the builder's starting guess."
+     "note": "owner decision, 2026-12-14. Approved by the owner. No source; 8% is the builder's starting guess. Written down in src/lib/defaults.ts (link)."
     },
     "default-cases": {
      "label": "Case definitions",
-     "url": null,
+     "url": "https://github.com/sjooma/day-one-reality-check/blob/8174ad711caee3012d370c20df319aecbbdff9d6/src/lib/defaults.ts",
      "retrievedAt": "2026-12-14",
      "kind": "default",
-     "note": "owner decision, 2026-12-14. The three cases were specified by the owner in the underwriting prompt."
+     "note": "owner decision, 2026-12-14. The three cases were specified by the owner in the underwriting prompt. Written down in src/lib/defaults.ts (link)."
     },
     "calc": {
      "label": "Calculated by Day-One Reality Check",

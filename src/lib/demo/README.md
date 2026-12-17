@@ -7,3 +7,5 @@ Two of the three ended with the "review found a problem" warning after three att
 `DEMO_MODE=1 npm run dev` replays them with no API keys. See `src/lib/memo/demo.ts`.
 
 One edit after saving: the HUD source link in these memos was changed from HUD's key-protected data address to HUD's public Small Area Fair Market Rent page (the address a reader can open). Nothing else in them was edited. The same change was made in `samples/`.
+
+A second edit after saving: the owner-decision defaults (down payment, rate, term, repairs, capex, management, closing costs, the two targets and the case definitions) had no web page. Each now links to `src/lib/defaults.ts` in the public repo, pinned to commit `8174ad7`, where the approved value and date are written down. Nothing else in them was edited.
