@@ -1,0 +1,8 @@
+{
+  "about": "Web pages that refuse automated requests with a bot check (HTTP 403, Cloudflare 'Just a moment...') but that a person confirmed load in an ordinary browser. The link checker reports these separately from pages that load on their own, and never lets this list cover a 401, 404 or timeout.",
+  "pages": [
+    { "url": "https://law.justia.com/codes/georgia/title-48/chapter-5/article-1/section-48-5-2/", "checkedOn": "2026-12-17", "checkedBy": "the owner, in a normal browser: law text loaded" },
+    { "url": "https://law.justia.com/codes/georgia/2022/title-48/chapter-5/article-1/section-48-5-2/", "checkedOn": "2026-12-17", "checkedBy": "the owner, in a normal browser: law text loaded" },
+    { "url": "https://law.justia.com/codes/georgia/title-48/chapter-5/article-2/part-1/section-48-5-40/", "checkedOn": "2026-12-17", "checkedBy": "the owner, in a normal browser: law text loaded" }
+  ]
+}

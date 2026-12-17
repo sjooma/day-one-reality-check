@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { RowResult } from "./billComparison";
 import {
+  applyHandChecks,
   mean,
   median,
   parseRentsCsv,
@@ -147,6 +148,38 @@ describe("trust figures and stats", () => {
     expect(s.noLink.map((f) => f.path)).toEqual(["c"]);
     expect(s.brokenUrls).toHaveLength(1);
     expect(s.shareWorking).toBeCloseTo(1 / 3);
+  });
+});
+
+describe("pages checked by hand", () => {
+  const pages = [{ url: "https://law.example/a", checkedOn: "2026-12-17", checkedBy: "owner" }];
+  it("only a refused (403) page on the list is marked", () => {
+    expect(applyHandChecks("https://law.example/a", { ok: false, status: 403 }, pages).handCheckedOn).toBe("2026-12-17");
+    expect(applyHandChecks("https://law.example/b", { ok: false, status: 403 }, pages).handCheckedOn).toBeUndefined();
+  });
+  it("never covers a 401, a 404 or no answer", () => {
+    for (const status of [401, 404, null]) expect(applyHandChecks("https://law.example/a", { ok: false, status }, pages).handCheckedOn).toBeUndefined();
+  });
+  it("reports the strict count and the count with hand checks separately", () => {
+    const t: TrustData = {
+      checkedAt: "now",
+      ranFrom: "test",
+      memos: [],
+      figures: [
+        { memo: "t", path: "a", shown: "1", urls: ["https://ok.example/1"] },
+        { memo: "t", path: "b", shown: "2", urls: ["https://ok.example/1", "https://law.example/a"] },
+        { memo: "t", path: "c", shown: "3", urls: ["https://bad.example/2"] },
+      ],
+      links: {
+        "https://ok.example/1": { ok: true, status: 200 },
+        "https://law.example/a": { ok: false, status: 403, handCheckedOn: "2026-12-17" },
+        "https://bad.example/2": { ok: false, status: 401 },
+      },
+    };
+    const s = trustStats(t);
+    expect(s).toMatchObject({ working: 1, workingWithHandChecks: 2 });
+    expect(s.brokenUrls.map(([u]) => u)).toEqual(["https://bad.example/2"]);
+    expect(s.handCheckedUrls).toHaveLength(1);
   });
 });
 
